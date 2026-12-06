@@ -125,7 +125,18 @@ export default async function handler(req, res) {
       };
 
       // Save in shared memory + /tmp inside this unified serverless function
-      saveCustomerLocal(customerRecord);
+      const updatedList = saveCustomerLocal(customerRecord);
+
+      // Permanently sync to Google Sheet Web App if GOOGLE_SHEET_WEBHOOK_URL env var is set
+      if (process.env.GOOGLE_SHEET_WEBHOOK_URL) {
+        try {
+          await fetch(process.env.GOOGLE_SHEET_WEBHOOK_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ customers: updatedList })
+          });
+        } catch {}
+      }
 
       // Permanently sync to Admin GitHub repo if GITHUB_TOKEN env var is set
       const adminSynced = await syncCustomerToAdminGitHub(customerRecord);

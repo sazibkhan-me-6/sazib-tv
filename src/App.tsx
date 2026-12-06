@@ -1829,83 +1829,72 @@ export default function App() {
 
     setAuthSending(true);
     try {
-      // 1. Check Live Admin Panel Customers first (https://sazib-tv-admin.vercel.app/customers.json)
-      try {
-        const res = await fetch(`https://sazib-tv-admin.vercel.app/customers.json?t=${Date.now()}`, { cache: 'no-store' });
-        if (res.ok) {
-          const adminCustomers = await res.json();
-          if (Array.isArray(adminCustomers)) {
-            const adminMatch = adminCustomers.find((c: any) =>
-              ((c.phone && String(c.phone).toLowerCase() === identifier) ||
-               (c.email && String(c.email).toLowerCase() === identifier)) &&
-              c.code && String(c.code).toUpperCase() === code
-            );
-            if (adminMatch) {
-              const today = new Date().toISOString().split('T')[0];
-              if (adminMatch.status === 'blocked') {
-                setAuthError('আপনার অ্যাকাউন্টটি অ্যাডমিন কর্তৃক ব্লক করা হয়েছে। অনুগ্রহ করে অ্যাডমিনের সাথে যোগাযোগ করুন।');
-                setAuthSending(false);
-                return;
-              }
-              if (adminMatch.expiresAt && adminMatch.expiresAt < today) {
-                setAuthError(`আপনার সাবস্ক্রিপশনের মেয়াদ (${adminMatch.expiresAt}) শেষ হয়ে গেছে। রিনিউ করতে অ্যাডমিনের সাথে যোগাযোগ করুন।`);
-                setAuthSending(false);
-                return;
-              }
-              const sessionUser: SazibAccount = {
-                id: adminMatch.id,
-                name: adminMatch.name,
-                identifier: adminMatch.phone || adminMatch.email,
-                email: adminMatch.email || '',
-                phone: adminMatch.phone || '',
-                address: adminMatch.address || '',
-                nid: adminMatch.nid || '',
-                activationCode: adminMatch.code,
-                plan: adminMatch.plan || 'VIP',
-                expiresAt: adminMatch.expiresAt || '',
-                createdAt: adminMatch.createdAt || new Date().toLocaleDateString()
-              };
-              setCurrentUser(sessionUser);
-              localStorage.setItem('sazib_tv_current_user', JSON.stringify(sessionUser));
-              setAuthIdentifier('');
-              setAuthActivationCode('');
-              setSignupResult(null);
-              setShowAccountModal(false);
-              showOsd(`✓ লগইন সফল • ${sessionUser.name}`, `${sessionUser.plan} অ্যাক্টিভেশন কোড ভেরিফাইড`);
-              setAuthSending(false);
-              return;
-            }
-          }
-        }
-      } catch {
-        // continue to local accounts check
+      // Strict Customer Portal Database Verification (Google Sheet + Admin Portal + Live Signups)
+      const portalSources: Promise<any[]>[] = [
+        fetch(`/api/customers?t=${Date.now()}`, { cache: 'no-store' }).then(r => (r.ok ? r.json() : [])).catch(() => []),
+        fetch(`https://sazib-tv-admin.vercel.app/customers.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => (r.ok ? r.json() : [])).catch(() => [])
+      ];
+      const gsUrl = (adminControl as any).googleScriptUrl;
+      if (gsUrl) {
+        portalSources.unshift(
+          fetch(`${gsUrl}?t=${Date.now()}`, { cache: 'no-store' }).then(r => (r.ok ? r.json() : [])).catch(() => [])
+        );
       }
 
-      // 2. Check Locally Signed-Up Accounts (sazib_tv_accounts_v2)
-      const existingRaw = localStorage.getItem('sazib_tv_accounts_v2');
-      const accounts: SazibAccount[] = existingRaw ? JSON.parse(existingRaw) : [];
-      const matched = accounts.find(
-        acc => (acc.email === identifier || acc.phone.toLowerCase() === identifier) && acc.activationCode.toUpperCase() === code
+      const lists = await Promise.all(portalSources);
+      const portalCustomers = lists.flat().filter(Boolean);
+
+      const portalMatch = portalCustomers.find((c: any) =>
+        ((c.phone && String(c.phone).toLowerCase() === identifier) ||
+         (c.email && String(c.email).toLowerCase() === identifier)) &&
+        ((c.code && String(c.code).toUpperCase() === code) ||
+         (c.activationCode && String(c.activationCode).toUpperCase() === code))
       );
-      if (!matched) {
-        setAuthError('ইমেইল/ফোন নাম্বার অথবা অ্যাক্টিভেশন কোড সঠিক নয়। নতুন হলে Sign Up করে অ্যাক্টিভেশন কোড নিন।');
+
+      if (!portalMatch) {
+        setAuthError('কাস্টমার পোর্টালে আপনার তথ্য পাওয়া যায়নি বা অ্যাক্টিভেশন কোড সঠিক নয়। অ্যাক্সেস পেতে সাইন আপ করুন অথবা অ্যাডমিনের সাথে যোগাযোগ করুন।');
         setAuthSending(false);
         return;
       }
 
-      setCurrentUser(matched);
-      localStorage.setItem('sazib_tv_current_user', JSON.stringify(matched));
+      const today = new Date().toISOString().split('T')[0];
+      if (portalMatch.status === 'blocked') {
+        setAuthError('আপনার অ্যাকাউন্টটি অ্যাডমিন কর্তৃক ব্লক করা হয়েছে।');
+        setAuthSending(false);
+        return;
+      }
+      if (portalMatch.expiresAt && portalMatch.expiresAt < today) {
+        setAuthError(`আপনার সাবস্ক্রিপশনের মেয়াদ (${portalMatch.expiresAt}) শেষ হয়ে গেছে। রিনিউ করতে অ্যাডমিনের সাথে যোগাযোগ করুন।`);
+        setAuthSending(false);
+        return;
+      }
+
+      const sessionUser: SazibAccount = {
+        id: portalMatch.id || 'usr-' + Date.now(),
+        name: portalMatch.name || 'Subscriber',
+        identifier: portalMatch.phone || portalMatch.email,
+        email: portalMatch.email || '',
+        phone: portalMatch.phone || '',
+        address: portalMatch.address || '',
+        nid: portalMatch.nid || '',
+        activationCode: portalMatch.code || portalMatch.activationCode || code,
+        plan: portalMatch.plan || 'Active Member',
+        expiresAt: portalMatch.expiresAt || '',
+        createdAt: portalMatch.createdAt || new Date().toLocaleDateString()
+      };
+      setCurrentUser(sessionUser);
+      localStorage.setItem('sazib_tv_current_user', JSON.stringify(sessionUser));
       setAuthIdentifier('');
       setAuthActivationCode('');
       setSignupResult(null);
       setShowAccountModal(false);
-      showOsd(`✓ লগইন সফল • ${matched.name}`, 'অ্যাক্টিভেশন কোড ভেরিফাই হয়েছে');
+      showOsd(`✓ লগইন সফল • ${sessionUser.name}`, `${sessionUser.plan} অ্যাক্টিভেশন কোড ভেরিফাইড`);
     } catch {
       setAuthError('লগইন করতে সমস্যা হয়েছে। আবার চেষ্টা করুন।');
     } finally {
       setAuthSending(false);
     }
-  }, [authIdentifier, authActivationCode, showOsd]);
+  }, [authIdentifier, authActivationCode, adminControl, showOsd]);
 
   const handleAccountLogout = useCallback(() => {
     setCurrentUser(null);

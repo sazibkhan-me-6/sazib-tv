@@ -1743,10 +1743,10 @@ export default function App() {
     const email = authEmail.trim().toLowerCase();
     const phone = authPhone.trim();
     const address = authAddress.trim();
-    const nid = authNid.trim();
+    const nid = '';
 
-    if (!name || !email || !phone || !address || !nid) {
-      setAuthError('অনুগ্রহ করে নাম, ইমেইল, ফোন নাম্বার, অ্যাড্রেস এবং এনআইডি কার্ড নাম্বার পূরণ করুন।');
+    if (!name || !email || !phone || !address) {
+      setAuthError('অনুগ্রহ করে নাম, ইমেইল, ফোন নাম্বার এবং অ্যাড্রেস পূরণ করুন।');
       return;
     }
     if (!email.includes('@') || !email.includes('.')) {
@@ -1755,10 +1755,6 @@ export default function App() {
     }
     if (phone.replace(/\D/g, '').length < 10) {
       setAuthError('অনুগ্রহ করে সঠিক ১১ ডিজিটের মোবাইল নাম্বার দিন।');
-      return;
-    }
-    if (nid.replace(/\D/g, '').length < 10 || nid.replace(/\D/g, '').length > 17) {
-      setAuthError('সঠিক এনআইডি কার্ড নাম্বার দিন (১০ থেকে ১৭ ডিজিট)।');
       return;
     }
 
@@ -3565,21 +3561,6 @@ export default function App() {
                     </div>
                   </div>
 
-                  <div className="auth-input-group">
-                    <label>{t.labelNid}</label>
-                    <div className="auth-input-wrap">
-                      <ShieldCheck size={16} className="auth-input-icon" />
-                      <input
-                        type="text"
-                        placeholder=""
-                        value={authNid}
-                        onChange={e => setAuthNid(e.target.value.replace(/[^0-9]/g, ''))}
-                        maxLength={17}
-                        required
-                      />
-                    </div>
-                  </div>
-
                   <button
                     type="submit"
                     disabled={authSending}
@@ -3590,12 +3571,6 @@ export default function App() {
                   </button>
                 </form>
               )}
-            </div>
-          )}
-
-          {adminControl.supportContact && (
-            <div style={{ marginTop: '16px', textAlign: 'center', fontSize: '12px', color: '#60a5fa' }}>
-              {t.supportLabel} {adminControl.supportContact}
             </div>
           )}
         </div>
@@ -4975,13 +4950,53 @@ export default function App() {
                   </div>
                 </div>
 
-                {(currentUser.address || currentUser.nid) && (
+                {(currentUser.address || currentUser.expiresAt) && (
                   <div style={{ background: 'rgba(15,23,42,0.7)', border: '1px solid rgba(148,163,184,0.2)', borderRadius: '10px', padding: '10px 12px', marginTop: '12px', fontSize: '12px', color: '#cbd5e1', display: 'grid', gap: '4px' }}>
                     {currentUser.address && <div><strong>অ্যাড্রেস:</strong> {currentUser.address}</div>}
-                    {currentUser.nid && <div><strong>NID নাম্বার:</strong> {currentUser.nid}</div>}
                     {currentUser.expiresAt && <div><strong>মেয়াদ:</strong> {currentUser.expiresAt}</div>}
                   </div>
                 )}
+
+                {/* Support WhatsApp & Payment Info inside Profile */}
+                <div style={{ background: 'rgba(15, 23, 42, 0.85)', border: '1px solid rgba(56, 189, 248, 0.25)', borderRadius: '12px', padding: '12px 14px', marginTop: '12px', fontSize: '13px', color: '#e2e8f0', display: 'grid', gap: '8px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap' }}>
+                    <div>
+                      <span style={{ color: '#4ade80', fontWeight: 700 }}>💬 Support WhatsApp:</span>{' '}
+                      <a href="https://wa.me/8801614703406" target="_blank" rel="noopener noreferrer" style={{ color: '#93c5fd', fontWeight: 700, textDecoration: 'none' }}>
+                        01614703406
+                      </a>
+                    </div>
+                    <button
+                      type="button"
+                      className="tv-btn secondary"
+                      style={{ padding: '4px 10px', fontSize: '11px', height: 'auto' }}
+                      onClick={() => {
+                        navigator.clipboard?.writeText('01614703406');
+                        showOsd('✓ কপি হয়েছে', '01614703406');
+                      }}
+                    >
+                      <Copy size={12} /> Copy
+                    </button>
+                  </div>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap', borderTop: '1px solid rgba(148,163,184,0.15)', paddingTop: '8px' }}>
+                    <div>
+                      <span style={{ color: '#fbbf24', fontWeight: 700 }}>💳 Payment Number:</span>{' '}
+                      <strong style={{ color: '#fff' }}>01614703406</strong>{' '}
+                      <span style={{ color: '#f472b6', fontSize: '12px', fontWeight: 600 }}>(Nagod/Bkash)</span>
+                    </div>
+                    <button
+                      type="button"
+                      className="tv-btn secondary"
+                      style={{ padding: '4px 10px', fontSize: '11px', height: 'auto' }}
+                      onClick={() => {
+                        navigator.clipboard?.writeText('01614703406');
+                        showOsd('✓ পেমেন্ট নাম্বার কপি হয়েছে', '01614703406 (Nagod/Bkash)');
+                      }}
+                    >
+                      <Copy size={12} /> Copy
+                    </button>
+                  </div>
+                </div>
 
                 <div className="account-stats-grid">
                   <div className="account-stat-box">
@@ -5191,21 +5206,6 @@ export default function App() {
                           placeholder=""
                           value={authAddress}
                           onChange={e => setAuthAddress(e.target.value)}
-                          required
-                        />
-                      </div>
-                    </div>
-
-                    <div className="auth-input-group">
-                      <label>{t.labelNid}</label>
-                      <div className="auth-input-wrap">
-                        <ShieldCheck size={16} className="auth-input-icon" />
-                        <input
-                          type="text"
-                          placeholder=""
-                          value={authNid}
-                          onChange={e => setAuthNid(e.target.value.replace(/[^0-9]/g, ''))}
-                          maxLength={17}
                           required
                         />
                       </div>

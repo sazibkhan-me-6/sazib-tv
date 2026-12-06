@@ -5604,13 +5604,6 @@ export default function App() {
           <span>{t.ott}</span>
         </button>
         <button
-          className={`mob-nav-item ${showMobileConnect ? 'active' : ''}`}
-          onClick={() => setShowMobileConnect(true)}
-        >
-          <Smartphone size={20} />
-          <span>{t.remote}</span>
-        </button>
-        <button
           className={`mob-nav-item ${showAdd ? 'active' : ''}`}
           onClick={() => setShowAdd(true)}
         >

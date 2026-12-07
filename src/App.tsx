@@ -1909,6 +1909,65 @@ export default function App() {
     showOsd('লগআউট সম্পন্ন', 'আপনি সফলভাবে সাইন আউট করেছেন');
   }, [showOsd]);
 
+  // Strict Live Session Guard: Verify logged-in user STILL exists & is active in Admin Panel / Customer Portal
+  useEffect(() => {
+    if (!currentUser) return;
+    let cancelled = false;
+    const verifyActiveSession = async () => {
+      try {
+        const ts = Date.now();
+        const sources: Promise<any[]>[] = [
+          fetch(`/api/customers?t=${ts}`, { cache: 'no-store' }).then(r => (r.ok ? r.json() : [])).catch(() => []),
+          fetch(`https://sazib-tv-admin.vercel.app/customers.json?t=${ts}`, { cache: 'no-store' }).then(r => (r.ok ? r.json() : [])).catch(() => [])
+        ];
+        const gsUrl = (adminControl as any).googleScriptUrl;
+        if (gsUrl) {
+          sources.unshift(
+            fetch(`${gsUrl}?t=${ts}`, { cache: 'no-store' }).then(r => (r.ok ? r.json() : [])).catch(() => [])
+          );
+        }
+        const lists = await Promise.all(sources);
+        const allCustomers = lists.flat().filter(Boolean);
+        if (allCustomers.length === 0 || cancelled) return;
+
+        const identPhone = (currentUser.phone || currentUser.identifier || '').toLowerCase();
+        const identEmail = (currentUser.email || '').toLowerCase();
+        const found = allCustomers.find((c: any) =>
+          (c.id && c.id === currentUser.id) ||
+          (identPhone && c.phone && String(c.phone).toLowerCase() === identPhone) ||
+          (identEmail && c.email && String(c.email).toLowerCase() === identEmail)
+        );
+
+        const today = new Date().toISOString().split('T')[0];
+        const isExpired = found && found.expiresAt && found.expiresAt < today;
+        const isBlocked = found && found.status === 'blocked';
+
+        if (!found || isBlocked || isExpired) {
+          setCurrentUser(null);
+          setActive(null);
+          setActiveOtt(null);
+          localStorage.removeItem('sazib_tv_current_user');
+          setAuthError(
+            isBlocked
+              ? 'আপনার অ্যাকাউন্টটি অ্যাডমিন কর্তৃক ব্লক করা হয়েছে।'
+              : isExpired
+              ? `আপনার সাবস্ক্রিপশনের মেয়াদ (${found.expiresAt}) শেষ হয়ে গেছে।`
+              : 'অ্যাডমিন প্যানেলে আপনার অ্যাকাউন্ট পাওয়া যায়নি। অ্যাক্সেস পেতে অ্যাডমিনের সাথে যোগাযোগ করুন (01614703406)।'
+          );
+        }
+      } catch {
+        // ignore transient network errors
+      }
+    };
+
+    verifyActiveSession();
+    const timer = setInterval(verifyActiveSession, 20000);
+    return () => {
+      cancelled = true;
+      clearInterval(timer);
+    };
+  }, [currentUser, adminControl]);
+
   const filteredStoreApps = useMemo(() => {
     let list = allStoreAndCustom;
     if (storeCategory === 'installed') {

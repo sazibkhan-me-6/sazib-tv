@@ -1,41 +1,60 @@
 import fs from 'fs';
 
 const TMP_FILE = '/tmp/sazib_registered_customers.json';
-if (!globalThis.__SAZIB_CUSTOMERS) {
-  globalThis.__SAZIB_CUSTOMERS = [];
+const TMP_DELETED_FILE = '/tmp/sazib_deleted_customers.json';
+if (!globalThis.__SAZIB_CUSTOMERS) globalThis.__SAZIB_CUSTOMERS = [];
+if (!globalThis.__SAZIB_DELETED) globalThis.__SAZIB_DELETED = [];
+
+function loadDeleted() {
+  const set = new Set(globalThis.__SAZIB_DELETED || []);
+  try {
+    if (fs.existsSync(TMP_DELETED_FILE)) {
+      const parsed = JSON.parse(fs.readFileSync(TMP_DELETED_FILE, 'utf8'));
+      if (Array.isArray(parsed)) parsed.forEach(x => set.add(x));
+    }
+  } catch {}
+  return set;
+}
+
+function saveDeleted(set) {
+  const arr = Array.from(set);
+  globalThis.__SAZIB_DELETED = arr;
+  try { fs.writeFileSync(TMP_DELETED_FILE, JSON.stringify(arr), 'utf8'); } catch {}
 }
 
 function loadCustomers() {
+  const deleted = loadDeleted();
   const map = new Map();
-  for (const c of globalThis.__SAZIB_CUSTOMERS) {
-    if (c && c.id) map.set(c.id, c);
-  }
+  const add = (c) => {
+    if (!c || !c.id) return;
+    if (deleted.has(c.id) || (c.phone && deleted.has(String(c.phone).toLowerCase()))) return;
+    map.set(c.id, c);
+  };
+  for (const c of globalThis.__SAZIB_CUSTOMERS) add(c);
   try {
     if (fs.existsSync(TMP_FILE)) {
       const parsed = JSON.parse(fs.readFileSync(TMP_FILE, 'utf8'));
-      if (Array.isArray(parsed)) {
-        for (const c of parsed) {
-          if (c && c.id && !map.has(c.id)) map.set(c.id, c);
-        }
-      }
+      if (Array.isArray(parsed)) parsed.forEach(add);
     }
   } catch {}
   return Array.from(map.values());
 }
 
-function saveCustomerLocal(customer) {
-  const list = loadCustomers();
-  const exists = list.some(
-    c => c.id === customer.id || (customer.phone && c.phone === customer.phone) || (customer.email && c.email === customer.email)
-  );
-  if (!exists) {
-    list.unshift(customer);
-    globalThis.__SAZIB_CUSTOMERS = list;
-    try {
-      fs.writeFileSync(TMP_FILE, JSON.stringify(list, null, 2), 'utf8');
-    } catch {}
-  }
-  return list;
+function saveCustomersList(list) {
+  globalThis.__SAZIB_CUSTOMERS = list;
+  try { fs.writeFileSync(TMP_FILE, JSON.stringify(list, null, 2), 'utf8'); } catch {}
+}
+
+async function getGoogleSheetWebhook() {
+  if (process.env.GOOGLE_SHEET_WEBHOOK_URL) return process.env.GOOGLE_SHEET_WEBHOOK_URL;
+  try {
+    const r = await fetch(`https://sazib-tv-admin.vercel.app/site-control.json?t=${Date.now()}`, { cache: 'no-store' });
+    if (r.ok) {
+      const d = await r.json();
+      if (d && d.googleScriptUrl) return d.googleScriptUrl;
+    }
+  } catch {}
+  return '';
 }
 
 async function syncCustomerToAdminGitHub(customer) {
@@ -88,19 +107,47 @@ export default async function handler(req, res) {
 
   if (req.method === 'OPTIONS') return res.status(204).end();
 
-  // GET: Return all newly signed-up customers for Admin Control Panel
+  // GET: Return all active registered customers (+ deleted IDs header/support)
   if (req.method === 'GET') {
     const list = loadCustomers();
     return res.status(200).json(list);
   }
 
-  // POST: Register new customer signup + dispatch activation code via Email/SMS
+  // POST: Handle Admin remove/sync OR new customer registration
   if (req.method === 'POST') {
     try {
-      const { id, name, email, phone, address, nid, activationCode } = req.body || {};
+      const body = req.body || {};
+
+      // Admin action: Remove a deleted customer immediately
+      if (body.action === 'remove') {
+        const deleted = loadDeleted();
+        if (body.id) deleted.add(body.id);
+        if (body.phone) deleted.add(String(body.phone).toLowerCase());
+        saveDeleted(deleted);
+        const remaining = loadCustomers().filter(c =>
+          c.id !== body.id && (!body.phone || String(c.phone).toLowerCase() !== String(body.phone).toLowerCase())
+        );
+        saveCustomersList(remaining);
+        return res.status(200).json({ success: true, count: remaining.length });
+      }
+
+      // Admin action: Sync full customer list from Admin Panel
+      if (body.action === 'sync' && Array.isArray(body.customers)) {
+        saveCustomersList(body.customers);
+        return res.status(200).json({ success: true, count: body.customers.length });
+      }
+
+      // New Customer Signup Registration
+      const { id, name, email, phone, address, nid, activationCode } = body;
       if (!email || !phone || !activationCode) {
         return res.status(400).json({ error: 'Missing required fields' });
       }
+
+      // Remove from deleted set if re-registering
+      const deleted = loadDeleted();
+      deleted.delete(id);
+      deleted.delete(String(phone).toLowerCase());
+      saveDeleted(deleted);
 
       const expiresDate = new Date();
       expiresDate.setDate(expiresDate.getDate() + 30);
@@ -124,16 +171,21 @@ export default async function handler(req, res) {
         notes: 'Signed up via sazib-tv.vercel.app'
       };
 
-      // Save in shared memory + /tmp inside this unified serverless function
-      const updatedList = saveCustomerLocal(customerRecord);
+      const list = loadCustomers();
+      const exists = list.some(c => c.id === customerRecord.id || c.phone === customerRecord.phone || c.email === customerRecord.email);
+      if (!exists) {
+        list.unshift(customerRecord);
+        saveCustomersList(list);
+      }
 
-      // Permanently sync to Google Sheet Web App if GOOGLE_SHEET_WEBHOOK_URL env var is set
-      if (process.env.GOOGLE_SHEET_WEBHOOK_URL) {
+      // Forward to Google Sheet Web App (permanent cloud backup across all site updates)
+      const gsWebhook = await getGoogleSheetWebhook();
+      if (gsWebhook) {
         try {
-          await fetch(process.env.GOOGLE_SHEET_WEBHOOK_URL, {
+          await fetch(gsWebhook, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ customers: updatedList })
+            body: JSON.stringify({ customers: list })
           });
         } catch {}
       }
@@ -155,7 +207,7 @@ export default async function handler(req, res) {
               from: process.env.EMAIL_FROM || 'Sazib TV <onboarding@resend.dev>',
               to: [email],
               subject: `Your Sazib TV Activation Code: ${activationCode}`,
-              html: `<div style="font-family:sans-serif;max-width:520px;margin:auto;padding:24px;background:#0f172a;color:#f8fafc;border-radius:14px;"><h2 style="color:#e50914;">SAZIB TV - Activation Code</h2><p>Hello <strong>${name || 'Subscriber'}</strong>,</p><div style="background:#1e293b;padding:16px;border-radius:10px;text-align:center;font-size:26px;font-weight:800;letter-spacing:3px;color:#38bdf8;margin:16px 0;">${activationCode}</div><p>Phone: ${phone} | Address: ${address || 'N/A'} | NID: ${nid || 'N/A'}</p></div>`
+              html: `<div style="font-family:sans-serif;max-width:520px;margin:auto;padding:24px;background:#0f172a;color:#f8fafc;border-radius:14px;"><h2 style="color:#e50914;">SAZIB TV - Activation Code</h2><p>Hello <strong>${name || 'Subscriber'}</strong>,</p><div style="background:#1e293b;padding:16px;border-radius:10px;text-align:center;font-size:26px;font-weight:800;letter-spacing:3px;color:#38bdf8;margin:16px 0;">${activationCode}</div><p>Phone: ${phone} | Address: ${address || 'N/A'}</p></div>`
             })
           });
           emailDispatched = emailRes.ok;

@@ -1909,54 +1909,82 @@ export default function App() {
     showOsd('লগআউট সম্পন্ন', 'আপনি সফলভাবে সাইন আউট করেছেন');
   }, [showOsd]);
 
-  // Strict Live Session Guard: Verify logged-in user STILL exists & is active in Admin Panel / Customer Portal
+  // Safe Live Session Guard: Never log out customers on Admin reload or cold start!
+  // Only revoke session if Admin EXPLICITLY deleted, blocked, or subscription expired.
   useEffect(() => {
     if (!currentUser) return;
     let cancelled = false;
     const verifyActiveSession = async () => {
       try {
         const ts = Date.now();
-        const sources: Promise<any[]>[] = [
-          fetch(`/api/customers?t=${ts}`, { cache: 'no-store' }).then(r => (r.ok ? r.json() : [])).catch(() => []),
-          fetch(`https://sazib-tv-admin.vercel.app/customers.json?t=${ts}`, { cache: 'no-store' }).then(r => (r.ok ? r.json() : [])).catch(() => [])
-        ];
-        const gsUrl = (adminControl as any).googleScriptUrl;
-        if (gsUrl) {
-          sources.unshift(
-            fetch(`${gsUrl}?t=${ts}`, { cache: 'no-store' }).then(r => (r.ok ? r.json() : [])).catch(() => [])
-          );
-        }
-        const lists = await Promise.all(sources);
-        const allCustomers = lists.flat().filter(Boolean);
-        if (allCustomers.length === 0 || cancelled) return;
+        const [metaRes, adminRes, gsRes] = await Promise.all([
+          fetch(`/api/customers?meta=1&t=${ts}`, { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null),
+          fetch(`https://sazib-tv-admin.vercel.app/customers.json?t=${ts}`, { cache: 'no-store' }).then(r => (r.ok ? r.json() : [])).catch(() => []),
+          (adminControl as any).googleScriptUrl
+            ? fetch(`${(adminControl as any).googleScriptUrl}?t=${ts}`, { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null)
+            : Promise.resolve(null)
+        ]);
+        if (cancelled) return;
 
         const identPhone = (currentUser.phone || currentUser.identifier || '').toLowerCase();
         const identEmail = (currentUser.email || '').toLowerCase();
-        const found = allCustomers.find((c: any) =>
+
+        // 1. Check explicit Admin Delete list
+        const deletedList: string[] = Array.isArray(metaRes?.deleted) ? metaRes.deleted.map((x: any) => String(x).toLowerCase()) : [];
+        const isExplicitlyDeleted =
+          deletedList.includes(String(currentUser.id).toLowerCase()) ||
+          (identPhone && deletedList.includes(identPhone)) ||
+          (identEmail && deletedList.includes(identEmail));
+
+        if (isExplicitlyDeleted) {
+          setCurrentUser(null);
+          setActive(null);
+          setActiveOtt(null);
+          localStorage.removeItem('sazib_tv_current_user');
+          setAuthError('অ্যাডমিন প্যানেল থেকে আপনার অ্যাকাউন্ট রিমুভ করা হয়েছে। অ্যাক্সেস পেতে অ্যাডমিনের সাথে যোগাযোগ করুন (01614703406)।');
+          return;
+        }
+
+        // 2. Check status/expiry if customer record is present in live sources
+        const liveList = [
+          ...(Array.isArray(gsRes) ? gsRes : []),
+          ...(Array.isArray(metaRes?.customers) ? metaRes.customers : []),
+          ...(Array.isArray(adminRes) ? adminRes : [])
+        ];
+        const found = liveList.find((c: any) =>
           (c.id && c.id === currentUser.id) ||
           (identPhone && c.phone && String(c.phone).toLowerCase() === identPhone) ||
           (identEmail && c.email && String(c.email).toLowerCase() === identEmail)
         );
 
         const today = new Date().toISOString().split('T')[0];
-        const isExpired = found && found.expiresAt && found.expiresAt < today;
-        const isBlocked = found && found.status === 'blocked';
-
-        if (!found || isBlocked || isExpired) {
+        if (found) {
+          if (found.status === 'blocked') {
+            setCurrentUser(null);
+            setActive(null);
+            setActiveOtt(null);
+            localStorage.removeItem('sazib_tv_current_user');
+            setAuthError('আপনার অ্যাকাউন্টটি অ্যাডমিন কর্তৃক ব্লক করা হয়েছে।');
+            return;
+          }
+          if (found.expiresAt && found.expiresAt < today) {
+            setCurrentUser(null);
+            setActive(null);
+            setActiveOtt(null);
+            localStorage.removeItem('sazib_tv_current_user');
+            setAuthError(`আপনার সাবস্ক্রিপশনের মেয়াদ (${found.expiresAt}) শেষ হয়ে গেছে।`);
+            return;
+          }
+        } else if (Array.isArray(gsRes) && gsRes.length > 0) {
+          // If permanent Google Sheet DB is connected and customer is missing from it, revoke access
           setCurrentUser(null);
           setActive(null);
           setActiveOtt(null);
           localStorage.removeItem('sazib_tv_current_user');
-          setAuthError(
-            isBlocked
-              ? 'আপনার অ্যাকাউন্টটি অ্যাডমিন কর্তৃক ব্লক করা হয়েছে।'
-              : isExpired
-              ? `আপনার সাবস্ক্রিপশনের মেয়াদ (${found.expiresAt}) শেষ হয়ে গেছে।`
-              : 'অ্যাডমিন প্যানেলে আপনার অ্যাকাউন্ট পাওয়া যায়নি। অ্যাক্সেস পেতে অ্যাডমিনের সাথে যোগাযোগ করুন (01614703406)।'
-          );
+          setAuthError('অ্যাডমিন প্যানেলে আপনার অ্যাকাউন্ট পাওয়া যায়নি। অ্যাক্সেস পেতে অ্যাডমিনের সাথে যোগাযোগ করুন (01614703406)।');
         }
       } catch {
-        // ignore transient network errors
+        // Never log out on network errors or reloads
       }
     };
 

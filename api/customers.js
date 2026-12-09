@@ -107,9 +107,12 @@ export default async function handler(req, res) {
 
   if (req.method === 'OPTIONS') return res.status(204).end();
 
-  // GET: Return all active registered customers (+ deleted IDs header/support)
+  // GET: Return all active registered customers (or { customers, deleted } when ?meta=1)
   if (req.method === 'GET') {
     const list = loadCustomers();
+    if (req.url && req.url.includes('meta=1')) {
+      return res.status(200).json({ customers: list, deleted: Array.from(loadDeleted()) });
+    }
     return res.status(200).json(list);
   }
 

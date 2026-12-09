@@ -2323,9 +2323,10 @@ export default function App() {
     }
   }, [channels]);
 
-  // STREAM PLAYBACK ENGINE (HLS.js + HTML5 Video)
+  // STREAM PLAYBACK ENGINE (HLS.js + HTML5 Video + Native YouTube Live Embed)
   useEffect(() => {
-    if (!active) {
+    const isYtEmbed = !!(active?.url && active.url.includes('youtube.com/embed/'));
+    if (!active || isYtEmbed) {
       if (hlsRef.current) {
         hlsRef.current.destroy();
         hlsRef.current = null;
@@ -2337,6 +2338,7 @@ export default function App() {
       }
       setStreamError(false);
       setIsLoadingStream(false);
+      if (isYtEmbed) setIsPlaying(true);
       return;
     }
 
@@ -4329,37 +4331,48 @@ export default function App() {
 
           {/* Video Container */}
           <div className="tv-video-container">
-            <video
-              ref={videoRef}
-              controls
-              autoPlay
-              playsInline
-              preload="auto"
-              onPlay={() => {
-                setIsPlaying(true);
-                setIsLoadingStream(false);
-              }}
-              onPause={() => setIsPlaying(false)}
-              onVolumeChange={() => {
-                if (videoRef.current) setIsMuted(videoRef.current.muted);
-              }}
-              onLoadedData={() => {
-                setIsLoadingStream(false);
-                setStreamError(false);
-              }}
-              onCanPlay={() => {
-                setIsLoadingStream(false);
-                setStreamError(false);
-              }}
-              onPlaying={() => {
-                setIsLoadingStream(false);
-                setStreamError(false);
-              }}
-              onError={() => {
-                setIsLoadingStream(false);
-                setStreamError(true);
-              }}
-            />
+            {active.url && active.url.includes('youtube.com/embed/') ? (
+              <iframe
+                key={active.id}
+                src={active.url}
+                title={active.name}
+                style={{ width: '100%', height: '100%', border: 'none', background: '#000' }}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+                allowFullScreen
+              />
+            ) : (
+              <video
+                ref={videoRef}
+                controls
+                autoPlay
+                playsInline
+                preload="auto"
+                onPlay={() => {
+                  setIsPlaying(true);
+                  setIsLoadingStream(false);
+                }}
+                onPause={() => setIsPlaying(false)}
+                onVolumeChange={() => {
+                  if (videoRef.current) setIsMuted(videoRef.current.muted);
+                }}
+                onLoadedData={() => {
+                  setIsLoadingStream(false);
+                  setStreamError(false);
+                }}
+                onCanPlay={() => {
+                  setIsLoadingStream(false);
+                  setStreamError(false);
+                }}
+                onPlaying={() => {
+                  setIsLoadingStream(false);
+                  setStreamError(false);
+                }}
+                onError={() => {
+                  setIsLoadingStream(false);
+                  setStreamError(true);
+                }}
+              />
+            )}
 
             {/* LIVE STREAM BUFFERING SPINNER */}
             {isLoadingStream && !streamError && (

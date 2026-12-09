@@ -205,7 +205,7 @@ const ALL_STORE_APPS: StoreCatalogApp[] = [
     logo: '',
     bgColor: '#e31b23',
     textColor: '#ffffff',
-    url: 'https://box.bbaria.net:8083/Jalsha_Movie/index.m3u8',
+    url: 'https://box.bbaria.net:8083/Jalsha_Movie/tracks-v1a1/mono.m3u8',
     webUrl: 'https://www.hoichoi.tv',
     description: 'সর্ববৃহৎ বাংলা বিনোদন প্ল্যাটফর্ম - ১০০+ এক্সক্লুসিভ সিরিজ ও সিনেমা।',
     row: 'widgets'
@@ -241,7 +241,7 @@ const ALL_STORE_APPS: StoreCatalogApp[] = [
     logo: '',
     bgColor: '#d4145a',
     textColor: '#ffffff',
-    url: 'https://tvsen5.aynaott.com/RtvHD/index.m3u8',
+    url: 'http://alvetv.com/moviebanglatv/8080/index.m3u8',
     webUrl: 'https://bongobd.com',
     description: 'বাংলা নাটক, তামিল ডাব্বড মুভি এবং আকর্ষণীয় ওয়েব সিরিজ।',
     row: 'widgets'
@@ -277,8 +277,8 @@ const ALL_STORE_APPS: StoreCatalogApp[] = [
     logo: '',
     bgColor: '#b91c1c',
     textColor: '#ffffff',
-    url: 'https://live.tsports.com/mobile_hls/tsports_live_1/playlist.m3u8',
-    webUrl: 'https://www.tsports.com/live',
+    url: 'https://raw.githubusercontent.com/iptv-org/iptv/master/streams/bd.m3u8',
+    webUrl: 'https://tsports.com',
     description: 'বাংলাদেশের প্রথম ও একমাত্র স্পোর্টস চ্যানেল - BPL ও আন্তর্জাতিক খেলা।',
     row: 'widgets'
   },
@@ -313,7 +313,6 @@ const ALL_STORE_APPS: StoreCatalogApp[] = [
     logo: '',
     bgColor: '#000000',
     textColor: '#ff0000',
-    url: 'https://mumt05.tangotv.in/87NeALx2SANGEETBANGLA/index.m3u8',
     webUrl: 'https://music.youtube.com',
     description: 'ইউটিউব এর অফিসিয়াল মিউজিক স্ট্রিমিং অ্যাপ।',
     row: 'apps'
@@ -331,7 +330,6 @@ const ALL_STORE_APPS: StoreCatalogApp[] = [
     logo: '',
     bgColor: '#1a0933',
     textColor: '#d946ef',
-    url: 'https://catchup.yuppcdn.net/amazonv2/36/preview/colorsbanglahd/master/chunklist.m3u8',
     webUrl: 'https://www.jiocinema.com',
     description: 'আইপিএল লাইভ, ভারতীয় সিনেমা এবং এইচবিও অরিজিনালস।',
     row: 'widgets'
@@ -1579,9 +1577,7 @@ export default function App() {
   const [mobileInfo, setMobileInfo] = useState<{ ip: string; port: number; url: string }>({
     ip: initialMobileIp,
     port: 8989,
-    url: (typeof window !== 'undefined' && !window.sazibApi && window.location.protocol.startsWith('http'))
-      ? window.location.origin
-      : initialMobileUrl
+    url: initialMobileUrl
   });
   const [qrCodeDataUrl, setQrCodeDataUrl] = useState<string>('');
 
@@ -1664,9 +1660,9 @@ export default function App() {
       }
     } catch {}
     return [
-      'app-netflix', 'app-youtube', 'app-prime', 'app-disney', 'app-sonyliv', 'app-spotify',
-      'app-vlc', 'app-fastcast', 'app-player', 'app-chorki', 'app-toffee',
-      'app-hoichoi', 'app-zee5', 'app-bongo', 'app-tsports', 'app-bioscope', 'app-tvweb'
+      'app-netflix', 'app-youtube', 'app-prime', 'app-spotify',
+      'app-fastcast', 'app-player', 'app-chorki', 'app-toffee',
+      'app-hoichoi', 'app-zee5', 'app-bongo'
     ];
   });
 
@@ -1689,8 +1685,7 @@ export default function App() {
   const allStoreAndCustom = useMemo(() => [...ALL_STORE_APPS, ...customApps], [customApps]);
 
   const featuredAppsRow1 = useMemo(() => {
-    const installed = allStoreAndCustom.filter(a => a.row === 'apps' && installedAppIds.includes(a.id));
-    return [...installed, PLAY_STORE_APP];
+    return allStoreAndCustom.filter(a => a.row === 'apps' && installedAppIds.includes(a.id));
   }, [allStoreAndCustom, installedAppIds]);
 
   const featuredAppsRow2 = useMemo(() => {
@@ -2063,116 +2058,9 @@ export default function App() {
   const [isOttIframeLoading, setIsOttIframeLoading] = useState(true);
   const [ytEmbedUrl, setYtEmbedUrl] = useState('https://www.youtube.com/embed/jfKfPfyJRdk?autoplay=1&rel=0');
   const [ytInput, setYtInput] = useState('');
-  const [spotifyEmbedUrl, setSpotifyEmbedUrl] = useState('https://open.spotify.com/embed/playlist/37i9dQZF1DX0XUfTFmNBRM?utm_source=generator&theme=0');
-  const [spotifyInput, setSpotifyInput] = useState('');
-  const [browserInput, setBrowserInput] = useState('');
-  const [ottSearchInput, setOttSearchInput] = useState('');
   const [ottCustomLink, setOttCustomLink] = useState('');
-  const [ottStreamError, setOttStreamError] = useState<string | null>(null);
-  const [ottM3uCopied, setOttM3uCopied] = useState(false);
   const ottVideoRef = useRef<HTMLVideoElement>(null);
   const ottHlsRef = useRef<Hls | null>(null);
-
-  const extractSpotifyEmbed = useCallback((input: string): string | null => {
-    const trimmed = input.trim();
-    if (!trimmed) return null;
-    try {
-      const u = new URL(trimmed.startsWith('http') ? trimmed : 'https://' + trimmed);
-      if (u.hostname.includes('spotify.com')) {
-        const parts = u.pathname.split('/').filter(Boolean);
-        const typeIdx = parts.findIndex(p => ['track', 'album', 'playlist', 'artist', 'episode', 'show'].includes(p));
-        if (typeIdx !== -1 && parts[typeIdx + 1]) {
-          return `https://open.spotify.com/embed/${parts[typeIdx]}/${parts[typeIdx + 1]}?utm_source=generator&theme=0`;
-        }
-      }
-    } catch {}
-    return null;
-  }, []);
-
-  const getOttSearchUrl = useCallback((app: TVApp, q: string): string => {
-    const enc = encodeURIComponent(q.trim());
-    switch (app.id) {
-      case 'app-netflix': return `https://www.netflix.com/search?q=${enc}`;
-      case 'app-chorki': return `https://www.chorki.com/search?q=${enc}`;
-      case 'app-toffee': return `https://toffeelive.com/search?q=${enc}`;
-      case 'app-prime': return `https://www.primevideo.com/search/ref=atv_nb_sr?phrase=${enc}`;
-      case 'app-disney': return `https://www.hotstar.com/explore?search_query=${enc}`;
-      case 'app-hoichoi': return `https://www.hoichoi.tv/search?q=${enc}`;
-      case 'app-zee5': return `https://www.zee5.com/search?q=${enc}`;
-      case 'app-bongo': return `https://bongobd.com/search?q=${enc}`;
-      case 'app-sonyliv': return `https://www.sonyliv.com/search?q=${enc}`;
-      case 'app-jiocinema': return `https://www.jiocinema.com/search?q=${enc}`;
-      case 'app-crunchyroll': return `https://www.crunchyroll.com/search?q=${enc}`;
-      case 'app-appletv': return `https://tv.apple.com/search?term=${enc}`;
-      default: return `https://www.google.com/search?q=${encodeURIComponent(`${app.name} ${q.trim()}`)}`;
-    }
-  }, []);
-
-  const getRelatedOttChannels = useCallback((app: TVApp | null): Channel[] => {
-    if (!app || channels.length === 0) return [];
-    let matcher: (c: Channel) => boolean;
-    switch (app.id) {
-      case 'app-tsports':
-      case 'app-toffee':
-      case 'app-sonyliv':
-        matcher = (c) => /sport|cricket|football|t sports|star sports|ten|willow|sony|gtv/i.test(`${c.name} ${c.group}`);
-        break;
-      case 'app-chorki':
-      case 'app-hoichoi':
-      case 'app-bongo':
-      case 'app-bioscope':
-      case 'app-iscreen':
-        matcher = (c) => /deepto|channel i|ntv|rtv|jalsha|zee bangla|colors bangla|maasranga|movie bangla|atn/i.test(`${c.name} ${c.group}`);
-        break;
-      case 'app-zee5':
-      case 'app-disney':
-      case 'app-jiocinema':
-        matcher = (c) => /zee|colors|jalsha|star|sony|b4u|goldmines|indian/i.test(`${c.name} ${c.group}`);
-        break;
-      case 'app-spotify':
-      case 'app-ytmusic':
-        matcher = (c) => /music|sangeet|9x|mtv|gaan|song/i.test(`${c.name} ${c.group}`);
-        break;
-      case 'app-netflix':
-      case 'app-prime':
-      case 'app-appletv':
-      case 'app-crunchyroll':
-        matcher = (c) => /movie|cinema|film|jalsha|b4u|hollywood|bollywood|nat geo|discovery|kids|anime/i.test(`${c.name} ${c.group}`);
-        break;
-      default:
-        matcher = (c) => /bangladesh|movie|sports|entertainment/i.test(`${c.group}`);
-    }
-    const matched = channels.filter(c => c.url && c.url.startsWith('https://') && matcher(c));
-    if (matched.length >= 4) return matched.slice(0, 8);
-    const fallback = channels.filter(c => c.url && c.url.startsWith('https://')).slice(0, 8);
-    return [...matched, ...fallback.filter(f => !matched.some(m => m.id === f.id))].slice(0, 8);
-  }, [channels]);
-
-  const copySazibM3uUrl = useCallback(() => {
-    const m3uUrl = 'https://sazib-tv-admin.vercel.app/playlist.m3u';
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(m3uUrl).catch(() => {});
-    }
-    setOttM3uCopied(true);
-    setTimeout(() => setOttM3uCopied(false), 2500);
-    showOsd('📋 M3U প্লেলিস্ট কপি হয়েছে', 'VLC / MX Player / KODI তে পেস্ট করে চালাতে পারবেন');
-  }, [showOsd]);
-
-  const downloadSazibM3u = useCallback(() => {
-    const lines = ['#EXTM3U'];
-    channels.forEach(c => {
-      if (!c.url) return;
-      lines.push(`#EXTINF:-1 tvg-logo="${c.logo || ''}" group-title="${c.group || 'Live TV'}",${c.name}`);
-      lines.push(c.url);
-    });
-    const blob = new Blob([lines.join('\n')], { type: 'audio/x-mpegurl' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'sazib-tv-channels.m3u';
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
-    showOsd('📥 M3U ফাইল ডাউনলোড হচ্ছে', `${channels.length}টি চ্যানেল সহ`);
-  }, [channels, showOsd]);
 
   const extractYoutubeEmbed = useCallback((input: string): string | null => {
     const trimmed = input.trim();
@@ -2220,6 +2108,11 @@ export default function App() {
       setShowMobileConnect(true);
       return;
     }
+    if (app.id === 'app-player' && channels.length > 0) {
+      setActive(channels[0]);
+      showOsd('🎬 Sazib 4K Player', channels[0].name, channels[0].logo);
+      return;
+    }
     if (videoRef.current) {
       videoRef.current.pause();
     }
@@ -2227,15 +2120,12 @@ export default function App() {
     setActiveOtt(app);
     setOttMode(preferredMode);
     setOttCustomLink('');
-    setOttSearchInput('');
-    setBrowserInput('');
-    setOttStreamError(null);
     setIsOttIframeLoading(true);
     setTimeout(() => {
       setIsOttIframeLoading(false);
     }, 1800);
     showOsd(app.name, app.subtitle || 'OTT Platform', app.logo);
-  }, [showOsd]);
+  }, [showOsd, channels]);
 
   // Auto-dismiss OTT loading pill on webview events or timer
   useEffect(() => {
@@ -2281,9 +2171,7 @@ export default function App() {
     const video = ottVideoRef.current;
     if (!video) return;
 
-    setOttStreamError(null);
     let ottWatchdog: any = null;
-    let fatalRetries = 0;
 
     if (Hls.isSupported() && activeOtt.url.includes('.m3u8')) {
       if (ottHlsRef.current) ottHlsRef.current.destroy();
@@ -2292,35 +2180,25 @@ export default function App() {
       hls.loadSource(activeOtt.url);
       hls.attachMedia(video);
       hls.on(Hls.Events.MANIFEST_PARSED, () => {
-        setOttStreamError(null);
         video.play().catch(() => {});
       });
       hls.on(Hls.Events.ERROR, (_evt, data) => {
         if (data.fatal) {
-          fatalRetries++;
-          if (fatalRetries <= 2) {
-            if (data.type === Hls.ErrorTypes.NETWORK_ERROR) {
-              hls.startLoad();
-            } else if (data.type === Hls.ErrorTypes.MEDIA_ERROR) {
-              hls.recoverMediaError();
-            } else {
-              try {
-                hls.startLoad();
-              } catch {
-                hls.destroy();
-              }
-            }
+          if (data.type === Hls.ErrorTypes.NETWORK_ERROR) {
+            hls.startLoad();
+          } else if (data.type === Hls.ErrorTypes.MEDIA_ERROR) {
+            hls.recoverMediaError();
           } else {
-            setOttStreamError('এই স্ট্রিমটি বর্তমানে রেসপন্স করছে না। নিচের অন্য লাইভ চ্যানেল বা অফিসিয়াল অ্যাপ বাটন ট্রাই করুন।');
-            try { hls.destroy(); } catch {}
+            try {
+              hls.startLoad();
+            } catch {
+              hls.destroy();
+            }
           }
         }
       });
     } else {
       video.src = activeOtt.url;
-      video.onerror = () => {
-        setOttStreamError('ভিডিওটি লোড হয়নি। নিচের অন্য লাইভ চ্যানেল বা অফিসিয়াল ওয়েব অ্যাপে দেখুন।');
-      };
       video.play().catch(() => {});
     }
 
@@ -4827,271 +4705,8 @@ export default function App() {
                       />
                     </div>
                   </div>
-                ) : activeOtt.id === 'app-spotify' ? (
-                  /* 100% WORKING IN-APP SPOTIFY MUSIC STUDIO */
-                  <div className="ott-web-yt-studio">
-                    <form
-                      className="ott-yt-toolbar"
-                      onSubmit={(e) => {
-                        e.preventDefault();
-                        const embed = extractSpotifyEmbed(spotifyInput);
-                        if (embed) {
-                          setSpotifyEmbedUrl(embed);
-                          showOsd('🎵 Spotify', 'মিউজিক চালু হয়েছে');
-                        } else if (spotifyInput.trim()) {
-                          launchOttExternal(`https://open.spotify.com/search/${encodeURIComponent(spotifyInput.trim())}`, 'Spotify Search');
-                        }
-                      }}
-                    >
-                      <div className="ott-yt-search-wrap">
-                        <Search size={16} color="#1db954" />
-                        <input
-                          type="text"
-                          placeholder="যেকোনো Spotify লিংক পেস্ট করুন বা গানের নাম লিখে সার্চ করুন..."
-                          value={spotifyInput}
-                          onChange={(e) => setSpotifyInput(e.target.value)}
-                        />
-                      </div>
-                      <button type="submit" className="tv-btn primary" style={{ height: '38px', padding: '0 16px', background: '#1db954', color: '#041209' }}>
-                        <Play size={15} /> Play / Search
-                      </button>
-                      <button
-                        type="button"
-                        className="tv-btn secondary"
-                        style={{ height: '38px', padding: '0 14px' }}
-                        onClick={() => launchOttExternal('https://open.spotify.com', 'Spotify')}
-                      >
-                        <ExternalLink size={15} /> Open Full Spotify
-                      </button>
-                    </form>
-
-                    <div className="ott-yt-quick-chips">
-                      <button onClick={() => setSpotifyEmbedUrl('https://open.spotify.com/embed/playlist/37i9dQZF1DX0XUfTFmNBRM?utm_source=generator&theme=0')}>🔥 Hot Hits India / Bangla</button>
-                      <button onClick={() => setSpotifyEmbedUrl('https://open.spotify.com/embed/playlist/37i9dQZF1DXcBWIGoYBM5M?utm_source=generator&theme=0')}>🌍 Global Top Hits</button>
-                      <button onClick={() => setSpotifyEmbedUrl('https://open.spotify.com/embed/playlist/37i9dQZF1DWWQRwui0ExPn?utm_source=generator&theme=0')}>🎧 Lo-Fi Chill Beats</button>
-                      <button onClick={() => setSpotifyEmbedUrl('https://open.spotify.com/embed/playlist/37i9dQZF1DXbTxeAdrVG2l?utm_source=generator&theme=0')}>🎸 All Out 90s</button>
-                      <button onClick={() => setOttMode('stream')}>📺 Live Music TV (Sangeet Bangla)</button>
-                    </div>
-
-                    <div className="ott-yt-frame-wrap" style={{ padding: '16px', background: '#0b0f19' }}>
-                      <iframe
-                        id="ott-browser-iframe"
-                        src={spotifyEmbedUrl}
-                        title="Spotify Player"
-                        className="tv-ott-iframe"
-                        style={{ borderRadius: '14px' }}
-                        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                        loading="lazy"
-                      />
-                    </div>
-                  </div>
-                ) : activeOtt.id === 'app-tvweb' ? (
-                  /* SMART TV WEB BROWSER & PORTAL HUB */
-                  <div className="ott-web-launcher-hub">
-                    <div className="ott-launcher-card" style={{ borderColor: 'rgba(56, 189, 248, 0.45)', maxWidth: '820px' }}>
-                      <div className="ott-launcher-hero">
-                        <div className="ott-launcher-icon" style={{ background: '#0284c7', color: '#fff' }}>
-                          <Globe2 size={34} />
-                        </div>
-                        <div className="ott-launcher-info">
-                          <div className="ott-verified-pill">
-                            <ShieldCheck size={13} /> SMART TV BROWSER HUB
-                          </div>
-                          <h2>TVWeb Smart Browser</h2>
-                          <p>যেকোনো ওয়েবসাইট ভিজিট করুন অথবা গুগলে সরাসরি সার্চ করুন। এক ক্লিকেই আপনার পছন্দের ওটিটি বা নিউজ সাইট ওপেন হবে।</p>
-                        </div>
-                      </div>
-
-                      <form
-                        className="ott-custom-play-box"
-                        onSubmit={(e) => {
-                          e.preventDefault();
-                          const raw = browserInput.trim();
-                          if (!raw) return;
-                          const isUrl = /^(https?:\/\/)?([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}(\/.*)?$/.test(raw);
-                          const target = isUrl
-                            ? (raw.startsWith('http') ? raw : `https://${raw}`)
-                            : `https://www.google.com/search?q=${encodeURIComponent(raw)}`;
-                          launchOttExternal(target, isUrl ? raw : `Google: ${raw}`);
-                        }}
-                      >
-                        <input
-                          type="text"
-                          placeholder="ওয়েবসাইট অ্যাড্রেস (যেমন: prothomalo.com) অথবা গুগলে যা খুঁজতে চান লিখুন..."
-                          value={browserInput}
-                          onChange={(e) => setBrowserInput(e.target.value)}
-                        />
-                        <button type="submit" className="tv-btn primary" style={{ height: '42px', padding: '0 20px', whiteSpace: 'nowrap' }}>
-                          <Search size={15} /> Go / Search
-                        </button>
-                      </form>
-
-                      <div className="ott-browser-bookmarks">
-                        {[
-                          { label: '🔍 Google', url: 'https://www.google.com' },
-                          { label: '▶️ YouTube', url: 'https://www.youtube.com' },
-                          { label: '🎬 Chorki', url: 'https://www.chorki.com' },
-                          { label: '⚽ Toffee', url: 'https://toffeelive.com' },
-                          { label: '🍿 Netflix', url: 'https://www.netflix.com' },
-                          { label: '🎭 Hoichoi', url: 'https://www.hoichoi.tv' },
-                          { label: '🏏 Cricbuzz', url: 'https://www.cricbuzz.com' },
-                          { label: '📰 Prothom Alo', url: 'https://www.prothomalo.com' },
-                          { label: '📘 Facebook', url: 'https://www.facebook.com' },
-                          { label: '📚 Wikipedia', url: 'https://bn.wikipedia.org' }
-                        ].map(bm => (
-                          <button
-                            key={bm.label}
-                            type="button"
-                            className="ott-bookmark-tile"
-                            onClick={() => launchOttExternal(bm.url, bm.label)}
-                          >
-                            <span>{bm.label}</span>
-                            <ExternalLink size={13} />
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                ) : (activeOtt.id === 'app-vlc' || activeOtt.id === 'app-mxplayer' || activeOtt.id === 'app-kodi') ? (
-                  /* EXTERNAL MEDIA PLAYER INTEGRATION HUB (VLC / MX PLAYER / KODI) */
-                  <div className="ott-web-launcher-hub">
-                    <div className="ott-launcher-card" style={{ borderColor: 'rgba(249, 115, 22, 0.45)', maxWidth: '780px' }}>
-                      <div className="ott-launcher-hero">
-                        <div
-                          className="ott-launcher-icon"
-                          style={{ background: activeOtt.bgColor || '#ff8800', color: activeOtt.textColor || '#fff' }}
-                        >
-                          <MonitorPlay size={34} />
-                        </div>
-                        <div className="ott-launcher-info">
-                          <div className="ott-verified-pill">
-                            <ShieldCheck size={13} /> EXTERNAL PLAYER & M3U SYNC
-                          </div>
-                          <h2>{activeOtt.name}</h2>
-                          <p>Sazib TV-র সব {channels.length}টি লাইভ চ্যানেল সরাসরি {activeOtt.name}-এ চালাতে নিচের M3U প্লেলিস্ট লিংক কপি বা ডাউনলোড করুন।</p>
-                        </div>
-                      </div>
-
-                      <div className="ott-m3u-sync-box">
-                        <div className="ott-m3u-url-label">Sazib TV Live M3U Playlist URL ({channels.length} Channels)</div>
-                        <div className="ott-m3u-url-row">
-                          <code>https://sazib-tv-admin.vercel.app/playlist.m3u</code>
-                          <button type="button" className="tv-btn primary" onClick={copySazibM3uUrl}>
-                            {ottM3uCopied ? <Check size={15} /> : <Copy size={15} />}
-                            <span>{ottM3uCopied ? 'Copied!' : 'Copy M3U'}</span>
-                          </button>
-                        </div>
-                      </div>
-
-                      <div className="ott-launcher-actions">
-                        <button type="button" className="ott-launch-stream-btn" onClick={downloadSazibM3u}>
-                          <Download size={19} />
-                          <span>📥 Download M3U Playlist ({channels.length} Ch)</span>
-                        </button>
-                        {activeOtt.webUrl && (
-                          <button
-                            type="button"
-                            className="ott-launch-primary-btn"
-                            onClick={() => launchOttExternal(activeOtt.webUrl || '', activeOtt.name)}
-                          >
-                            <ExternalLink size={19} />
-                            <span>🚀 Open / Download {activeOtt.name}</span>
-                          </button>
-                        )}
-                      </div>
-
-                      <form
-                        className="ott-custom-play-box"
-                        onSubmit={(e) => {
-                          e.preventDefault();
-                          const link = ottCustomLink.trim();
-                          if (!link) return;
-                          setActiveOtt({ ...activeOtt, url: link });
-                          setOttMode('stream');
-                          showOsd('▶️ 4K স্ট্রিম চালু হয়েছে', activeOtt.name);
-                        }}
-                      >
-                        <input
-                          type="text"
-                          placeholder="অথবা যেকোনো .m3u8 / .mp4 লিংক এখানে পেস্ট করে সরাসরি অ্যাপেই প্লে করুন..."
-                          value={ottCustomLink}
-                          onChange={(e) => setOttCustomLink(e.target.value)}
-                        />
-                        <button type="submit" className="tv-btn primary" style={{ height: '40px', padding: '0 16px', whiteSpace: 'nowrap' }}>
-                          <Play size={15} /> Play Now
-                        </button>
-                      </form>
-                    </div>
-                  </div>
-                ) : activeOtt.id === 'app-player' ? (
-                  /* SAZIB 4K ULTRA HD PLAYER HUB */
-                  <div className="ott-web-launcher-hub">
-                    <div className="ott-launcher-card" style={{ borderColor: 'rgba(14, 165, 233, 0.5)', maxWidth: '800px' }}>
-                      <div className="ott-launcher-hero">
-                        <div className="ott-launcher-icon" style={{ background: '#0072ce', color: '#fff' }}>
-                          <Play size={34} />
-                        </div>
-                        <div className="ott-launcher-info">
-                          <div className="ott-verified-pill">
-                            <ShieldCheck size={13} /> BUILT-IN 4K HLS & MP4 ENGINE
-                          </div>
-                          <h2>Sazib 4K Ultra HD Player</h2>
-                          <p>যেকোনো লাইভ .m3u8, .mp4 অথবা YouTube লিংক পেস্ট করে সরাসরি ৪কে কোয়ালিটিতে দেখুন, অথবা নিচ থেকে লাইভ চ্যানেল চালু করুন।</p>
-                        </div>
-                      </div>
-
-                      <form
-                        className="ott-custom-play-box"
-                        onSubmit={(e) => {
-                          e.preventDefault();
-                          const link = ottCustomLink.trim();
-                          if (!link) return;
-                          const ytEmbed = extractYoutubeEmbed(link);
-                          if (ytEmbed) {
-                            setYtEmbedUrl(ytEmbed);
-                            const ytApp = ALL_STORE_APPS.find(a => a.id === 'app-youtube');
-                            if (ytApp) setActiveOtt(ytApp);
-                            return;
-                          }
-                          setActiveOtt({ ...activeOtt, url: link });
-                          setOttMode('stream');
-                          showOsd('▶️ Sazib 4K Player', 'কাস্টম স্ট্রিম চালু হয়েছে');
-                        }}
-                      >
-                        <input
-                          type="text"
-                          placeholder="যেকোনো .m3u8 / .mp4 / YouTube ভিডিও লিংক পেস্ট করুন..."
-                          value={ottCustomLink}
-                          onChange={(e) => setOttCustomLink(e.target.value)}
-                        />
-                        <button type="submit" className="tv-btn primary" style={{ height: '42px', padding: '0 18px', whiteSpace: 'nowrap' }}>
-                          <Play size={15} /> Play 4K
-                        </button>
-                      </form>
-
-                      <div className="ott-related-live-section">
-                        <div className="ott-related-title">📺 কুইক লাইভ চ্যানেল প্লে ({channels.length} চ্যানেল অ্যাভেইলেবল)</div>
-                        <div className="ott-related-chips">
-                          {channels.slice(0, 10).map(ch => (
-                            <button
-                              key={ch.id}
-                              type="button"
-                              className="ott-live-ch-chip"
-                              onClick={() => {
-                                setActiveOtt(null);
-                                setActive(ch);
-                                showOsd('🎬 Sazib 4K Player', ch.name, ch.logo);
-                              }}
-                            >
-                              <Play size={12} /> {ch.name}
-                            </button>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
                 ) : (
-                  /* CUSTOMER-READY OTT LAUNCH, SEARCH & LIVE STREAM HUB FOR WEB BROWSERS */
+                  /* CUSTOMER-READY OTT LAUNCH & STREAM HUB FOR WEB BROWSERS (NO BLOCKED IFRAME!) */
                   <div className="ott-web-launcher-hub">
                     <div
                       className="ott-launcher-card"
@@ -5142,50 +4757,9 @@ export default function App() {
                         )}
                       </div>
 
-                      {/* Direct Search inside this OTT Platform */}
-                      {activeOtt.webUrl && (
-                        <form
-                          className="ott-custom-play-box"
-                          onSubmit={(e) => {
-                            e.preventDefault();
-                            if (!ottSearchInput.trim()) return;
-                            launchOttExternal(getOttSearchUrl(activeOtt, ottSearchInput), `${activeOtt.name} Search`);
-                          }}
-                        >
-                          <input
-                            type="text"
-                            placeholder={`🔍 ${activeOtt.name}-এ মুভি, নাটক বা ওয়েব সিরিজ খুঁজুন...`}
-                            value={ottSearchInput}
-                            onChange={(e) => setOttSearchInput(e.target.value)}
-                          />
-                          <button type="submit" className="tv-btn secondary" style={{ height: '40px', padding: '0 16px', whiteSpace: 'nowrap' }}>
-                            <Search size={15} /> খুঁজুন
-                          </button>
-                        </form>
-                      )}
-
-                      {/* Related Live Channels Quick-Play right inside OTT Hub */}
-                      {getRelatedOttChannels(activeOtt).length > 0 && (
-                        <div className="ott-related-live-section">
-                          <div className="ott-related-title">📺 অ্যাপের ভিতরেই সরাসরি লাইভ দেখুন (১ ক্লিকেই চলবে):</div>
-                          <div className="ott-related-chips">
-                            {getRelatedOttChannels(activeOtt).map(ch => (
-                              <button
-                                key={ch.id}
-                                type="button"
-                                className="ott-live-ch-chip"
-                                onClick={() => {
-                                  setActiveOtt({ ...activeOtt, url: ch.url, subtitle: `Live: ${ch.name}` });
-                                  setOttMode('stream');
-                                  showOsd(`📺 ${ch.name}`, activeOtt.name, ch.logo);
-                                }}
-                              >
-                                <Play size={12} /> {ch.name}
-                              </button>
-                            ))}
-                          </div>
-                        </div>
-                      )}
+                      <div className="ott-launcher-note">
+                        💡 নিরাপত্তা, নিজের অ্যাকাউন্টে লগইন এবং ফুল এইচডি/৪কে (DRM) ভিডিও প্লেব্যাকের জন্য <b>{activeOtt.name}</b> সরাসরি অফিসিয়াল অ্যাপ/উইন্ডোতে চালু হবে যাতে কোনো বাফারিং বা ব্লকিং ছাড়াই দেখতে পারেন।
+                      </div>
 
                       {/* Direct Stream / Video Link Player inside OTT Hub */}
                       <form
@@ -5217,10 +4791,10 @@ export default function App() {
                         </button>
                       </form>
 
-                      {/* Quick Switch Popular OTT Platforms + App Store */}
+                      {/* Quick Switch Popular OTT Platforms */}
                       <div className="ott-quick-switch-row">
                         <span className="ott-quick-label">{t.popularOtt}</span>
-                        {['app-netflix', 'app-chorki', 'app-toffee', 'app-hoichoi', 'app-youtube', 'app-spotify', 'app-prime', 'app-bongo', 'app-tsports'].map(id => {
+                        {['app-netflix', 'app-chorki', 'app-toffee', 'app-hoichoi', 'app-youtube', 'app-prime', 'app-bongo', 'app-tsports'].map(id => {
                           const targetApp = ALL_STORE_APPS.find(a => a.id === id);
                           if (!targetApp) return null;
                           return (
@@ -5234,17 +4808,6 @@ export default function App() {
                             </button>
                           );
                         })}
-                        <button
-                          type="button"
-                          className="ott-quick-chip"
-                          style={{ borderColor: '#34d399', color: '#34d399' }}
-                          onClick={() => {
-                            setActiveOtt(null);
-                            setShowPlayStoreHub(true);
-                          }}
-                        >
-                          + App Store
-                        </button>
                       </div>
                     </div>
                   </div>
@@ -5252,61 +4815,13 @@ export default function App() {
               </div>
             ) : (
               <div className="tv-ott-stream-container">
-                <div className="tv-ott-stream-video-wrap">
-                  <video
-                    ref={ottVideoRef}
-                    controls
-                    autoPlay
-                    playsInline
-                    className="tv-video-element"
-                  />
-                  {ottStreamError && (
-                    <div className="ott-stream-error-banner">
-                      <span>⚠️ {ottStreamError}</span>
-                      <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-                        {activeOtt.webUrl && (
-                          <button
-                            type="button"
-                            className="tv-btn primary"
-                            style={{ height: '34px', padding: '0 14px', fontSize: '12px' }}
-                            onClick={() => launchOttExternal(activeOtt.webUrl || '', activeOtt.name)}
-                          >
-                            <ExternalLink size={14} /> অফিসিয়াল {activeOtt.name} খুলুন
-                          </button>
-                        )}
-                        <button
-                          type="button"
-                          className="tv-btn secondary"
-                          style={{ height: '34px', padding: '0 14px', fontSize: '12px' }}
-                          onClick={() => setOttMode('web')}
-                        >
-                          হাব-এ ফিরে যান
-                        </button>
-                      </div>
-                    </div>
-                  )}
-                </div>
-                {getRelatedOttChannels(activeOtt).length > 0 && (
-                  <div className="ott-stream-switcher-bar">
-                    <span className="ott-switcher-label">📺 লাইভ চ্যানেল বদলান:</span>
-                    <div className="ott-switcher-scroll">
-                      {getRelatedOttChannels(activeOtt).map(ch => (
-                        <button
-                          key={ch.id}
-                          type="button"
-                          className={`ott-switcher-pill ${activeOtt.url === ch.url ? 'active' : ''}`}
-                          onClick={() => {
-                            setOttStreamError(null);
-                            setActiveOtt({ ...activeOtt, url: ch.url, subtitle: `Live: ${ch.name}` });
-                            showOsd(`📺 ${ch.name}`, activeOtt.name, ch.logo);
-                          }}
-                        >
-                          {ch.name}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                )}
+                <video
+                  ref={ottVideoRef}
+                  controls
+                  autoPlay
+                  playsInline
+                  className="tv-video-element"
+                />
               </div>
             )}
           </div>

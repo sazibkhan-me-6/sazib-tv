@@ -1591,7 +1591,7 @@ export default function App() {
   const searchInputRef = useRef<HTMLInputElement>(null);
 
   // Focus item for Leanback Keyboard / Remote Navigation
-  const [focusedId, setFocusedId] = useState<string>('app-playstore');
+  const [focusedId, setFocusedId] = useState<string>('app-netflix');
 
   // Google Account & Authentication State
   const [googleUser, setGoogleUser] = useState<{ name: string; email: string } | null>(() => {
@@ -1647,7 +1647,7 @@ export default function App() {
   const allStoreAndCustom = useMemo(() => [...ALL_STORE_APPS, ...customApps], [customApps]);
 
   const featuredAppsRow1 = useMemo(() => {
-    return [PLAY_STORE_APP, ...allStoreAndCustom.filter(a => a.row === 'apps' && installedAppIds.includes(a.id))];
+    return allStoreAndCustom.filter(a => a.row === 'apps' && installedAppIds.includes(a.id));
   }, [allStoreAndCustom, installedAppIds]);
 
   const featuredAppsRow2 = useMemo(() => {
@@ -2742,15 +2742,6 @@ export default function App() {
   // Spatial Navigation Layout Structure
   const navRows = useMemo(() => [
     {
-      id: 'row-playstore',
-      railId: 'rail-playstore',
-      label: t.railPlayStore,
-      icon: <PlayStoreIcon size={24} />,
-      iconClass: 'playstore-circle',
-      title: t.railPlayStore,
-      items: ['app-playstore']
-    },
-    {
       id: 'row-apps',
       railId: 'rail-apps',
       label: t.railApps,
@@ -3034,8 +3025,8 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
     const mainEl = document.querySelector('.sazib-tv-leanback');
     if (mainEl) mainEl.scrollTo({ top: 0, behavior: 'smooth' });
-    setFocusedId('rail-playstore');
-    const rowEl = document.getElementById('row-playstore');
+    setFocusedId('rail-apps');
+    const rowEl = document.getElementById('row-apps');
     if (rowEl) rowEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
     showOsd('🏠 হোম স্ক্রিন', 'Sazib TV Home');
     setMessage('🏠 Sazib TV Home');
@@ -3943,30 +3934,7 @@ export default function App() {
         ) : (
           /* STANDARD LEANBACK ROWS (EXACTLY LIKE USER'S IMAGE) */
           <div className="leanback-rows">
-            {/* ROW 0: GOOGLE PLAY STORE LEFT RAIL BUTTON & STORE ACCESS */}
-            <div className="leanback-row" id="row-playstore">
-              <LeanbackRailButton
-                id="rail-playstore"
-                label={t.railPlayStore}
-                seeAllText={t.seeAll}
-                icon={<PlayStoreIcon size={26} />}
-                iconClass="playstore-circle"
-                isFocused={focusedId === 'rail-playstore'}
-                onFocus={() => setFocusedId('rail-playstore')}
-                onClick={() => handleRailClick(navRows[0])}
-              />
-              <div className="row-cards-scroll">
-                <LeanbackAppCard
-                  key={PLAY_STORE_APP.id}
-                  app={PLAY_STORE_APP}
-                  isFocused={focusedId === PLAY_STORE_APP.id}
-                  onFocus={() => setFocusedId(PLAY_STORE_APP.id)}
-                  onClick={() => setShowPlayStoreHub(true)}
-                />
-              </div>
-            </div>
-
-            {/* ROW 1: APPS (Red 9-dot Icon Rail + Netflix Active Focus Card) */}
+            {/* ROW 0: APPS (Red 9-dot Icon Rail + Netflix Active Focus Card) */}
             <div className="leanback-row" id="row-apps">
               <LeanbackRailButton
                 id="rail-apps"
@@ -3976,7 +3944,7 @@ export default function App() {
                 iconClass="red-circle"
                 isFocused={focusedId === 'rail-apps'}
                 onFocus={() => setFocusedId('rail-apps')}
-                onClick={() => handleRailClick(navRows[1])}
+                onClick={() => handleRailClick(navRows[0])}
               />
               <div className="row-cards-scroll">
                 {featuredAppsRow1.map(app => (
@@ -3985,16 +3953,13 @@ export default function App() {
                     app={app}
                     isFocused={focusedId === app.id}
                     onFocus={() => setFocusedId(app.id)}
-                    onClick={() => {
-                      if (app.id === 'app-playstore') setShowPlayStoreHub(true);
-                      else openOttApp(app);
-                    }}
+                    onClick={() => openOttApp(app)}
                   />
                 ))}
               </div>
             </div>
 
-            {/* ROW 2: WIDGETS & OTT (Cyan Rounded Square Rail + Chorki, Toffee, TVWeb, AccuWeather) */}
+            {/* ROW 1: WIDGETS & OTT (Cyan Rounded Square Rail + Chorki, Toffee, TVWeb, AccuWeather) */}
             <div className="leanback-row" id="row-widgets">
               <LeanbackRailButton
                 id="rail-widgets"
@@ -4004,7 +3969,7 @@ export default function App() {
                 iconClass="cyan-square"
                 isFocused={focusedId === 'rail-widgets'}
                 onFocus={() => setFocusedId('rail-widgets')}
-                onClick={() => handleRailClick(navRows[2])}
+                onClick={() => handleRailClick(navRows[1])}
               />
               <div className="row-cards-scroll">
                 {featuredAppsRow2.map(app => (
@@ -4019,7 +3984,7 @@ export default function App() {
               </div>
             </div>
 
-            {/* ROW 3: LIVE TV (BANGLADESH) (Blue Screen Rail + Somoy, Jamuna, T Sports, BTV, NTV, RTV) */}
+            {/* ROW 2: LIVE TV (BANGLADESH) (Blue Screen Rail + Somoy, Jamuna, T Sports, BTV, NTV, RTV) */}
             <div className="leanback-row" id="row-bd">
               <LeanbackRailButton
                 id="rail-bd"
@@ -4030,7 +3995,7 @@ export default function App() {
                 iconClass="blue-square"
                 isFocused={focusedId === 'rail-bd'}
                 onFocus={() => setFocusedId('rail-bd')}
-                onClick={() => handleRailClick(navRows[3])}
+                onClick={() => handleRailClick(navRows[2])}
               />
               <div className="row-cards-scroll">
                 {bdChannels.map(c => (
@@ -4051,7 +4016,7 @@ export default function App() {
               </div>
             </div>
 
-            {/* ROW 4: INDIAN TV (Colors Bangla, Jalsha Movies, Star Sports, Goldmines) */}
+            {/* ROW 3: INDIAN TV (Colors Bangla, Jalsha Movies, Star Sports, Goldmines) */}
             <div className="leanback-row" id="row-india">
               <LeanbackRailButton
                 id="rail-india"
@@ -4062,7 +4027,7 @@ export default function App() {
                 iconClass="purple-square"
                 isFocused={focusedId === 'rail-india'}
                 onFocus={() => setFocusedId('rail-india')}
-                onClick={() => handleRailClick(navRows[4])}
+                onClick={() => handleRailClick(navRows[3])}
               />
               <div className="row-cards-scroll">
                 {indianChannels.map(c => (
@@ -4083,7 +4048,7 @@ export default function App() {
               </div>
             </div>
 
-            {/* ROW 5: SPORTS (T Sports, Star Sports 1, Red Bull TV, DD Sports) */}
+            {/* ROW 4: SPORTS (T Sports, Star Sports 1, Red Bull TV, DD Sports) */}
             <div className="leanback-row" id="row-sports">
               <LeanbackRailButton
                 id="rail-sports"
@@ -4094,7 +4059,7 @@ export default function App() {
                 iconClass="green-square"
                 isFocused={focusedId === 'rail-sports'}
                 onFocus={() => setFocusedId('rail-sports')}
-                onClick={() => handleRailClick(navRows[5])}
+                onClick={() => handleRailClick(navRows[4])}
               />
               <div className="row-cards-scroll">
                 {sportsChannels.map(c => (
@@ -4115,7 +4080,7 @@ export default function App() {
               </div>
             </div>
 
-            {/* ROW 6: MOVIES & CINEMA */}
+            {/* ROW 5: MOVIES & CINEMA */}
             <div className="leanback-row" id="row-movies">
               <LeanbackRailButton
                 id="rail-movies"
@@ -4125,7 +4090,7 @@ export default function App() {
                 iconClass="orange-square"
                 isFocused={focusedId === 'rail-movies'}
                 onFocus={() => setFocusedId('rail-movies')}
-                onClick={() => handleRailClick(navRows[6])}
+                onClick={() => handleRailClick(navRows[5])}
               />
               <div className="row-cards-scroll">
                 {movieChannels.map(c => (
@@ -4146,7 +4111,7 @@ export default function App() {
               </div>
             </div>
 
-            {/* ROW 7: NEWS 24/7 */}
+            {/* ROW 6: NEWS 24/7 */}
             <div className="leanback-row" id="row-news">
               <LeanbackRailButton
                 id="rail-news"
@@ -4156,7 +4121,7 @@ export default function App() {
                 iconClass="crimson-square"
                 isFocused={focusedId === 'rail-news'}
                 onFocus={() => setFocusedId('rail-news')}
-                onClick={() => handleRailClick(navRows[7])}
+                onClick={() => handleRailClick(navRows[6])}
               />
               <div className="row-cards-scroll">
                 {newsChannels.map(c => (
@@ -4754,7 +4719,7 @@ export default function App() {
         </div>
       )}
 
-      {/* GOOGLE PLAY STORE & SAZIB TV APP STORE HUB */}
+      {/* GOOGLE PLAY STORE REMOVED FROM UI */}
       {showPlayStoreHub && (
         <div className="tv-store-overlay">
           {/* Store Header */}

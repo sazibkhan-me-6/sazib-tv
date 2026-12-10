@@ -2839,26 +2839,31 @@ export default function App() {
     return channels.filter(c => c.name.toLowerCase().includes(q) || c.group.toLowerCase().includes(q));
   }, [channels, query]);
 
+  // Detect Electron Desktop App vs Web Version (Web version hides Apps & OTT Platform rows)
+  const isDesktopApp = typeof window !== 'undefined' && (Boolean(window.sazibApi) || navigator.userAgent.includes('Electron'));
+
   // Spatial Navigation Layout Structure
   const navRows = useMemo(() => [
-    {
-      id: 'row-apps',
-      railId: 'rail-apps',
-      label: t.railApps,
-      icon: <Grid size={22} color="#ffffff" />,
-      iconClass: 'red-circle',
-      title: t.titleApps,
-      items: featuredAppsRow1.map(a => a.id)
-    },
-    {
-      id: 'row-widgets',
-      railId: 'rail-widgets',
-      label: t.railWidgets,
-      icon: <Flame size={22} color="#ffffff" />,
-      iconClass: 'cyan-square',
-      title: t.titleWidgets,
-      items: featuredAppsRow2.map(a => a.id)
-    },
+    ...(isDesktopApp ? [
+      {
+        id: 'row-apps',
+        railId: 'rail-apps',
+        label: t.railApps,
+        icon: <Grid size={22} color="#ffffff" />,
+        iconClass: 'red-circle',
+        title: t.titleApps,
+        items: featuredAppsRow1.map(a => a.id)
+      },
+      {
+        id: 'row-widgets',
+        railId: 'rail-widgets',
+        label: t.railWidgets,
+        icon: <Flame size={22} color="#ffffff" />,
+        iconClass: 'cyan-square',
+        title: t.titleWidgets,
+        items: featuredAppsRow2.map(a => a.id)
+      }
+    ] : []),
     {
       id: 'row-bd',
       railId: 'rail-bd',
@@ -4032,57 +4037,67 @@ export default function App() {
             );
           })()
         ) : (
-          /* STANDARD LEANBACK ROWS (EXACTLY LIKE USER'S IMAGE) */
+          /* STANDARD LEANBACK ROWS */
           <div className="leanback-rows">
-            {/* ROW 0: APPS (Red 9-dot Icon Rail + Netflix Active Focus Card) */}
-            <div className="leanback-row" id="row-apps">
-              <LeanbackRailButton
-                id="rail-apps"
-                label={t.railApps}
-                seeAllText={t.seeAll}
-                icon={<Grid size={22} color="#ffffff" />}
-                iconClass="red-circle"
-                isFocused={focusedId === 'rail-apps'}
-                onFocus={() => setFocusedId('rail-apps')}
-                onClick={() => handleRailClick(navRows[0])}
-              />
-              <div className="row-cards-scroll">
-                {featuredAppsRow1.map(app => (
-                  <LeanbackAppCard
-                    key={app.id}
-                    app={app}
-                    isFocused={focusedId === app.id}
-                    onFocus={() => setFocusedId(app.id)}
-                    onClick={() => openOttApp(app)}
+            {isDesktopApp && (
+              <>
+                {/* ROW 0: APPS (Desktop App Only) */}
+                <div className="leanback-row" id="row-apps">
+                  <LeanbackRailButton
+                    id="rail-apps"
+                    label={t.railApps}
+                    seeAllText={t.seeAll}
+                    icon={<Grid size={22} color="#ffffff" />}
+                    iconClass="red-circle"
+                    isFocused={focusedId === 'rail-apps'}
+                    onFocus={() => setFocusedId('rail-apps')}
+                    onClick={() => {
+                      const r = navRows.find(x => x.railId === 'rail-apps');
+                      if (r) handleRailClick(r);
+                    }}
                   />
-                ))}
-              </div>
-            </div>
+                  <div className="row-cards-scroll">
+                    {featuredAppsRow1.map(app => (
+                      <LeanbackAppCard
+                        key={app.id}
+                        app={app}
+                        isFocused={focusedId === app.id}
+                        onFocus={() => setFocusedId(app.id)}
+                        onClick={() => openOttApp(app)}
+                      />
+                    ))}
+                  </div>
+                </div>
 
-            {/* ROW 1: WIDGETS & OTT (Cyan Rounded Square Rail + Chorki, Toffee, TVWeb, AccuWeather) */}
-            <div className="leanback-row" id="row-widgets">
-              <LeanbackRailButton
-                id="rail-widgets"
-                label={t.railWidgets}
-                seeAllText={t.seeAll}
-                icon={<Flame size={22} color="#ffffff" />}
-                iconClass="cyan-square"
-                isFocused={focusedId === 'rail-widgets'}
-                onFocus={() => setFocusedId('rail-widgets')}
-                onClick={() => handleRailClick(navRows[1])}
-              />
-              <div className="row-cards-scroll">
-                {featuredAppsRow2.map(app => (
-                  <LeanbackAppCard
-                    key={app.id}
-                    app={app}
-                    isFocused={focusedId === app.id}
-                    onFocus={() => setFocusedId(app.id)}
-                    onClick={() => openOttApp(app)}
+                {/* ROW 1: WIDGETS & OTT (Desktop App Only) */}
+                <div className="leanback-row" id="row-widgets">
+                  <LeanbackRailButton
+                    id="rail-widgets"
+                    label={t.railWidgets}
+                    seeAllText={t.seeAll}
+                    icon={<Flame size={22} color="#ffffff" />}
+                    iconClass="cyan-square"
+                    isFocused={focusedId === 'rail-widgets'}
+                    onFocus={() => setFocusedId('rail-widgets')}
+                    onClick={() => {
+                      const r = navRows.find(x => x.railId === 'rail-widgets');
+                      if (r) handleRailClick(r);
+                    }}
                   />
-                ))}
-              </div>
-            </div>
+                  <div className="row-cards-scroll">
+                    {featuredAppsRow2.map(app => (
+                      <LeanbackAppCard
+                        key={app.id}
+                        app={app}
+                        isFocused={focusedId === app.id}
+                        onFocus={() => setFocusedId(app.id)}
+                        onClick={() => openOttApp(app)}
+                      />
+                    ))}
+                  </div>
+                </div>
+              </>
+            )}
 
             {/* ROW 2: LIVE TV (BANGLADESH) (Blue Screen Rail + Somoy, Jamuna, T Sports, BTV, NTV, RTV) */}
             <div className="leanback-row" id="row-bd">
@@ -4095,7 +4110,10 @@ export default function App() {
                 iconClass="blue-square"
                 isFocused={focusedId === 'rail-bd'}
                 onFocus={() => setFocusedId('rail-bd')}
-                onClick={() => handleRailClick(navRows[2])}
+                onClick={() => {
+                  const r = navRows.find(x => x.railId === 'rail-bd');
+                  if (r) handleRailClick(r);
+                }}
               />
               <div className="row-cards-scroll">
                 {bdChannels.map(c => (
@@ -4127,7 +4145,10 @@ export default function App() {
                 iconClass="purple-square"
                 isFocused={focusedId === 'rail-india'}
                 onFocus={() => setFocusedId('rail-india')}
-                onClick={() => handleRailClick(navRows[3])}
+                onClick={() => {
+                  const r = navRows.find(x => x.railId === 'rail-india');
+                  if (r) handleRailClick(r);
+                }}
               />
               <div className="row-cards-scroll">
                 {indianChannels.map(c => (
@@ -4159,7 +4180,10 @@ export default function App() {
                 iconClass="green-square"
                 isFocused={focusedId === 'rail-sports'}
                 onFocus={() => setFocusedId('rail-sports')}
-                onClick={() => handleRailClick(navRows[4])}
+                onClick={() => {
+                  const r = navRows.find(x => x.railId === 'rail-sports');
+                  if (r) handleRailClick(r);
+                }}
               />
               <div className="row-cards-scroll">
                 {sportsChannels.map(c => (
@@ -4190,7 +4214,10 @@ export default function App() {
                 iconClass="orange-square"
                 isFocused={focusedId === 'rail-movies'}
                 onFocus={() => setFocusedId('rail-movies')}
-                onClick={() => handleRailClick(navRows[5])}
+                onClick={() => {
+                  const r = navRows.find(x => x.railId === 'rail-movies');
+                  if (r) handleRailClick(r);
+                }}
               />
               <div className="row-cards-scroll">
                 {movieChannels.map(c => (
@@ -4221,7 +4248,10 @@ export default function App() {
                 iconClass="crimson-square"
                 isFocused={focusedId === 'rail-news'}
                 onFocus={() => setFocusedId('rail-news')}
-                onClick={() => handleRailClick(navRows[6])}
+                onClick={() => {
+                  const r = navRows.find(x => x.railId === 'rail-news');
+                  if (r) handleRailClick(r);
+                }}
               />
               <div className="row-cards-scroll">
                 {newsChannels.map(c => (
@@ -5755,17 +5785,19 @@ export default function App() {
           <Tv size={20} />
           <span>{t.tv}</span>
         </button>
-        <button
-          className={`mob-nav-item ${showPlayStoreHub || activeOtt || activeCategoryRail === 'rail-widgets' ? 'active' : ''}`}
-          onClick={() => {
-            setActiveCategoryRail('rail-widgets');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            showOsd('🎬 ওটিটি ও অ্যাপস', 'সব ওটিটি প্ল্যাটফর্ম গ্রিড লেআউটে দেখানো হচ্ছে');
-          }}
-        >
-          <Grid size={20} />
-          <span>{t.ott}</span>
-        </button>
+        {isDesktopApp && (
+          <button
+            className={`mob-nav-item ${showPlayStoreHub || activeOtt || activeCategoryRail === 'rail-widgets' ? 'active' : ''}`}
+            onClick={() => {
+              setActiveCategoryRail('rail-widgets');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+              showOsd('🎬 ওটিটি ও অ্যাপস', 'সব ওটিটি প্ল্যাটফর্ম গ্রিড লেআউটে দেখানো হচ্ছে');
+            }}
+          >
+            <Grid size={20} />
+            <span>{t.ott}</span>
+          </button>
+        )}
         <button
           className={`mob-nav-item ${showAdd ? 'active' : ''}`}
           onClick={() => setShowAdd(true)}

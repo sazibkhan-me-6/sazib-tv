@@ -1438,6 +1438,56 @@ export default function App() {
     supportContact: ''
   });
 
+  // Live Top Advertising Banner / Video Ad (Controlled from Admin Panel)
+  type LiveAdConfig = {
+    enabled: boolean;
+    type: 'banner' | 'video' | 'promo';
+    title: string;
+    subtitle: string;
+    mediaUrl: string;
+    clickUrl: string;
+    ctaText: string;
+    height: 'compact' | 'medium' | 'large';
+    dismissible: boolean;
+    muted: boolean;
+    updatedAt?: string;
+  };
+  const [liveAd, setLiveAd] = useState<LiveAdConfig>({
+    enabled: false,
+    type: 'banner',
+    title: '',
+    subtitle: '',
+    mediaUrl: '',
+    clickUrl: '',
+    ctaText: 'বিস্তারিত দেখুন',
+    height: 'medium',
+    dismissible: true,
+    muted: true
+  });
+  const [adDismissedAt, setAdDismissedAt] = useState<string>('');
+
+  useEffect(() => {
+    let cancelled = false;
+    const fetchLiveAd = async () => {
+      try {
+        const res = await fetch(`/api/ads?t=${Date.now()}`, { cache: 'no-store' });
+        if (res.ok && !cancelled) {
+          const data = await res.json();
+          if (data && data.advertising) {
+            setLiveAd(prev => ({ ...prev, ...data.advertising }));
+            return;
+          }
+        }
+      } catch {}
+    };
+    fetchLiveAd();
+    const adTimer = setInterval(fetchLiveAd, 15000);
+    return () => {
+      cancelled = true;
+      clearInterval(adTimer);
+    };
+  }, []);
+
   useEffect(() => {
     let cancelled = false;
     const syncFromAdminPanel = async () => {
@@ -1448,6 +1498,9 @@ export default function App() {
           const ctrlData = await ctrlRes.json();
           if (ctrlData && typeof ctrlData === 'object') {
             setAdminControl(prev => ({ ...prev, ...ctrlData }));
+            if (ctrlData.advertising && !liveAd.updatedAt) {
+              setLiveAd(prev => ({ ...prev, ...ctrlData.advertising }));
+            }
           }
         }
       } catch {
@@ -3917,6 +3970,114 @@ export default function App() {
 
       {/* LEANBACK ROWS DASHBOARD */}
       <main className="leanback-content">
+        {/* TOP ADVERTISING BANNER / VIDEO AD (Controlled from Sazib TV Admin Panel) */}
+        {liveAd.enabled && adDismissedAt !== (liveAd.updatedAt || 'active') && (
+          <div className={`tv-top-ad-wrap ad-size-${liveAd.height || 'medium'}`}>
+            <div className="tv-top-ad-card">
+              <span className="tv-top-ad-badge">
+                {liveAd.type === 'video' ? '🎬 VIDEO AD' : '📢 SPONSORED'}
+              </span>
+
+              {liveAd.dismissible && (
+                <button
+                  type="button"
+                  className="tv-top-ad-close"
+                  title="Close Ad"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setAdDismissedAt(liveAd.updatedAt || 'active');
+                  }}
+                >
+                  <X size={15} />
+                </button>
+              )}
+
+              {liveAd.type === 'banner' && liveAd.mediaUrl ? (
+                <div
+                  className={`tv-top-ad-banner ${liveAd.clickUrl ? 'clickable' : ''}`}
+                  onClick={() => {
+                    if (liveAd.clickUrl) window.open(liveAd.clickUrl, '_blank', 'noopener,noreferrer');
+                  }}
+                >
+                  <img src={liveAd.mediaUrl} alt={liveAd.title || 'Advertisement'} className="tv-top-ad-img" />
+                  {(liveAd.title || liveAd.subtitle || liveAd.clickUrl) && (
+                    <div className="tv-top-ad-overlay">
+                      <div className="tv-top-ad-text">
+                        {liveAd.title && <strong>{liveAd.title}</strong>}
+                        {liveAd.subtitle && <span>{liveAd.subtitle}</span>}
+                      </div>
+                      {liveAd.clickUrl && (
+                        <span className="tv-top-ad-cta">{liveAd.ctaText || 'বিস্তারিত দেখুন'} ↗</span>
+                      )}
+                    </div>
+                  )}
+                </div>
+              ) : liveAd.type === 'video' && liveAd.mediaUrl ? (
+                <div className="tv-top-ad-video-box">
+                  {(() => {
+                    const ytEmbed = extractYoutubeEmbed(liveAd.mediaUrl);
+                    if (ytEmbed) {
+                      const sep = ytEmbed.includes('?') ? '&' : '?';
+                      return (
+                        <iframe
+                          src={`${ytEmbed}${sep}mute=${liveAd.muted ? 1 : 0}`}
+                          title={liveAd.title || 'Video Advertisement'}
+                          className="tv-top-ad-video"
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                          allowFullScreen
+                        />
+                      );
+                    }
+                    return (
+                      <video
+                        src={liveAd.mediaUrl}
+                        autoPlay
+                        loop
+                        playsInline
+                        muted={liveAd.muted}
+                        controls
+                        className="tv-top-ad-video"
+                      />
+                    );
+                  })()}
+                  {(liveAd.title || liveAd.clickUrl) && (
+                    <div className="tv-top-ad-video-bar">
+                      <div className="tv-top-ad-text">
+                        {liveAd.title && <strong>{liveAd.title}</strong>}
+                        {liveAd.subtitle && <span>{liveAd.subtitle}</span>}
+                      </div>
+                      {liveAd.clickUrl && (
+                        <button
+                          type="button"
+                          className="tv-top-ad-cta"
+                          onClick={() => window.open(liveAd.clickUrl, '_blank', 'noopener,noreferrer')}
+                        >
+                          {liveAd.ctaText || 'বিস্তারিত দেখুন'} ↗
+                        </button>
+                      )}
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <div
+                  className={`tv-top-ad-promo ${liveAd.clickUrl ? 'clickable' : ''}`}
+                  onClick={() => {
+                    if (liveAd.clickUrl) window.open(liveAd.clickUrl, '_blank', 'noopener,noreferrer');
+                  }}
+                >
+                  <div className="tv-top-ad-text">
+                    {liveAd.title && <strong>{liveAd.title}</strong>}
+                    {liveAd.subtitle && <span>{liveAd.subtitle}</span>}
+                  </div>
+                  {liveAd.clickUrl && (
+                    <span className="tv-top-ad-cta">{liveAd.ctaText || 'বিস্তারিত দেখুন'} ↗</span>
+                  )}
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+
         {/* SEARCH RESULTS VIEW */}
         {query ? (
           <section className="search-results-section">

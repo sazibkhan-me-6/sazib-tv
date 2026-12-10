@@ -3697,3 +3697,196 @@ button {
   }
 }
 
+/* ==================== TOP ADVERTISING BANNER & VIDEO AD ==================== */
+.tv-top-ad-wrap {
+  width: 100%;
+  padding: 0 28px 18px;
+  box-sizing: border-box;
+}
+
+.tv-top-ad-card {
+  position: relative;
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  background: rgba(15, 23, 42, 0.85);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
+}
+
+.tv-top-ad-badge {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  z-index: 12;
+  background: rgba(2, 6, 23, 0.78);
+  backdrop-filter: blur(8px);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  padding: 3px 9px;
+  border-radius: 9999px;
+  pointer-events: none;
+}
+
+.tv-top-ad-close {
+  position: absolute;
+  top: 9px;
+  right: 10px;
+  z-index: 14;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(2, 6, 23, 0.78);
+  color: #f8fafc;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tv-top-ad-close:hover {
+  background: #ef4444;
+  border-color: #f87171;
+}
+
+.tv-top-ad-banner {
+  position: relative;
+  width: 100%;
+  height: 150px;
+  background: #0b1120;
+}
+
+.ad-size-compact .tv-top-ad-banner,
+.ad-size-compact .tv-top-ad-video {
+  height: 95px;
+}
+
+.ad-size-medium .tv-top-ad-banner,
+.ad-size-medium .tv-top-ad-video {
+  height: 150px;
+}
+
+.ad-size-large .tv-top-ad-banner,
+.ad-size-large .tv-top-ad-video {
+  height: 210px;
+}
+
+.tv-top-ad-banner.clickable,
+.tv-top-ad-promo.clickable {
+  cursor: pointer;
+}
+
+.tv-top-ad-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.tv-top-ad-overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 12px 16px;
+  background: linear-gradient(transparent, rgba(2, 6, 23, 0.92));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.tv-top-ad-video-box {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #000;
+}
+
+.tv-top-ad-video {
+  width: 100%;
+  height: 150px;
+  border: none;
+  object-fit: cover;
+  display: block;
+  background: #000;
+}
+
+.tv-top-ad-video-bar {
+  padding: 10px 16px;
+  background: rgba(10, 16, 32, 0.96);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.tv-top-ad-promo {
+  width: 100%;
+  min-height: 90px;
+  padding: 34px 20px 16px;
+  background: linear-gradient(135deg, #1d4ed8, #7c3aed, #db2777);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.tv-top-ad-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.tv-top-ad-text strong {
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.tv-top-ad-text span {
+  color: #e2e8f0;
+  font-size: 12.5px;
+}
+
+.tv-top-ad-cta {
+  border: none;
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  color: #ffffff;
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.45);
+}
+
+.tv-top-ad-promo .tv-top-ad-cta {
+  background: #ffffff;
+  color: #1e1b4b;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+@media (max-width: 768px) {
+  .tv-top-ad-wrap {
+    padding: 0 12px 14px;
+  }
+  .ad-size-large .tv-top-ad-banner,
+  .ad-size-large .tv-top-ad-video {
+    height: 165px;
+  }
+  .tv-top-ad-text strong {
+    font-size: 13.5px;
+  }
+}
+
+

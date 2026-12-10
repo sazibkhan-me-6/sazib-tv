@@ -7,3 +7,10 @@ release
 *.tsbuildinfo
 .env
 .env.local
+
+android/local.properties
+android/.gradle/
+android/build/
+android/app/build/
+android/capacitor-cordova-android-plugins/build/
+android/*.apk

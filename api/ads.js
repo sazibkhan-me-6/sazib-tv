@@ -17,6 +17,9 @@ const DEFAULT_AD = {
   titleSize: 18,     // 12..42
   subtitleSize: 13,  // 10..28
   animation: 'pulse-glow', // 'none' | 'pulse-glow' | 'slide-in' | 'zoom-breathe' | 'shimmer' | 'bounce-soft' | 'marquee-text'
+  transitionStyle: 'slide', // 'slide' | 'fade' | 'zoom' | 'flip'
+  slideIntervalSec: 5, // 3..30
+  ads: [],
   dismissible: true,
   muted: true,
   updatedAt: ''
@@ -65,12 +68,24 @@ export default async function handler(req, res) {
         return Math.max(min, Math.min(max, Math.round(n)));
       };
       const allowedAnims = ['none', 'pulse-glow', 'slide-in', 'zoom-breathe', 'shimmer', 'bounce-soft', 'marquee-text'];
+      const allowedTransitions = ['slide', 'fade', 'zoom', 'flip'];
+      const rawAds = Array.isArray(incoming.ads) ? incoming.ads.slice(0, 20) : [];
+      const sanitizedAds = rawAds.map((item, idx) => ({
+        id: String(item?.id || `ad-${Date.now()}-${idx}`).slice(0, 64),
+        active: item?.active !== false,
+        type: ['banner', 'video', 'promo'].includes(item?.type) ? item.type : 'banner',
+        title: String(item?.title || '').slice(0, 160),
+        subtitle: String(item?.subtitle || '').slice(0, 260),
+        mediaUrl: String(item?.mediaUrl || '').slice(0, 350000),
+        clickUrl: String(item?.clickUrl || '').slice(0, 500),
+        ctaText: String(item?.ctaText || 'বিস্তারিত দেখুন').slice(0, 60)
+      }));
       const ad = {
         enabled: Boolean(incoming.enabled),
         type: ['banner', 'video', 'promo'].includes(incoming.type) ? incoming.type : 'banner',
         title: String(incoming.title || '').slice(0, 160),
         subtitle: String(incoming.subtitle || '').slice(0, 260),
-        mediaUrl: String(incoming.mediaUrl || '').slice(0, 450000),
+        mediaUrl: String(incoming.mediaUrl || '').slice(0, 350000),
         clickUrl: String(incoming.clickUrl || '').slice(0, 500),
         ctaText: String(incoming.ctaText || 'বিস্তারিত দেখুন').slice(0, 60),
         height: ['compact', 'medium', 'large'].includes(incoming.height) ? incoming.height : 'medium',
@@ -79,6 +94,9 @@ export default async function handler(req, res) {
         titleSize: clamp(incoming.titleSize, 12, 42, 18),
         subtitleSize: clamp(incoming.subtitleSize, 10, 28, 13),
         animation: allowedAnims.includes(incoming.animation) ? incoming.animation : 'pulse-glow',
+        transitionStyle: allowedTransitions.includes(incoming.transitionStyle) ? incoming.transitionStyle : 'slide',
+        slideIntervalSec: clamp(incoming.slideIntervalSec, 3, 30, 5),
+        ads: sanitizedAds,
         dismissible: incoming.dismissible !== false,
         muted: incoming.muted !== false,
         updatedAt: new Date().toISOString()

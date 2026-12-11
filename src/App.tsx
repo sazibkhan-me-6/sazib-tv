@@ -1448,6 +1448,11 @@ export default function App() {
     clickUrl: string;
     ctaText: string;
     height: 'compact' | 'medium' | 'large';
+    widthPercent?: number;
+    heightPx?: number;
+    titleSize?: number;
+    subtitleSize?: number;
+    animation?: 'none' | 'pulse-glow' | 'slide-in' | 'zoom-breathe' | 'shimmer' | 'bounce-soft' | 'marquee-text';
     dismissible: boolean;
     muted: boolean;
     updatedAt?: string;
@@ -1461,6 +1466,11 @@ export default function App() {
     clickUrl: '',
     ctaText: 'বিস্তারিত দেখুন',
     height: 'medium',
+    widthPercent: 100,
+    heightPx: 150,
+    titleSize: 18,
+    subtitleSize: 13,
+    animation: 'pulse-glow',
     dismissible: true,
     muted: true
   });
@@ -3971,9 +3981,21 @@ export default function App() {
       {/* LEANBACK ROWS DASHBOARD */}
       <main className="leanback-content">
         {/* TOP ADVERTISING BANNER / VIDEO AD (Controlled from Sazib TV Admin Panel) */}
-        {liveAd.enabled && adDismissedAt !== (liveAd.updatedAt || 'active') && (
-          <div className={`tv-top-ad-wrap ad-size-${liveAd.height || 'medium'}`}>
-            <div className="tv-top-ad-card">
+        {liveAd.enabled && adDismissedAt !== (liveAd.updatedAt || 'active') && (() => {
+          const wPct = Math.max(30, Math.min(100, Number(liveAd.widthPercent) || 100));
+          const fallbackH = liveAd.height === 'compact' ? 95 : liveAd.height === 'large' ? 210 : 150;
+          const hPx = Math.max(60, Math.min(420, Number(liveAd.heightPx) || fallbackH));
+          const tSize = Math.max(12, Math.min(42, Number(liveAd.titleSize) || 18));
+          const sSize = Math.max(10, Math.min(28, Number(liveAd.subtitleSize) || 13));
+          const animCls = liveAd.animation && liveAd.animation !== 'none' ? `ad-anim-${liveAd.animation}` : '';
+          const isMarquee = liveAd.animation === 'marquee-text';
+
+          return (
+          <div className="tv-top-ad-wrap">
+            <div
+              className={`tv-top-ad-card ${animCls}`}
+              style={{ width: `${wPct}%`, margin: '0 auto' }}
+            >
               <span className="tv-top-ad-badge">
                 {liveAd.type === 'video' ? '🎬 VIDEO AD' : '📢 SPONSORED'}
               </span>
@@ -3995,6 +4017,7 @@ export default function App() {
               {liveAd.type === 'banner' && liveAd.mediaUrl ? (
                 <div
                   className={`tv-top-ad-banner ${liveAd.clickUrl ? 'clickable' : ''}`}
+                  style={{ height: `${hPx}px` }}
                   onClick={() => {
                     if (liveAd.clickUrl) window.open(liveAd.clickUrl, '_blank', 'noopener,noreferrer');
                   }}
@@ -4002,9 +4025,9 @@ export default function App() {
                   <img src={liveAd.mediaUrl} alt={liveAd.title || 'Advertisement'} className="tv-top-ad-img" />
                   {(liveAd.title || liveAd.subtitle || liveAd.clickUrl) && (
                     <div className="tv-top-ad-overlay">
-                      <div className="tv-top-ad-text">
-                        {liveAd.title && <strong>{liveAd.title}</strong>}
-                        {liveAd.subtitle && <span>{liveAd.subtitle}</span>}
+                      <div className={`tv-top-ad-text ${isMarquee ? 'ad-marquee-text' : ''}`}>
+                        {liveAd.title && <strong style={{ fontSize: `${tSize}px` }}>{liveAd.title}</strong>}
+                        {liveAd.subtitle && <span style={{ fontSize: `${sSize}px` }}>{liveAd.subtitle}</span>}
                       </div>
                       {liveAd.clickUrl && (
                         <span className="tv-top-ad-cta">{liveAd.ctaText || 'বিস্তারিত দেখুন'} ↗</span>
@@ -4023,6 +4046,7 @@ export default function App() {
                           src={`${ytEmbed}${sep}mute=${liveAd.muted ? 1 : 0}`}
                           title={liveAd.title || 'Video Advertisement'}
                           className="tv-top-ad-video"
+                          style={{ height: `${hPx}px` }}
                           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                           allowFullScreen
                         />
@@ -4037,14 +4061,15 @@ export default function App() {
                         muted={liveAd.muted}
                         controls
                         className="tv-top-ad-video"
+                        style={{ height: `${hPx}px` }}
                       />
                     );
                   })()}
-                  {(liveAd.title || liveAd.clickUrl) && (
+                  {(liveAd.title || liveAd.subtitle || liveAd.clickUrl) && (
                     <div className="tv-top-ad-video-bar">
-                      <div className="tv-top-ad-text">
-                        {liveAd.title && <strong>{liveAd.title}</strong>}
-                        {liveAd.subtitle && <span>{liveAd.subtitle}</span>}
+                      <div className={`tv-top-ad-text ${isMarquee ? 'ad-marquee-text' : ''}`}>
+                        {liveAd.title && <strong style={{ fontSize: `${tSize}px` }}>{liveAd.title}</strong>}
+                        {liveAd.subtitle && <span style={{ fontSize: `${sSize}px` }}>{liveAd.subtitle}</span>}
                       </div>
                       {liveAd.clickUrl && (
                         <button
@@ -4061,13 +4086,14 @@ export default function App() {
               ) : (
                 <div
                   className={`tv-top-ad-promo ${liveAd.clickUrl ? 'clickable' : ''}`}
+                  style={{ minHeight: `${hPx}px` }}
                   onClick={() => {
                     if (liveAd.clickUrl) window.open(liveAd.clickUrl, '_blank', 'noopener,noreferrer');
                   }}
                 >
-                  <div className="tv-top-ad-text">
-                    {liveAd.title && <strong>{liveAd.title}</strong>}
-                    {liveAd.subtitle && <span>{liveAd.subtitle}</span>}
+                  <div className={`tv-top-ad-text ${isMarquee ? 'ad-marquee-text' : ''}`}>
+                    {liveAd.title && <strong style={{ fontSize: `${tSize}px` }}>{liveAd.title}</strong>}
+                    {liveAd.subtitle && <span style={{ fontSize: `${sSize}px` }}>{liveAd.subtitle}</span>}
                   </div>
                   {liveAd.clickUrl && (
                     <span className="tv-top-ad-cta">{liveAd.ctaText || 'বিস্তারিত দেখুন'} ↗</span>
@@ -4076,7 +4102,8 @@ export default function App() {
               )}
             </div>
           </div>
-        )}
+          );
+        })()}
 
         {/* SEARCH RESULTS VIEW */}
         {query ? (

@@ -11,7 +11,12 @@ const DEFAULT_AD = {
   mediaUrl: '',
   clickUrl: '',
   ctaText: 'বিস্তারিত দেখুন',
-  height: 'medium', // 'compact' | 'medium' | 'large'
+  height: 'medium', // legacy fallback
+  widthPercent: 100, // 30..100
+  heightPx: 150,     // 60..420
+  titleSize: 18,     // 12..42
+  subtitleSize: 13,  // 10..28
+  animation: 'pulse-glow', // 'none' | 'pulse-glow' | 'slide-in' | 'zoom-breathe' | 'shimmer' | 'bounce-soft' | 'marquee-text'
   dismissible: true,
   muted: true,
   updatedAt: ''
@@ -54,6 +59,12 @@ export default async function handler(req, res) {
     try {
       const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
       const incoming = body.advertising || body;
+      const clamp = (val, min, max, def) => {
+        const n = Number(val);
+        if (!Number.isFinite(n)) return def;
+        return Math.max(min, Math.min(max, Math.round(n)));
+      };
+      const allowedAnims = ['none', 'pulse-glow', 'slide-in', 'zoom-breathe', 'shimmer', 'bounce-soft', 'marquee-text'];
       const ad = {
         enabled: Boolean(incoming.enabled),
         type: ['banner', 'video', 'promo'].includes(incoming.type) ? incoming.type : 'banner',
@@ -63,6 +74,11 @@ export default async function handler(req, res) {
         clickUrl: String(incoming.clickUrl || '').slice(0, 500),
         ctaText: String(incoming.ctaText || 'বিস্তারিত দেখুন').slice(0, 60),
         height: ['compact', 'medium', 'large'].includes(incoming.height) ? incoming.height : 'medium',
+        widthPercent: clamp(incoming.widthPercent, 30, 100, 100),
+        heightPx: clamp(incoming.heightPx, 60, 420, 150),
+        titleSize: clamp(incoming.titleSize, 12, 42, 18),
+        subtitleSize: clamp(incoming.subtitleSize, 10, 28, 13),
+        animation: allowedAnims.includes(incoming.animation) ? incoming.animation : 'pulse-glow',
         dismissible: incoming.dismissible !== false,
         muted: incoming.muted !== false,
         updatedAt: new Date().toISOString()

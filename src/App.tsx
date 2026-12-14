@@ -617,8 +617,33 @@ const getUltraHlsConfig = () => ({
 });
 
 const CHANNELS_VERSION = 'sazib-tv-v6';
+const SAZIB_LIVE_ORIGIN = 'https://sazib-tv.vercel.app';
 const ADMIN_CONTROL_URL = 'https://sazib-tv-admin.vercel.app/site-control.json';
 const ADMIN_CHANNELS_URL = 'https://sazib-tv-admin.vercel.app/channels.json';
+
+const isAndroidNativeApp =
+  typeof window !== 'undefined' &&
+  (Boolean((window as any).Capacitor?.isNativePlatform?.()) ||
+    /capacitor:/i.test(window.location.protocol) ||
+    (window.location.protocol === 'https:' && window.location.hostname === 'localhost' && /Android/i.test(navigator.userAgent)));
+
+const isElectronDesktopApp =
+  typeof window !== 'undefined' &&
+  (Boolean((window as any).sazibApi) || window.location.protocol === 'file:' || /Electron/i.test(navigator.userAgent));
+
+const APP_PLATFORM: 'android' | 'pc' | 'web' = isElectronDesktopApp
+  ? 'pc'
+  : isAndroidNativeApp
+    ? 'android'
+    : 'web';
+
+const SAZIB_API_BASE =
+  typeof window !== 'undefined' &&
+  window.location.protocol === 'https:' &&
+  window.location.hostname !== 'localhost' &&
+  window.location.hostname !== '127.0.0.1'
+    ? ''
+    : SAZIB_LIVE_ORIGIN;
 
 export type AppLanguage = 'bn' | 'en' | 'hi' | 'ar' | 'ur';
 
@@ -1526,7 +1551,7 @@ export default function App() {
     let cancelled = false;
     const fetchLiveAd = async () => {
       try {
-        const res = await fetch(`/api/ads?t=${Date.now()}`, { cache: 'no-store' });
+        const res = await fetch(`${SAZIB_API_BASE}/api/ads?t=${Date.now()}`, { cache: 'no-store' });
         if (res.ok && !cancelled) {
           const data = await res.json();
           if (data && data.advertising) {
@@ -1538,9 +1563,13 @@ export default function App() {
     };
     fetchLiveAd();
     const adTimer = setInterval(fetchLiveAd, 15000);
+    window.addEventListener('focus', fetchLiveAd);
+    window.addEventListener('online', fetchLiveAd);
     return () => {
       cancelled = true;
       clearInterval(adTimer);
+      window.removeEventListener('focus', fetchLiveAd);
+      window.removeEventListener('online', fetchLiveAd);
     };
   }, []);
 
@@ -1554,8 +1583,8 @@ export default function App() {
           const ctrlData = await ctrlRes.json();
           if (ctrlData && typeof ctrlData === 'object') {
             setAdminControl(prev => ({ ...prev, ...ctrlData }));
-            if (ctrlData.advertising && !liveAd.updatedAt) {
-              setLiveAd(prev => ({ ...prev, ...ctrlData.advertising }));
+            if (ctrlData.advertising) {
+              setLiveAd(prev => (!prev.updatedAt ? { ...prev, ...ctrlData.advertising } : prev));
             }
           }
         }
@@ -1591,10 +1620,14 @@ export default function App() {
       }
     };
     syncFromAdminPanel();
-    const interval = setInterval(syncFromAdminPanel, 60000);
+    const interval = setInterval(syncFromAdminPanel, 20000);
+    window.addEventListener('focus', syncFromAdminPanel);
+    window.addEventListener('online', syncFromAdminPanel);
     return () => {
       cancelled = true;
       clearInterval(interval);
+      window.removeEventListener('focus', syncFromAdminPanel);
+      window.removeEventListener('online', syncFromAdminPanel);
     };
   }, []);
 
@@ -1936,10 +1969,10 @@ export default function App() {
       let emailDispatched = false;
       let smsDispatched = false;
       try {
-        const res = await fetch('/api/customers', {
+        const res = await fetch(`${SAZIB_API_BASE}/api/customers`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ id: newAcc.id, name, email, phone, address, nid, activationCode })
+          body: JSON.stringify({ id: newAcc.id, name, email, phone, address, nid, activationCode, platform: APP_PLATFORM })
         });
         if (res.ok) {
           const d = await res.json();
@@ -1978,7 +2011,7 @@ export default function App() {
     try {
       // Strict Customer Portal Database Verification (Google Sheet + Admin Portal + Live Signups)
       const portalSources: Promise<any[]>[] = [
-        fetch(`/api/customers?t=${Date.now()}`, { cache: 'no-store' }).then(r => (r.ok ? r.json() : [])).catch(() => []),
+        fetch(`${SAZIB_API_BASE}/api/customers?t=${Date.now()}`, { cache: 'no-store' }).then(r => (r.ok ? r.json() : [])).catch(() => []),
         fetch(`https://sazib-tv-admin.vercel.app/customers.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => (r.ok ? r.json() : [])).catch(() => [])
       ];
       const gsUrl = (adminControl as any).googleScriptUrl;
@@ -2065,7 +2098,7 @@ export default function App() {
       try {
         const ts = Date.now();
         const [metaRes, adminRes, gsRes] = await Promise.all([
-          fetch(`/api/customers?meta=1&t=${ts}`, { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null),
+          fetch(`${SAZIB_API_BASE}/api/customers?meta=1&t=${ts}`, { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null),
           fetch(`https://sazib-tv-admin.vercel.app/customers.json?t=${ts}`, { cache: 'no-store' }).then(r => (r.ok ? r.json() : [])).catch(() => []),
           (adminControl as any).googleScriptUrl
             ? fetch(`${(adminControl as any).googleScriptUrl}?t=${ts}`, { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null)
@@ -2122,6 +2155,13 @@ export default function App() {
             setAuthError(`আপনার সাবস্ক্রিপশনের মেয়াদ (${found.expiresAt}) শেষ হয়ে গেছে।`);
             return;
           }
+          const updatedPlan = found.plan || currentUser.plan;
+          const updatedExpiry = found.expiresAt || currentUser.expiresAt;
+          if (updatedPlan !== currentUser.plan || updatedExpiry !== currentUser.expiresAt) {
+            const refreshedUser = { ...currentUser, plan: updatedPlan, expiresAt: updatedExpiry };
+            setCurrentUser(refreshedUser);
+            try { localStorage.setItem('sazib_tv_current_user', JSON.stringify(refreshedUser)); } catch {}
+          }
         } else if (Array.isArray(gsRes) && gsRes.length > 0) {
           // If permanent Google Sheet DB is connected and customer is missing from it, revoke access
           setCurrentUser(null);
@@ -2137,9 +2177,13 @@ export default function App() {
 
     verifyActiveSession();
     const timer = setInterval(verifyActiveSession, 20000);
+    window.addEventListener('focus', verifyActiveSession);
+    window.addEventListener('online', verifyActiveSession);
     return () => {
       cancelled = true;
       clearInterval(timer);
+      window.removeEventListener('focus', verifyActiveSession);
+      window.removeEventListener('online', verifyActiveSession);
     };
   }, [currentUser, adminControl]);
 

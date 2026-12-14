@@ -126,9 +126,12 @@ export default async function handler(req, res) {
         const deleted = loadDeleted();
         if (body.id) deleted.add(body.id);
         if (body.phone) deleted.add(String(body.phone).toLowerCase());
+        if (body.email) deleted.add(String(body.email).toLowerCase());
         saveDeleted(deleted);
         const remaining = loadCustomers().filter(c =>
-          c.id !== body.id && (!body.phone || String(c.phone).toLowerCase() !== String(body.phone).toLowerCase())
+          c.id !== body.id &&
+          (!body.phone || String(c.phone).toLowerCase() !== String(body.phone).toLowerCase()) &&
+          (!body.email || String(c.email).toLowerCase() !== String(body.email).toLowerCase())
         );
         saveCustomersList(remaining);
         return res.status(200).json({ success: true, count: remaining.length });
@@ -140,16 +143,24 @@ export default async function handler(req, res) {
         return res.status(200).json({ success: true, count: body.customers.length });
       }
 
-      // New Customer Signup Registration
-      const { id, name, email, phone, address, nid, activationCode } = body;
+      // New Customer Signup Registration (Web, Android App, or PC Software)
+      const { id, name, email, phone, address, nid, activationCode, platform } = body;
       if (!email || !phone || !activationCode) {
         return res.status(400).json({ error: 'Missing required fields' });
       }
+
+      const rawPlatform = String(platform || '').toLowerCase();
+      const sourceLabel = rawPlatform === 'android'
+        ? 'Android App'
+        : rawPlatform === 'pc'
+          ? 'PC Software'
+          : 'Web (sazib-tv.vercel.app)';
 
       // Remove from deleted set if re-registering
       const deleted = loadDeleted();
       deleted.delete(id);
       deleted.delete(String(phone).toLowerCase());
+      deleted.delete(String(email).toLowerCase());
       saveDeleted(deleted);
 
       const expiresDate = new Date();
@@ -170,8 +181,9 @@ export default async function handler(req, res) {
         expiresAt: expiresDate.toISOString().split('T')[0],
         deviceLimit: 2,
         activeDevices: 1,
+        platform: sourceLabel,
         createdAt: new Date().toISOString().split('T')[0],
-        notes: 'Signed up via sazib-tv.vercel.app'
+        notes: `Signed up via ${sourceLabel}`
       };
 
       const list = loadCustomers();

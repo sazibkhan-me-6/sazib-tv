@@ -193,14 +193,29 @@ export default async function handler(req, res) {
         saveCustomersList(list);
       }
 
-      // Forward to Google Sheet Web App (permanent cloud backup across all site updates)
+      // Forward to Google Sheet Web App (merge existing sheet + admin list so cold containers never wipe data)
       const gsWebhook = await getGoogleSheetWebhook();
       if (gsWebhook) {
         try {
+          const [gsExisting, adminExisting] = await Promise.all([
+            fetch(`${gsWebhook}?t=${Date.now()}`, { cache: 'no-store' }).then(r => (r.ok ? r.json() : [])).catch(() => []),
+            fetch(`https://sazib-tv-admin.vercel.app/customers.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => (r.ok ? r.json() : [])).catch(() => [])
+          ]);
+          const mergedMap = new Map();
+          const addMerged = (item) => {
+            if (!item || (!item.phone && !item.email && !item.id)) return;
+            const key = String(item.phone || item.email || item.id).toLowerCase();
+            if (!mergedMap.has(key)) mergedMap.set(key, item);
+          };
+          addMerged(customerRecord);
+          for (const c of list) addMerged(c);
+          if (Array.isArray(gsExisting)) for (const c of gsExisting) addMerged(c);
+          if (Array.isArray(adminExisting)) for (const c of adminExisting) addMerged(c);
+          const mergedList = Array.from(mergedMap.values());
           await fetch(gsWebhook, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ customers: list })
+            body: JSON.stringify({ customers: mergedList })
           });
         } catch {}
       }

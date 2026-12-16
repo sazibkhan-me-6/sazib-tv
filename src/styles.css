@@ -98,6 +98,58 @@ button {
   filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.6));
 }
 
+/* TOFUN Combination Mark Logo (Brand Mark Left + Wordmark Right) */
+.tofun-combo-logo {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.tofun-combo-mark {
+  display: block;
+  flex-shrink: 0;
+  filter: drop-shadow(0 4px 12px rgba(37, 99, 235, 0.45));
+}
+
+.tofun-combo-wordmark {
+  font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  background: linear-gradient(135deg, #ffffff 0%, #e0f2fe 55%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.55));
+}
+
+.tofun-combo-logo.size-md .tofun-combo-mark {
+  width: 36px;
+  height: 36px;
+}
+
+.tofun-combo-logo.size-md .tofun-combo-wordmark {
+  font-size: 24px;
+}
+
+.tofun-combo-logo.size-lg {
+  gap: 14px;
+  justify-content: center;
+}
+
+.tofun-combo-logo.size-lg .tofun-combo-mark {
+  width: 48px;
+  height: 48px;
+}
+
+.tofun-combo-logo.size-lg .tofun-combo-wordmark {
+  font-size: 34px;
+  letter-spacing: 0.1em;
+}
+
 /* Google Assistant Dots & Search Input */
 .assistant-search {
   display: flex;
@@ -2256,6 +2308,23 @@ button {
   }
   .sazib-tv-brand-logo-img {
     height: 28px !important;
+  }
+  .tofun-combo-logo.size-md {
+    gap: 7px !important;
+  }
+  .tofun-combo-logo.size-md .tofun-combo-mark {
+    width: 28px !important;
+    height: 28px !important;
+  }
+  .tofun-combo-logo.size-md .tofun-combo-wordmark {
+    font-size: 19px !important;
+  }
+  .tofun-combo-logo.size-lg .tofun-combo-mark {
+    width: 38px !important;
+    height: 38px !important;
+  }
+  .tofun-combo-logo.size-lg .tofun-combo-wordmark {
+    font-size: 27px !important;
   }
   .assistant-dots {
     display: none !important;

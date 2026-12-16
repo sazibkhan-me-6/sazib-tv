@@ -11,9 +11,52 @@ import {
 } from 'lucide-react';
 import type { Channel, XtreamConfig } from './types';
 import defaultChannelsData from './defaultChannels.json';
-import sazibTvLogo from './assets/sazib-tv-logo.png';
 
 const DEFAULT_CHANNELS: Channel[] = defaultChannelsData as Channel[];
+
+// TOFUN Brand Combination Mark Logo (Icon Mark Left + TOFUN Wordmark Right)
+function TofunBrandLogo({ size = 'md' }: { size?: 'md' | 'lg' }) {
+  const uid = React.useId().replace(/:/g, '');
+  return (
+    <div className={`tofun-combo-logo size-${size}`} aria-label="TOFUN">
+      <svg
+        className="tofun-combo-mark"
+        viewBox="0 0 512 512"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id={`tofunBg-${uid}`} x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#06b6d4" />
+            <stop offset="38%" stopColor="#2563eb" />
+            <stop offset="72%" stopColor="#7c3aed" />
+            <stop offset="100%" stopColor="#f43f5e" />
+          </linearGradient>
+          <linearGradient id={`tofunInner-${uid}`} x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#0b132b" stopOpacity="0.92" />
+            <stop offset="100%" stopColor="#111827" stopOpacity="0.96" />
+          </linearGradient>
+          <linearGradient id={`tofunT-${uid}`} x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#ffffff" />
+            <stop offset="100%" stopColor="#bae6fd" />
+          </linearGradient>
+          <linearGradient id={`tofunPlay-${uid}`} x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#22d3ee" />
+            <stop offset="100%" stopColor="#f43f5e" />
+          </linearGradient>
+        </defs>
+        <rect x="24" y="24" width="464" height="464" rx="108" fill={`url(#tofunBg-${uid})`} />
+        <rect x="42" y="42" width="428" height="428" rx="92" fill={`url(#tofunInner-${uid})`} />
+        <path d="M 332 130 A 52 52 0 0 1 384 182" fill="none" stroke="#22d3ee" strokeWidth="18" strokeLinecap="round" />
+        <path d="M 332 94 A 88 88 0 0 1 420 182" fill="none" stroke="#38bdf8" strokeOpacity="0.55" strokeWidth="16" strokeLinecap="round" />
+        <rect x="116" y="138" width="212" height="52" rx="16" fill={`url(#tofunT-${uid})`} />
+        <rect x="196" y="168" width="54" height="206" rx="18" fill={`url(#tofunT-${uid})`} />
+        <path d="M 278 228 L 386 294 C 396 300 396 314 386 320 L 278 386 C 268 392 256 385 256 373 L 256 241 C 256 229 268 222 278 228 Z" fill={`url(#tofunPlay-${uid})`} />
+      </svg>
+      <span className="tofun-combo-wordmark">TOFUN</span>
+    </div>
+  );
+}
 
 // Authentic Google Play Store SVG Icon
 function PlayStoreIcon({ size = 22 }: { size?: number }) {
@@ -479,7 +522,7 @@ const ALL_STORE_APPS: StoreCatalogApp[] = [
     id: 'app-fastcast',
     name: 'FastCast',
     subtitle: 'Mobile Cast & Remote',
-    developer: 'Sazib TV',
+    developer: 'TOFUN',
     category: 'tools',
     categoryLabel: 'টুলস ও প্লেয়ার',
     rating: 5.0,
@@ -495,9 +538,9 @@ const ALL_STORE_APPS: StoreCatalogApp[] = [
   },
   {
     id: 'app-player',
-    name: 'Sazib Player',
+    name: 'TOFUN Player',
     subtitle: '4K Ultra HD Player',
-    developer: 'Sazib TV',
+    developer: 'TOFUN',
     category: 'tools',
     categoryLabel: 'টুলস ও প্লেয়ার',
     rating: 5.0,
@@ -854,8 +897,8 @@ const UI_TEXT: Record<AppLanguage, {
     totalChannels: 'মোট চ্যানেল',
     logoutBtn: 'সাইন আউট',
     okBtn: 'ঠিক আছে',
-    memberAccessBadge: 'সাজিব টিভি • মেম্বার অ্যাক্সেস',
-    authSubtitle: 'Sazib TV ব্যবহার করতে আপনার অ্যাকাউন্টে লগইন অথবা নতুন অ্যাকাউন্ট তৈরি করুন।',
+    memberAccessBadge: 'TOFUN • মেম্বার অ্যাক্সেস',
+    authSubtitle: 'TOFUN ব্যবহার করতে আপনার অ্যাকাউন্টে লগইন অথবা নতুন অ্যাকাউন্ট তৈরি করুন।',
     tabLogin: 'লগইন',
     tabSignup: 'সাইন আপ',
     labelEmailOrPhone: 'ইমেইল বা ফোন নাম্বার',
@@ -956,8 +999,8 @@ const UI_TEXT: Record<AppLanguage, {
     totalChannels: 'Total Channels',
     logoutBtn: 'Sign Out',
     okBtn: 'Done',
-    memberAccessBadge: 'SAZIB TV • MEMBER ACCESS ONLY',
-    authSubtitle: 'Sign in to your account or create a new account to access Sazib TV.',
+    memberAccessBadge: 'TOFUN • MEMBER ACCESS ONLY',
+    authSubtitle: 'Sign in to your account or create a new account to access TOFUN.',
     tabLogin: 'Login',
     tabSignup: 'Sign Up',
     labelEmailOrPhone: 'Email or Phone Number',
@@ -1058,8 +1101,8 @@ const UI_TEXT: Record<AppLanguage, {
     totalChannels: 'कुल चैनल',
     logoutBtn: 'लॉगआउट',
     okBtn: 'ठीक है',
-    memberAccessBadge: 'साज़िब टीवी • मेंबर एक्सेस',
-    authSubtitle: 'Sazib TV का उपयोग करने के लिए अपने अकाउंट में लॉगिन करें या नया अकाउंट बनाएं।',
+    memberAccessBadge: 'TOFUN • मेंबर एक्सेस',
+    authSubtitle: 'TOFUN का उपयोग करने के लिए अपने अकाउंट में लॉगिन करें या नया अकाउंट बनाएं।',
     tabLogin: 'लॉगिन',
     tabSignup: 'साइन अप',
     labelEmailOrPhone: 'ईमेल या फ़ोन नंबर',
@@ -1160,8 +1203,8 @@ const UI_TEXT: Record<AppLanguage, {
     totalChannels: 'كل القنوات',
     logoutBtn: 'تسجيل الخروج',
     okBtn: 'حسناً',
-    memberAccessBadge: 'ساجيب تي في • دخول الأعضاء فقط',
-    authSubtitle: 'يرجى تسجيل الدخول إلى حسابك أو إنشاء حساب جديد لاستخدام Sazib TV.',
+    memberAccessBadge: 'TOFUN • دخول الأعضاء فقط',
+    authSubtitle: 'يرجى تسجيل الدخول إلى حسابك أو إنشاء حساب جديد لاستخدام TOFUN.',
     tabLogin: 'دخول',
     tabSignup: 'تسجيل جديد',
     labelEmailOrPhone: 'البريد الإلكتروني أو رقم الهاتف',
@@ -1262,8 +1305,8 @@ const UI_TEXT: Record<AppLanguage, {
     totalChannels: 'کل چینلز',
     logoutBtn: 'لاگ آؤٹ',
     okBtn: 'ٹھیک ہے',
-    memberAccessBadge: 'سازب ٹی وی • ممبر ایکسیس',
-    authSubtitle: 'Sazib TV استعمال کرنے کے لیے اپنے اکاؤنٹ میں لاگ ان کریں یا نیا اکاؤنٹ بنائیں۔',
+    memberAccessBadge: 'TOFUN • ممبر ایکسیس',
+    authSubtitle: 'TOFUN استعمال کرنے کے لیے اپنے اکاؤنٹ میں لاگ ان کریں یا نیا اکاؤنٹ بنائیں۔',
     tabLogin: 'لاگ ان',
     tabSignup: 'سائن اپ',
     labelEmailOrPhone: 'ای میل یا فون نمبر',
@@ -1456,7 +1499,7 @@ export default function App() {
     supportContact: string;
   }>({
     maintenanceMode: false,
-    maintenanceMessage: 'Sazib TV is under scheduled maintenance. We will be back shortly!',
+    maintenanceMessage: 'TOFUN is under scheduled maintenance. We will be back shortly!',
     masterStreaming: true,
     announcementEnabled: false,
     announcementText: '',
@@ -1948,7 +1991,7 @@ export default function App() {
         return;
       }
 
-      const activationCode = `SZB-${Math.floor(100000 + Math.random() * 900000)}`;
+      const activationCode = `TFN-${Math.floor(100000 + Math.random() * 900000)}`;
       const newAcc: SazibAccount = {
         id: 'usr-' + Date.now(),
         name,
@@ -1962,12 +2005,11 @@ export default function App() {
         createdAt: new Date().toLocaleDateString()
       };
 
-      accounts.push(newAcc);
-      localStorage.setItem('sazib_tv_accounts_v2', JSON.stringify(accounts));
-
       // Register customer in unified /api/customers endpoint & dispatch Email/SMS
       let emailDispatched = false;
       let smsDispatched = false;
+      let serverRegistered = false;
+      let serverCustomer: any = null;
       try {
         const res = await fetch(`${SAZIB_API_BASE}/api/customers`, {
           method: 'POST',
@@ -1976,12 +2018,31 @@ export default function App() {
         });
         if (res.ok) {
           const d = await res.json();
-          emailDispatched = !!d.emailDispatched;
-          smsDispatched = !!d.smsDispatched;
+          if (d && d.success) {
+            serverRegistered = true;
+            serverCustomer = d.customer || newAcc;
+            emailDispatched = !!d.emailDispatched;
+            smsDispatched = !!d.smsDispatched;
+          }
         }
       } catch {
-        // fallback handled cleanly in confirmation card
+        serverRegistered = false;
       }
+
+      if (!serverRegistered) {
+        setAuthError('সার্ভার ও অ্যাডমিন প্যানেলের সাথে সংযোগ হয়নি। ইন্টারনেট চালু রেখে আবার চেষ্টা করুন।');
+        setAuthSending(false);
+        return;
+      }
+
+      accounts.push(newAcc);
+      localStorage.setItem('sazib_tv_accounts_v2', JSON.stringify(accounts));
+      try {
+        const recentRaw = localStorage.getItem('sazib_tv_recent_verified_signups');
+        const recentList = recentRaw ? JSON.parse(recentRaw) : [];
+        recentList.unshift(serverCustomer);
+        localStorage.setItem('sazib_tv_recent_verified_signups', JSON.stringify(recentList.slice(0, 20)));
+      } catch {}
 
       setSignupResult({ name, email, phone, activationCode, emailDispatched, smsDispatched });
       setAuthName('');
@@ -2010,19 +2071,35 @@ export default function App() {
     setAuthSending(true);
     try {
       // Strict Customer Portal Database Verification (Google Sheet + Admin Portal + Live Signups)
-      const portalSources: Promise<any[]>[] = [
-        fetch(`${SAZIB_API_BASE}/api/customers?t=${Date.now()}`, { cache: 'no-store' }).then(r => (r.ok ? r.json() : [])).catch(() => []),
-        fetch(`https://sazib-tv-admin.vercel.app/customers.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => (r.ok ? r.json() : [])).catch(() => [])
-      ];
-      const gsUrl = (adminControl as any).googleScriptUrl;
-      if (gsUrl) {
-        portalSources.unshift(
-          fetch(`${gsUrl}?t=${Date.now()}`, { cache: 'no-store' }).then(r => (r.ok ? r.json() : [])).catch(() => [])
-        );
+      const ts = Date.now();
+      const [metaRes, adminRes, gsRes] = await Promise.all([
+        fetch(`${SAZIB_API_BASE}/api/customers?meta=1&t=${ts}`, { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null),
+        fetch(`https://sazib-tv-admin.vercel.app/customers.json?t=${ts}`, { cache: 'no-store' }).then(r => (r.ok ? r.json() : [])).catch(() => []),
+        (adminControl as any).googleScriptUrl
+          ? fetch(`${(adminControl as any).googleScriptUrl}?t=${ts}`, { cache: 'no-store' }).then(r => (r.ok ? r.json() : [])).catch(() => [])
+          : Promise.resolve([])
+      ]);
+
+      const deletedList: string[] = Array.isArray(metaRes?.deleted) ? metaRes.deleted.map((x: any) => String(x).toLowerCase()) : [];
+      if (deletedList.includes(identifier)) {
+        setAuthError('অ্যাডমিন প্যানেল থেকে আপনার অ্যাকাউন্ট রিমুভ করা হয়েছে। অ্যাক্সেস পেতে অ্যাডমিনের সাথে যোগাযোগ করুন (01614703406)।');
+        setAuthSending(false);
+        return;
       }
 
-      const lists = await Promise.all(portalSources);
-      const portalCustomers = lists.flat().filter(Boolean);
+      let recentVerified: any[] = [];
+      try {
+        const raw = localStorage.getItem('sazib_tv_recent_verified_signups');
+        const parsed = raw ? JSON.parse(raw) : [];
+        if (Array.isArray(parsed)) recentVerified = parsed;
+      } catch {}
+
+      const portalCustomers = [
+        ...(Array.isArray(gsRes) ? gsRes : []),
+        ...(Array.isArray(metaRes?.customers) ? metaRes.customers : []),
+        ...(Array.isArray(adminRes) ? adminRes : []),
+        ...recentVerified
+      ].filter(Boolean);
 
       const portalMatch = portalCustomers.find((c: any) =>
         ((c.phone && String(c.phone).toLowerCase() === identifier) ||
@@ -2033,6 +2110,16 @@ export default function App() {
 
       if (!portalMatch) {
         setAuthError('কাস্টমার পোর্টালে আপনার তথ্য পাওয়া যায়নি বা অ্যাক্টিভেশন কোড সঠিক নয়। অ্যাক্সেস পেতে সাইন আপ করুন অথবা অ্যাডমিনের সাথে যোগাযোগ করুন।');
+        setAuthSending(false);
+        return;
+      }
+
+      if (
+        deletedList.includes(String(portalMatch.id || '').toLowerCase()) ||
+        (portalMatch.phone && deletedList.includes(String(portalMatch.phone).toLowerCase())) ||
+        (portalMatch.email && deletedList.includes(String(portalMatch.email).toLowerCase()))
+      ) {
+        setAuthError('অ্যাডমিন প্যানেল থেকে আপনার অ্যাকাউন্ট রিমুভ করা হয়েছে। অ্যাক্সেস পেতে অ্যাডমিনের সাথে যোগাযোগ করুন (01614703406)।');
         setAuthSending(false);
         return;
       }
@@ -3286,8 +3373,8 @@ export default function App() {
     setFocusedId('rail-apps');
     const rowEl = document.getElementById('row-apps');
     if (rowEl) rowEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    showOsd('🏠 হোম স্ক্রিন', 'Sazib TV Home');
-    setMessage('🏠 Sazib TV Home');
+    showOsd('🏠 হোম স্ক্রিন', 'TOFUN Home');
+    setMessage('🏠 TOFUN Home');
   }, [showAccountModal, showGoogleModal, showPlayStoreHub, activeOtt, closeOtt, active, closePlayer, showQuickDrawer, showAdd, showMobileConnect, query, activeCategoryRail, showOsd]);
 
   // Auto-scroll when focusedId changes
@@ -3661,10 +3748,12 @@ export default function App() {
           padding: '40px 32px',
           boxShadow: '0 24px 60px rgba(0,0,0,0.6)'
         }}>
-          <img src={sazibTvLogo} alt="Sazib TV" style={{ height: '56px', marginBottom: '16px', objectFit: 'contain' }} />
+          <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '16px' }}>
+            <TofunBrandLogo size="lg" />
+          </div>
           <h1 style={{ margin: '0 0 10px', fontSize: '24px', color: '#fff' }}>🛠️ Under Maintenance</h1>
           <p style={{ margin: '0 0 18px', fontSize: '15px', color: '#94a3b8', lineHeight: 1.6 }}>
-            {adminControl.maintenanceMessage || 'Sazib TV is under scheduled maintenance. We will be back shortly!'}
+            {adminControl.maintenanceMessage || 'TOFUN is under scheduled maintenance. We will be back shortly!'}
           </p>
           {adminControl.supportContact && (
             <div style={{ color: '#60a5fa', fontSize: '14px', fontWeight: 600 }}>
@@ -3676,13 +3765,15 @@ export default function App() {
     );
   }
 
-  // MANDATORY LOGIN GATE: Nobody can use Sazib TV without logging in!
+  // MANDATORY LOGIN GATE: Nobody can use TOFUN without logging in!
   if (!currentUser) {
     return (
       <div className="sazib-auth-gate">
         <div className="sazib-auth-gate-card">
           <div className="sazib-auth-gate-brand">
-            <img src={sazibTvLogo} alt="Sazib TV" className="sazib-auth-gate-logo" />
+            <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '12px' }}>
+              <TofunBrandLogo size="lg" />
+            </div>
             <div className="sazib-auth-gate-badge">
               <Lock size={13} /> {t.memberAccessBadge}
             </div>
@@ -3932,20 +4023,20 @@ export default function App() {
           fontWeight: 600,
           borderBottom: '1px solid #9a3412'
         }}>
-          ⏸️ Live streaming is temporarily paused by Sazib TV Admin. {adminControl.supportContact || ''}
+          ⏸️ Live streaming is temporarily paused by TOFUN Admin. {adminControl.supportContact || ''}
         </div>
       )}
 
-      {/* SINGER / TV FRAME ANDROID TOP BAR */}
+      {/* TOFUN ANDROID & PC TOP BAR */}
       <header className="leanback-topbar">
         <div className="topbar-left">
-          {/* Sazib TV Official Brand Logo (Transparent in Top-Left Corner) */}
+          {/* TOFUN Official Combination Mark Logo (Icon Left + TOFUN Text Right) */}
           <div
             className="sazib-tv-brand"
-            title="Sazib TV Home"
+            title="TOFUN Home"
             onClick={homeSpatial}
           >
-            <img src={sazibTvLogo} alt="Sazib TV" className="sazib-tv-brand-logo-img" />
+            <TofunBrandLogo size="md" />
           </div>
 
           {/* Google Assistant Microphone & 4 Colored Dots */}
@@ -4618,7 +4709,7 @@ export default function App() {
         <div className={`tv-player-overlay ${isTheaterMode ? 'theater-mode' : ''}`} ref={playerOverlayRef}>
           {/* Top Player HUD */}
           <div className="tv-player-hud">
-            <button className="tv-round-btn" title="Back to Sazib TV (Esc)" onClick={closePlayer}>
+            <button className="tv-round-btn" title="Back to TOFUN (Esc)" onClick={closePlayer}>
               <ChevronLeft size={22} />
             </button>
 
@@ -4815,7 +4906,7 @@ export default function App() {
               </div>
             )}
             <div className="tv-player-tips">
-              Sazib TV • <b>↑ / ↓</b> Channel change • <b>← / →</b> Volume • <b>Space / OK</b> Play/Pause • <b>F</b> Full Display • <b>C</b> Channel Guide • <b>Esc</b> Exit
+              TOFUN • <b>↑ / ↓</b> Channel change • <b>← / →</b> Volume • <b>Space / OK</b> Play/Pause • <b>F</b> Full Display • <b>C</b> Channel Guide • <b>Esc</b> Exit
             </div>
           </div>
         </div>
@@ -4829,7 +4920,7 @@ export default function App() {
             <div className="tv-ott-header-left">
               <button
                 className="tv-round-btn"
-                title="Back to Sazib TV (Esc)"
+                title="Back to TOFUN (Esc)"
                 onClick={closeOtt}
               >
                 <ChevronLeft size={22} />
@@ -5444,7 +5535,7 @@ export default function App() {
                   {currentUser ? <ShieldCheck size={22} color="#4ade80" /> : <User size={22} color="#60a5fa" />}
                 </div>
                 <div>
-                  <span className="tv-badge-pill">SAZIB TV ACCOUNT</span>
+                  <span className="tv-badge-pill">TOFUN ACCOUNT</span>
                   <h2 style={{ fontSize: '20px', margin: '2px 0 0' }}>
                     {currentUser ? t.myAccount : (authTab === 'login' ? t.accountLogin : t.createAccount)}
                   </h2>
@@ -5468,7 +5559,7 @@ export default function App() {
                       <div style={{ color: '#94a3b8', fontSize: '12px' }}>{currentUser.email}</div>
                     )}
                     <div className="account-member-badge">
-                      <ShieldCheck size={13} /> {currentUser.plan || 'Sazib TV Active Member'} • {currentUser.activationCode || 'Verified'}
+                      <ShieldCheck size={13} /> {currentUser.plan || 'TOFUN Active Member'} • {currentUser.activationCode || 'Verified'}
                     </div>
                   </div>
                 </div>
@@ -5880,7 +5971,7 @@ export default function App() {
           <div className="tv-modal tv-mobile-modal" onClick={e => e.stopPropagation()}>
             <div className="tv-modal-head">
               <div>
-                <span className="tv-badge-pill neon">SAZIB TV WIRELESS REMOTE</span>
+                <span className="tv-badge-pill neon">TOFUN WIRELESS REMOTE</span>
                 <h2>📱 Connect Smartphone as TV Remote</h2>
               </div>
               <button className="tv-round-btn" onClick={() => setShowMobileConnect(false)}>
@@ -5940,7 +6031,7 @@ export default function App() {
           <div className="tv-modal" onClick={e => e.stopPropagation()}>
             <div className="tv-modal-head">
               <div>
-                <span className="tv-badge-pill">SAZIB TV SETTINGS • {activeCountryObj.flag} {activeCountryObj.code}</span>
+                <span className="tv-badge-pill">TOFUN SETTINGS • {activeCountryObj.flag} {activeCountryObj.code}</span>
                 <h2>{t.settingsTitle}</h2>
               </div>
               <button className="tv-round-btn" onClick={() => setShowAdd(false)}>

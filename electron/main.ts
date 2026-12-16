@@ -78,7 +78,7 @@ function createWindow() {
     minWidth: 980,
     minHeight: 620,
     backgroundColor: '#070a14',
-    title: 'Sazib TV',
+    title: 'TOFUN',
     icon: iconPath,
     autoHideMenuBar: true,
     webPreferences: {
@@ -119,14 +119,14 @@ function createWindow() {
 ipcMain.handle('open-ott-window', (_event, data: { url: string; title?: string }) => {
   if (ottWin && !ottWin.isDestroyed()) {
     ottWin.loadURL(data.url);
-    ottWin.setTitle(data.title || 'Sazib TV - OTT Player');
+    ottWin.setTitle(data.title || 'TOFUN - OTT Player');
     ottWin.focus();
     return;
   }
   ottWin = new BrowserWindow({
     width: 1320,
     height: 800,
-    title: data.title || 'Sazib TV - OTT Player',
+    title: data.title || 'TOFUN - OTT Player',
     backgroundColor: '#070a14',
     icon: path.join(__dirname, '../public/icon.png'),
     autoHideMenuBar: true,
@@ -151,7 +151,7 @@ ipcMain.handle('open-google-login', () => {
   googleWin = new BrowserWindow({
     width: 540,
     height: 720,
-    title: 'Google Account Sign In - Sazib TV',
+    title: 'Google Account Sign In - TOFUN',
     backgroundColor: '#ffffff',
     icon: path.join(__dirname, '../public/icon.png'),
     autoHideMenuBar: true,

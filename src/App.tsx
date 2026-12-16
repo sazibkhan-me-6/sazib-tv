@@ -4,10 +4,10 @@ import QRCode from 'qrcode';
 import {
   Tv, Search, Settings, Heart, Play, Pause, Plus, Upload, Globe2, Radio,
   Film, Trophy, Newspaper, X, ChevronLeft, ChevronRight, Volume2, VolumeX,
-  Maximize, Minimize, RefreshCw, ListVideo, Link2, MonitorPlay, Trash2,
+  Maximize, Minimize, RefreshCw, ListVideo, MonitorPlay, Trash2,
   Download, Sparkles, Music, Wifi, Clock, Star, Flame, Smartphone, QrCode,
   Copy, Check, Cast, Compass, RadioTower, Grid, LogIn, Bell, SlidersHorizontal,
-  ExternalLink, Home, Tablet, Laptop, Monitor, User, LogOut, Lock, Mail, ShieldCheck, UserPlus
+  ExternalLink, Home, Monitor, User, LogOut, Lock, Mail, ShieldCheck, UserPlus
 } from 'lucide-react';
 import type { Channel, XtreamConfig } from './types';
 import defaultChannelsData from './defaultChannels.json';
@@ -700,29 +700,29 @@ const SAZIB_API_BASE =
 
 export type AppLanguage = 'bn' | 'en' | 'hi' | 'ar' | 'ur';
 
-const APP_LANGUAGES: { code: AppLanguage; label: string; native: string; flag: string }[] = [
-  { code: 'bn', label: 'Bengali', native: 'বাংলা', flag: '🇧🇩' },
-  { code: 'en', label: 'English', native: 'English', flag: '🇬🇧' },
-  { code: 'hi', label: 'Hindi', native: 'हिन्दी', flag: '🇮🇳' },
-  { code: 'ar', label: 'Arabic', native: 'العربية', flag: '🇸🇦' },
-  { code: 'ur', label: 'Urdu', native: 'اردو', flag: '🇵🇰' },
+const APP_LANGUAGES: { code: AppLanguage; flag: string; names: Record<AppLanguage, string> }[] = [
+  { code: 'bn', flag: '🇧🇩', names: { bn: 'বাংলা', en: 'Bengali', hi: 'बंगाली', ar: 'البنغالية', ur: 'بنگالی' } },
+  { code: 'en', flag: '🇬🇧', names: { bn: 'ইংরেজি', en: 'English', hi: 'अंग्रेजी', ar: 'الإنجليزية', ur: 'انگریزی' } },
+  { code: 'hi', flag: '🇮🇳', names: { bn: 'হিন্দি', en: 'Hindi', hi: 'हिन्दी', ar: 'الهندية', ur: 'ہندی' } },
+  { code: 'ar', flag: '🇸🇦', names: { bn: 'আরবি', en: 'Arabic', hi: 'अरबी', ar: 'العربية', ur: 'عربی' } },
+  { code: 'ur', flag: '🇵🇰', names: { bn: 'উর্দু', en: 'Urdu', hi: 'उर्दू', ar: 'الأردية', ur: 'اردو' } },
 ];
 
-const APP_COUNTRIES: { code: string; name: string; flag: string }[] = [
-  { code: 'BD', name: 'Bangladesh (বাংলাদেশ)', flag: '🇧🇩' },
-  { code: 'IN', name: 'India (ভারত)', flag: '🇮🇳' },
-  { code: 'PK', name: 'Pakistan (পাকিস্তান)', flag: '🇵🇰' },
-  { code: 'SA', name: 'Saudi Arabia (সৌদি আরব)', flag: '🇸🇦' },
-  { code: 'AE', name: 'UAE (সংযুক্ত আরব আমিরাত)', flag: '🇦🇪' },
-  { code: 'QA', name: 'Qatar (কাতার)', flag: '🇶🇦' },
-  { code: 'KW', name: 'Kuwait (কুয়েত)', flag: '🇰🇼' },
-  { code: 'MY', name: 'Malaysia (মালয়েশিয়া)', flag: '🇲🇾' },
-  { code: 'SG', name: 'Singapore (সিঙ্গাপুর)', flag: '🇸🇬' },
-  { code: 'GB', name: 'United Kingdom (যুক্তরাজ্য)', flag: '🇬🇧' },
-  { code: 'US', name: 'United States (যুক্তরাষ্ট্র)', flag: '🇺🇸' },
-  { code: 'CA', name: 'Canada (কানাডা)', flag: '🇨🇦' },
-  { code: 'AU', name: 'Australia (অস্ট্রেলিয়া)', flag: '🇦🇺' },
-  { code: 'GLOBAL', name: 'Global / International', flag: '🌍' },
+const APP_COUNTRIES: { code: string; flag: string; names: Record<AppLanguage, string> }[] = [
+  { code: 'BD', flag: '🇧🇩', names: { bn: 'বাংলাদেশ', en: 'Bangladesh', hi: 'बांग्लादेश', ar: 'بنغلاديش', ur: 'بنگلہ دیش' } },
+  { code: 'IN', flag: '🇮🇳', names: { bn: 'ভারত', en: 'India', hi: 'भारत', ar: 'الهند', ur: 'بھارت' } },
+  { code: 'PK', flag: '🇵🇰', names: { bn: 'পাকিস্তান', en: 'Pakistan', hi: 'पाकिस्तान', ar: 'باكستان', ur: 'پاکستان' } },
+  { code: 'SA', flag: '🇸🇦', names: { bn: 'সৌদি আরব', en: 'Saudi Arabia', hi: 'सऊदी अरब', ar: 'المملكة العربية السعودية', ur: 'سعودی عرب' } },
+  { code: 'AE', flag: '🇦🇪', names: { bn: 'সংযুক্ত আরব আমিরাত', en: 'UAE', hi: 'संयुक्त अरब अमीरात', ar: 'الإمارات', ur: 'متحدہ عرب امارات' } },
+  { code: 'QA', flag: '🇶🇦', names: { bn: 'কাতার', en: 'Qatar', hi: 'क़तर', ar: 'قطر', ur: 'قطر' } },
+  { code: 'KW', flag: '🇰🇼', names: { bn: 'কুয়েত', en: 'Kuwait', hi: 'कुवैत', ar: 'الكويت', ur: 'کویت' } },
+  { code: 'MY', flag: '🇲🇾', names: { bn: 'মালয়েশিয়া', en: 'Malaysia', hi: 'मलेशिया', ar: 'ماليزيا', ur: 'ملائیشیا' } },
+  { code: 'SG', flag: '🇸🇬', names: { bn: 'সিঙ্গাপুর', en: 'Singapore', hi: 'सिंगापुर', ar: 'سنغافورة', ur: 'سنگاپور' } },
+  { code: 'GB', flag: '🇬🇧', names: { bn: 'যুক্তরাজ্য', en: 'United Kingdom', hi: 'यूनाइटेड किंगडम', ar: 'المملكة المتحدة', ur: 'برطانیہ' } },
+  { code: 'US', flag: '🇺🇸', names: { bn: 'যুক্তরাষ্ট্র', en: 'United States', hi: 'संयुक्त राज्य अमेरिका', ar: 'الولايات المتحدة', ur: 'امریکہ' } },
+  { code: 'CA', flag: '🇨🇦', names: { bn: 'কানাডা', en: 'Canada', hi: 'कनाडा', ar: 'كندا', ur: 'کینیڈا' } },
+  { code: 'AU', flag: '🇦🇺', names: { bn: 'অস্ট্রেলিয়া', en: 'Australia', hi: 'ऑस्ट्रेलिया', ar: 'أستراليا', ur: 'آسٹریلیا' } },
+  { code: 'GLOBAL', flag: '🌍', names: { bn: 'গ্লোবাল / আন্তর্জাতিক', en: 'Global / International', hi: 'ग्लोबल / अंतर्राष्ट्रीय', ar: 'عالمي / دولي', ur: 'عالمی / انٹرنیشنل' } },
 ];
 
 const UI_TEXT: Record<AppLanguage, {
@@ -738,9 +738,11 @@ const UI_TEXT: Record<AppLanguage, {
   remote: string;
   settings: string;
   settingsTitle: string;
+  settingsBadge: string;
   langCountryTitle: string;
   selectCountry: string;
   selectLanguage: string;
+  countryChangedTitle: string;
   seeAll: string;
   itemsUnit: string;
   railPlayStore: string;
@@ -760,11 +762,12 @@ const UI_TEXT: Record<AppLanguage, {
   titleNews: string;
   deviceLayoutTitle: string;
   devAuto: string;
-  devMobile: string;
-  devTablet: string;
-  devLaptop: string;
-  devPc: string;
-  devTv: string;
+  autoDetectedLabel: string;
+  devMobileName: string;
+  devTabletName: string;
+  devLaptopName: string;
+  devPcName: string;
+  devTvName: string;
   autoRotateTitle: string;
   autoRotateSub: string;
   onLabel: string;
@@ -826,6 +829,38 @@ const UI_TEXT: Record<AppLanguage, {
   btnCopyCode: string;
   btnLoginWithCode: string;
   supportLabel: string;
+  accountBadgePill: string;
+  addressLabel: string;
+  expiryLabel: string;
+  supportWhatsAppLabel: string;
+  paymentNumberLabel: string;
+  nagodBkashNote: string;
+  copyBtn: string;
+  copiedTitle: string;
+  emailLabelShort: string;
+  phoneSmsLabel: string;
+  liveTvGridTitle: string;
+  liveTvGridDesc: string;
+  ottGridTitle: string;
+  ottGridDesc: string;
+  homeScreenTitle: string;
+  accountLoginTooltip: string;
+  authFillFields: string;
+  authInvalidEmail: string;
+  authInvalidPhone: string;
+  authDuplicateAccount: string;
+  authServerError: string;
+  authSignupError: string;
+  authEnterCredentials: string;
+  authRemovedError: string;
+  authNotFoundError: string;
+  authBlockedError: string;
+  authExpiredErrorPrefix: string;
+  authLoginSuccess: string;
+  authLoginVerified: string;
+  authLoginError: string;
+  authLogoutTitle: string;
+  authLogoutDesc: string;
 }> = {
   bn: {
     searchPlaceholder: 'চ্যানেল, খেলা বা মুভি খুঁজুন...',
@@ -839,10 +874,12 @@ const UI_TEXT: Record<AppLanguage, {
     ott: 'ওটিটি',
     remote: 'রিমোট',
     settings: 'সেটিংস',
-    settingsTitle: 'সেটিংস, ভাষা ও চ্যানেল সেটআপ',
-    langCountryTitle: 'ভাষা ও দেশ সেটআপ (LANGUAGE & COUNTRY)',
-    selectCountry: 'দেশ নির্বাচন করুন (Country)',
-    selectLanguage: 'ভাষা নির্বাচন করুন (Language)',
+    settingsTitle: 'সেটিংস ও ভাষা সেটআপ',
+    settingsBadge: 'TOFUN সেটিংস',
+    langCountryTitle: 'ভাষা ও দেশ সেটআপ',
+    selectCountry: 'দেশ নির্বাচন করুন',
+    selectLanguage: 'ভাষা নির্বাচন করুন',
+    countryChangedTitle: 'দেশ পরিবর্তিত হয়েছে',
     seeAll: 'সব দেখুন ›',
     itemsUnit: 'টি',
     railPlayStore: 'প্লে স্টোর',
@@ -860,17 +897,18 @@ const UI_TEXT: Record<AppLanguage, {
     titleSports: 'লাইভ স্পোর্টস ও ক্রিকেট',
     titleMovies: 'মুভিজ ও সিনেমা',
     titleNews: '২৪/৭ ব্রেকিং নিউজ',
-    deviceLayoutTitle: 'ডিভাইস ও ডিসপ্লে মোড',
+    deviceLayoutTitle: 'ডিভাইস ও ডিসপ্লে লেআউট',
     devAuto: '⚡ অটো',
-    devMobile: '📱 মোবাইল',
-    devTablet: '📲 ট্যাবলেট',
-    devLaptop: '💻 ল্যাপটপ',
-    devPc: '🖥️ পিসি',
-    devTv: '📺 টিভি',
+    autoDetectedLabel: 'অটো ডিটেক্টেড:',
+    devMobileName: 'মোবাইল',
+    devTabletName: 'ট্যাবলেট',
+    devLaptopName: 'ল্যাপটপ',
+    devPcName: 'পিসি',
+    devTvName: 'টিভি',
     autoRotateTitle: '🔄 ফোন ও ট্যাবলেট অটো-রোটেট',
     autoRotateSub: 'ফোন বা ট্যাবলেট ঘোরালে ডিসপ্লে স্বয়ংক্রিয়ভাবে ঘুরবে',
-    onLabel: 'চালু (ON) ✓',
-    offLabel: 'বন্ধ (OFF)',
+    onLabel: 'চালু ✓',
+    offLabel: 'বন্ধ',
     buffering: 'লোড হচ্ছে',
     channelGuide: 'কুইক চ্যানেল গাইড',
     filterChannels: 'চ্যানেল খুঁজুন...',
@@ -880,15 +918,15 @@ const UI_TEXT: Record<AppLanguage, {
     webApp: 'ওয়েব অ্যাপ',
     directLiveStream: 'সরাসরি লাইভ স্ট্রিম',
     separateWindow: 'আলাদা উইন্ডো',
-    openInChrome: 'ক্রোমে খুলুন',
+    openInChrome: 'ব্রাউজারে খুলুন',
     opening: 'ওপেন হচ্ছে...',
-    ytPlaceholder: 'যেকোনো YouTube লিংক দিন বা সার্চ করুন...',
+    ytPlaceholder: 'যেকোনো ইউটিউব লিংক দিন বা সার্চ করুন...',
     playSearch: 'প্লে / সার্চ',
     openFull: 'ফুল খুলুন',
-    ottVerified: 'অফিসিয়াল ওটিটি প্ল্যাটফর্ম • Full HD / 4K DRM',
+    ottVerified: 'অফিসিয়াল ওটিটি প্ল্যাটফর্ম • ফুল এইচডি / ৪কে',
     ottOpenUse: 'ওপেন ও ব্যবহার করুন',
     ottWatchLiveInApp: 'অ্যাপের ভেতরেই লাইভ দেখুন',
-    ottCustomLinkPh: 'অথবা যেকোনো স্ট্রিম (.m3u8 / .mp4) বা YouTube লিংক পেস্ট করুন...',
+    ottCustomLinkPh: 'অথবা যেকোনো স্ট্রিম বা ভিডিও লিংক পেস্ট করুন...',
     playBtn: 'প্লে করুন',
     popularOtt: 'জনপ্রিয় ওটিটি:',
     storeAll: '🌟 সকল অ্যাপস',
@@ -899,7 +937,7 @@ const UI_TEXT: Record<AppLanguage, {
     storeInstalled: '⬇️ ইনস্টলকৃত',
     storeCustom: '➕ কাস্টম অ্যাপ',
     storeWeb: '🌐 প্লে স্টোর ওয়েব',
-    storeSearchPh: 'প্লে স্টোরে অ্যাপ খুঁজুন (যেমন: Chorki, Netflix)...',
+    storeSearchPh: 'প্লে স্টোরে অ্যাপ খুঁজুন...',
     myAccount: 'আমার অ্যাকাউন্ট',
     accountLogin: 'অ্যাকাউন্ট লগইন',
     createAccount: 'নতুন অ্যাকাউন্ট তৈরি করুন',
@@ -928,6 +966,38 @@ const UI_TEXT: Record<AppLanguage, {
     btnCopyCode: 'কোড কপি করুন',
     btnLoginWithCode: 'কোড দিয়ে লগইন',
     supportLabel: 'সাপোর্ট:',
+    accountBadgePill: 'TOFUN অ্যাকাউন্ট',
+    addressLabel: 'অ্যাড্রেস:',
+    expiryLabel: 'মেয়াদ:',
+    supportWhatsAppLabel: '💬 সাপোর্ট হোয়াটসঅ্যাপ:',
+    paymentNumberLabel: '💳 পেমেন্ট নাম্বার:',
+    nagodBkashNote: '(নগদ/বিকাশ)',
+    copyBtn: 'কপি',
+    copiedTitle: '✓ কপি হয়েছে',
+    emailLabelShort: '📧 ইমেইল:',
+    phoneSmsLabel: '📱 ফোন এসএমএস:',
+    liveTvGridTitle: '📺 সরাসরি লাইভ টিভি',
+    liveTvGridDesc: 'সব চ্যানেল গ্রিড লেআউটে দেখানো হচ্ছে',
+    ottGridTitle: '🎬 ওটিটি ও অ্যাপস',
+    ottGridDesc: 'সব ওটিটি প্ল্যাটফর্ম গ্রিড লেআউটে দেখানো হচ্ছে',
+    homeScreenTitle: '🏠 হোম স্ক্রিন',
+    accountLoginTooltip: 'অ্যাকাউন্ট লগইন / সাইন আপ করুন',
+    authFillFields: 'অনুগ্রহ করে নাম, ইমেইল, ফোন নাম্বার এবং অ্যাড্রেস পূরণ করুন।',
+    authInvalidEmail: 'অনুগ্রহ করে একটি সঠিক ইমেইল অ্যাড্রেস দিন।',
+    authInvalidPhone: 'অনুগ্রহ করে সঠিক ১১ ডিজিটের মোবাইল নাম্বার দিন।',
+    authDuplicateAccount: 'এই ইমেইল বা ফোন নাম্বার দিয়ে ইতিমধ্যেই অ্যাকাউন্ট আছে। অ্যাক্টিভেশন কোড দিয়ে লগইন করুন।',
+    authServerError: 'সার্ভার ও অ্যাডমিন প্যানেলের সাথে সংযোগ হয়নি। ইন্টারনেট চালু রেখে আবার চেষ্টা করুন।',
+    authSignupError: 'অ্যাকাউন্ট তৈরি করতে সমস্যা হয়েছে। আবার চেষ্টা করুন।',
+    authEnterCredentials: 'অনুগ্রহ করে আপনার ইমেইল/ফোন নাম্বার এবং অ্যাক্টিভেশন কোড দিন।',
+    authRemovedError: 'অ্যাডমিন প্যানেল থেকে আপনার অ্যাকাউন্ট রিমুভ করা হয়েছে। অ্যাক্সেস পেতে অ্যাডমিনের সাথে যোগাযোগ করুন (01614703406)।',
+    authNotFoundError: 'কাস্টমার পোর্টালে আপনার তথ্য পাওয়া যায়নি বা অ্যাক্টিভেশন কোড সঠিক নয়। অ্যাক্সেস পেতে সাইন আপ করুন অথবা অ্যাডমিনের সাথে যোগাযোগ করুন।',
+    authBlockedError: 'আপনার অ্যাকাউন্টটি অ্যাডমিন কর্তৃক ব্লক করা হয়েছে।',
+    authExpiredErrorPrefix: 'আপনার সাবস্ক্রিপশনের মেয়াদ শেষ হয়ে গেছে:',
+    authLoginSuccess: '✓ লগইন সফল',
+    authLoginVerified: 'অ্যাক্টিভেশন কোড ভেরিফাইড',
+    authLoginError: 'লগইন করতে সমস্যা হয়েছে। আবার চেষ্টা করুন।',
+    authLogoutTitle: 'লগআউট সম্পন্ন',
+    authLogoutDesc: 'আপনি সফলভাবে সাইন আউট করেছেন',
   },
   en: {
     searchPlaceholder: 'Search channels, sports or movies...',
@@ -941,10 +1011,12 @@ const UI_TEXT: Record<AppLanguage, {
     ott: 'OTT',
     remote: 'Remote',
     settings: 'Settings',
-    settingsTitle: 'Settings, Language & Channels',
+    settingsTitle: 'Settings & Language Setup',
+    settingsBadge: 'TOFUN SETTINGS',
     langCountryTitle: 'LANGUAGE & COUNTRY SETUP',
     selectCountry: 'Select Country',
     selectLanguage: 'Select Language',
+    countryChangedTitle: 'Country Updated',
     seeAll: 'See All ›',
     itemsUnit: 'items',
     railPlayStore: 'Play Store',
@@ -964,11 +1036,12 @@ const UI_TEXT: Record<AppLanguage, {
     titleNews: '24/7 Breaking News',
     deviceLayoutTitle: 'DEVICE & DISPLAY LAYOUT',
     devAuto: '⚡ Auto',
-    devMobile: '📱 Mobile',
-    devTablet: '📲 Tablet',
-    devLaptop: '💻 Laptop',
-    devPc: '🖥️ PC',
-    devTv: '📺 TV',
+    autoDetectedLabel: 'Auto Detected:',
+    devMobileName: 'Mobile',
+    devTabletName: 'Tablet',
+    devLaptopName: 'Laptop',
+    devPcName: 'PC',
+    devTvName: 'TV',
     autoRotateTitle: '🔄 Phone & Tablet Auto-Rotate',
     autoRotateSub: 'Automatically rotate screen when turning your device',
     onLabel: 'ON ✓',
@@ -990,7 +1063,7 @@ const UI_TEXT: Record<AppLanguage, {
     ottVerified: 'Official OTT Platform • Full HD / 4K DRM',
     ottOpenUse: 'Open & Watch Now',
     ottWatchLiveInApp: 'Watch Live Inside App',
-    ottCustomLinkPh: 'Or paste any stream (.m3u8 / .mp4) or YouTube link...',
+    ottCustomLinkPh: 'Or paste any stream or video link...',
     playBtn: 'Play Now',
     popularOtt: 'Popular OTT:',
     storeAll: '🌟 All Apps',
@@ -1001,7 +1074,7 @@ const UI_TEXT: Record<AppLanguage, {
     storeInstalled: '⬇️ Installed',
     storeCustom: '➕ Custom App',
     storeWeb: '🌐 Play Store Web',
-    storeSearchPh: 'Search apps in Play Store (e.g. Chorki, Netflix)...',
+    storeSearchPh: 'Search apps in Play Store...',
     myAccount: 'My Account',
     accountLogin: 'Account Login',
     createAccount: 'Create New Account',
@@ -1030,6 +1103,38 @@ const UI_TEXT: Record<AppLanguage, {
     btnCopyCode: 'Copy Code',
     btnLoginWithCode: 'Login with Code',
     supportLabel: 'Support:',
+    accountBadgePill: 'TOFUN ACCOUNT',
+    addressLabel: 'Address:',
+    expiryLabel: 'Expires:',
+    supportWhatsAppLabel: '💬 Support WhatsApp:',
+    paymentNumberLabel: '💳 Payment Number:',
+    nagodBkashNote: '(Nagad / bKash)',
+    copyBtn: 'Copy',
+    copiedTitle: '✓ Copied',
+    emailLabelShort: '📧 Email:',
+    phoneSmsLabel: '📱 Phone SMS:',
+    liveTvGridTitle: '📺 Live TV',
+    liveTvGridDesc: 'Showing all channels in grid layout',
+    ottGridTitle: '🎬 OTT & Apps',
+    ottGridDesc: 'Showing all OTT platforms in grid layout',
+    homeScreenTitle: '🏠 Home Screen',
+    accountLoginTooltip: 'Account Login / Sign Up',
+    authFillFields: 'Please fill in your name, email, phone number, and address.',
+    authInvalidEmail: 'Please enter a valid email address.',
+    authInvalidPhone: 'Please enter a valid mobile number (at least 10 digits).',
+    authDuplicateAccount: 'An account with this email or phone already exists. Please log in with your activation code.',
+    authServerError: 'Could not connect to server & Admin Panel. Check internet and try again.',
+    authSignupError: 'Failed to create account. Please try again.',
+    authEnterCredentials: 'Please enter your email/phone number and activation code.',
+    authRemovedError: 'Your account was removed by Admin. Contact support (01614703406).',
+    authNotFoundError: 'Account not found in Customer Portal or invalid activation code. Please sign up or contact Admin.',
+    authBlockedError: 'Your account has been blocked by Admin.',
+    authExpiredErrorPrefix: 'Your subscription has expired:',
+    authLoginSuccess: '✓ Login Successful',
+    authLoginVerified: 'Activation Code Verified',
+    authLoginError: 'Failed to log in. Please try again.',
+    authLogoutTitle: 'Signed Out',
+    authLogoutDesc: 'You have successfully signed out',
   },
   hi: {
     searchPlaceholder: 'चैनल, स्पोर्ट्स या मूवी खोजें...',
@@ -1043,16 +1148,18 @@ const UI_TEXT: Record<AppLanguage, {
     ott: 'ओटीटी',
     remote: 'रिमोट',
     settings: 'सेटिंग्स',
-    settingsTitle: 'सेटिंग्स, भाषा और चैनल सेटअप',
-    langCountryTitle: 'भाषा और देश सेटअप (LANGUAGE & COUNTRY)',
-    selectCountry: 'देश चुनें (Country)',
-    selectLanguage: 'भाषा चुनें (Language)',
+    settingsTitle: 'सेटिंग्स और भाषा सेटअप',
+    settingsBadge: 'TOFUN सेटिंग्स',
+    langCountryTitle: 'भाषा और देश सेटअप',
+    selectCountry: 'देश चुनें',
+    selectLanguage: 'भाषा चुनें',
+    countryChangedTitle: 'देश बदल दिया गया है',
     seeAll: 'सभी देखें ›',
     itemsUnit: 'आइटम',
     railPlayStore: 'प्ले स्टोर',
     railApps: 'ऐप्स',
     railWidgets: 'ओटीटी',
-    railBd: 'लाइव टीवी',
+    railBd: 'बांग्लादेश टीवी',
     railIndia: 'इंडियन टीवी',
     railSports: 'स्पोर्ट्स',
     railMovies: 'मूवीज़',
@@ -1064,17 +1171,18 @@ const UI_TEXT: Record<AppLanguage, {
     titleSports: 'लाइव स्पोर्ट्स और क्रिकेट',
     titleMovies: 'मूवीज़ और सिनेमा',
     titleNews: '24/7 ब्रेकिंग न्यूज़',
-    deviceLayoutTitle: 'डिवाइस और डिस्प्ले मोड',
+    deviceLayoutTitle: 'डिवाइस और डिस्प्ले लेआउट',
     devAuto: '⚡ ऑटो',
-    devMobile: '📱 मोबाइल',
-    devTablet: '📲 टैबलेट',
-    devLaptop: '💻 लैपटॉप',
-    devPc: '🖥️ पीसी',
-    devTv: '📺 टीवी',
+    autoDetectedLabel: 'ऑटो डिटेक्टेड:',
+    devMobileName: 'मोबाइल',
+    devTabletName: 'टैबलेट',
+    devLaptopName: 'लैपटॉप',
+    devPcName: 'पीसी',
+    devTvName: 'टीवी',
     autoRotateTitle: '🔄 फ़ोन और टैबलेट ऑटो-रोटेट',
     autoRotateSub: 'डिवाइस घुमाने पर स्क्रीन अपने आप रोटेट होगी',
-    onLabel: 'चालू (ON) ✓',
-    offLabel: 'बंद (OFF)',
+    onLabel: 'चालू ✓',
+    offLabel: 'बंद',
     buffering: 'बफ़रिंग',
     channelGuide: 'चैनल गाइड',
     filterChannels: 'चैनल खोजें...',
@@ -1086,13 +1194,13 @@ const UI_TEXT: Record<AppLanguage, {
     separateWindow: 'नई विंडो',
     openInChrome: 'ब्राउज़र में खोलें',
     opening: 'खुल रहा है...',
-    ytPlaceholder: 'कोई भी YouTube लिंक पेस्ट करें या खोजें...',
+    ytPlaceholder: 'कोई भी यूट्यूब लिंक पेस्ट करें या खोजें...',
     playSearch: 'प्ले / खोजें',
     openFull: 'पूरा खोलें',
-    ottVerified: 'ऑफिशियल ओटीटी • Full HD / 4K DRM',
+    ottVerified: 'ऑफिशियल ओटीटी • फुल एचडी / 4K',
     ottOpenUse: 'खोलें और देखें',
     ottWatchLiveInApp: 'ऐप के अंदर लाइव देखें',
-    ottCustomLinkPh: 'या कोई भी स्ट्रीम (.m3u8 / .mp4) लिंक पेस्ट करें...',
+    ottCustomLinkPh: 'या कोई भी स्ट्रीम लिंक पेस्ट करें...',
     playBtn: 'प्ले करें',
     popularOtt: 'लोकप्रिय ओटीटी:',
     storeAll: '🌟 सभी ऐप्स',
@@ -1132,6 +1240,38 @@ const UI_TEXT: Record<AppLanguage, {
     btnCopyCode: 'कोड कॉपी करें',
     btnLoginWithCode: 'कोड से लॉगिन',
     supportLabel: 'सपोर्ट:',
+    accountBadgePill: 'TOFUN अकाउंट',
+    addressLabel: 'पता:',
+    expiryLabel: 'समाप्ति तिथि:',
+    supportWhatsAppLabel: '💬 सपोर्ट व्हाट्सएप:',
+    paymentNumberLabel: '💳 पेमेंट नंबर:',
+    nagodBkashNote: '(नगद/बिकाश)',
+    copyBtn: 'कॉपी',
+    copiedTitle: '✓ कॉपी हो गया',
+    emailLabelShort: '📧 ईमेल:',
+    phoneSmsLabel: '📱 फ़ोन एसएमएस:',
+    liveTvGridTitle: '📺 लाइव टीवी',
+    liveTvGridDesc: 'सभी चैनल ग्रिड लेआउट में दिखाए जा रहे हैं',
+    ottGridTitle: '🎬 ओटीटी और ऐप्स',
+    ottGridDesc: 'सभी ओटीटी प्लेटफॉर्म ग्रिड लेआउट में दिखाए जा रहे हैं',
+    homeScreenTitle: '🏠 होम स्क्रीन',
+    accountLoginTooltip: 'अकाउंट लॉगिन / साइन अप करें',
+    authFillFields: 'कृपया नाम, ईमेल, फ़ोन नंबर और पता भरें।',
+    authInvalidEmail: 'कृपया एक सही ईमेल पता दर्ज करें।',
+    authInvalidPhone: 'कृपया सही मोबाइल नंबर दर्ज करें।',
+    authDuplicateAccount: 'इस ईमेल या फ़ोन से पहले से अकाउंट है। एक्टिवेशन कोड से लॉगिन करें।',
+    authServerError: 'सर्वर से कनेक्ट नहीं हो सका। इंटरनेट जांचें और फिर प्रयास करें।',
+    authSignupError: 'अकाउंट बनाने में समस्या हुई। फिर प्रयास करें।',
+    authEnterCredentials: 'कृपया ईमेल/फ़ोन और एक्टिवेशन कोड दर्ज करें।',
+    authRemovedError: 'एडमिन द्वारा आपका अकाउंट हटा दिया गया है (01614703406)।',
+    authNotFoundError: 'कस्टमर पोर्टल में अकाउंट नहीं मिला या कोड गलत है।',
+    authBlockedError: 'आपका अकाउंट एडमिन द्वारा ब्लॉक कर दिया गया है।',
+    authExpiredErrorPrefix: 'आपका सब्सक्रिप्शन समाप्त हो गया है:',
+    authLoginSuccess: '✓ लॉगिन सफल',
+    authLoginVerified: 'एक्टिवेशन कोड सत्यापित',
+    authLoginError: 'लॉगिन में समस्या हुई। फिर प्रयास करें।',
+    authLogoutTitle: 'लॉगआउट पूरा हुआ',
+    authLogoutDesc: 'आप सफलतापूर्वक लॉगआउट हो गए हैं',
   },
   ar: {
     searchPlaceholder: 'ابحث عن القنوات أو الرياضة أو الأفلام...',
@@ -1145,34 +1285,37 @@ const UI_TEXT: Record<AppLanguage, {
     ott: 'منصات',
     remote: 'ريموت',
     settings: 'الإعدادات',
-    settingsTitle: 'الإعدادات واللغة والقنوات',
-    langCountryTitle: 'إعداد اللغة والدولة (LANGUAGE & COUNTRY)',
-    selectCountry: 'اختر الدولة (Country)',
-    selectLanguage: 'اختر اللغة (Language)',
+    settingsTitle: 'الإعدادات واللغة',
+    settingsBadge: 'إعدادات TOFUN',
+    langCountryTitle: 'إعداد اللغة والدولة',
+    selectCountry: 'اختر الدولة',
+    selectLanguage: 'اختر اللغة',
+    countryChangedTitle: 'تم تغيير الدولة',
     seeAll: 'عرض الكل ›',
     itemsUnit: 'عنصر',
     railPlayStore: 'المتجر',
     railApps: 'التطبيقات',
     railWidgets: 'المنصات',
-    railBd: 'بث مباشر',
+    railBd: 'قنوات بنغلاديش',
     railIndia: 'قنوات هندية',
     railSports: 'رياضة',
     railMovies: 'أفلام',
     railNews: 'أخبار 24/7',
     titleApps: 'تطبيقات التلفاز',
-    titleWidgets: 'منصات OTT الذكية',
+    titleWidgets: 'منصات البث الذكية',
     titleBd: 'قنوات بنغلاديش المباشرة',
     titleIndia: 'القنوات الهندية المباشرة',
     titleSports: 'الرياضة المباشرة',
     titleMovies: 'الأفلام والسينما',
     titleNews: 'أخبار عاجلة 24/7',
-    deviceLayoutTitle: 'وضع الجهاز والشاشة',
+    deviceLayoutTitle: 'تخطيط الجهاز والشاشة',
     devAuto: '⚡ تلقائي',
-    devMobile: '📱 جوال',
-    devTablet: '📲 تابلت',
-    devLaptop: '💻 لابتوب',
-    devPc: '🖥️ كمبيوتر',
-    devTv: '📺 تلفاز',
+    autoDetectedLabel: 'اكتشاف تلقائي:',
+    devMobileName: 'جوال',
+    devTabletName: 'تابلت',
+    devLaptopName: 'لابتوب',
+    devPcName: 'كمبيوتر',
+    devTvName: 'تلفاز',
     autoRotateTitle: '🔄 التدوير التلقائي للجوال والتابلت',
     autoRotateSub: 'تدوير الشاشة تلقائياً عند قلب الجهاز',
     onLabel: 'مفعل ✓',
@@ -1191,10 +1334,10 @@ const UI_TEXT: Record<AppLanguage, {
     ytPlaceholder: 'الصق رابط يوتيوب أو ابحث...',
     playSearch: 'تشغيل / بحث',
     openFull: 'فتح كامل',
-    ottVerified: 'منصة رسمية • Full HD / 4K DRM',
+    ottVerified: 'منصة رسمية • جودة عالية',
     ottOpenUse: 'فتح والمشاهدة الآن',
     ottWatchLiveInApp: 'مشاهدة البث المباشر هنا',
-    ottCustomLinkPh: 'أو الصق رابط بث (.m3u8 / .mp4)...',
+    ottCustomLinkPh: 'أو الصق رابط بث مباشر...',
     playBtn: 'تشغيل',
     popularOtt: 'منصات شائعة:',
     storeAll: '🌟 كل التطبيقات',
@@ -1204,7 +1347,7 @@ const UI_TEXT: Record<AppLanguage, {
     storeTools: '🛠️ أدوات',
     storeInstalled: '⬇️ المثبتة',
     storeCustom: '➕ تطبيق مخصص',
-    storeWeb: '🌐 متجر جوجل',
+    storeWeb: '🌐 متجر التطبيقات',
     storeSearchPh: 'ابحث عن تطبيق...',
     myAccount: 'حسابي',
     accountLogin: 'تسجيل الدخول',
@@ -1234,6 +1377,38 @@ const UI_TEXT: Record<AppLanguage, {
     btnCopyCode: 'نسخ الرمز',
     btnLoginWithCode: 'دخول بالرمز',
     supportLabel: 'الدعم:',
+    accountBadgePill: 'حساب TOFUN',
+    addressLabel: 'العنوان:',
+    expiryLabel: 'تاريخ الانتهاء:',
+    supportWhatsAppLabel: '💬 واتساب الدعم:',
+    paymentNumberLabel: '💳 رقم الدفع:',
+    nagodBkashNote: '(نغد / بكاش)',
+    copyBtn: 'نسخ',
+    copiedTitle: '✓ تم النسخ',
+    emailLabelShort: '📧 البريد:',
+    phoneSmsLabel: '📱 رسالة الهاتف:',
+    liveTvGridTitle: '📺 بث مباشر',
+    liveTvGridDesc: 'عرض جميع القنوات في شبكة',
+    ottGridTitle: '🎬 المنصات والتطبيقات',
+    ottGridDesc: 'عرض جميع المنصات في شبكة',
+    homeScreenTitle: '🏠 الشاشة الرئيسية',
+    accountLoginTooltip: 'تسجيل الدخول أو إنشاء حساب',
+    authFillFields: 'يرجى ملء الاسم والبريد الإلكتروني ورقم الهاتف والعنوان.',
+    authInvalidEmail: 'يرجى إدخال بريد إلكتروني صحيح.',
+    authInvalidPhone: 'يرجى إدخال رقم هاتف صحيح.',
+    authDuplicateAccount: 'يوجد حساب مسجل بهذا البريد أو الهاتف بالفعل.',
+    authServerError: 'تعذر الاتصال بالخادم. يرجى التحقق من الإنترنت والمحاولة مرة أخرى.',
+    authSignupError: 'تعذر إنشاء الحساب. حاول مرة أخرى.',
+    authEnterCredentials: 'يرجى إدخال البريد/الهاتف ورمز التفعيل.',
+    authRemovedError: 'تم حذف حسابك من لوحة الإدارة (01614703406).',
+    authNotFoundError: 'الحساب غير موجود أو رمز التفعيل غير صحيح.',
+    authBlockedError: 'تم حظر حسابك من قبل الإدارة.',
+    authExpiredErrorPrefix: 'انتهت صلاحية اشتراكك:',
+    authLoginSuccess: '✓ تم تسجيل الدخول بنجاح',
+    authLoginVerified: 'تم التحقق من رمز التفعيل',
+    authLoginError: 'حدث خطأ أثناء تسجيل الدخول.',
+    authLogoutTitle: 'تم تسجيل الخروج',
+    authLogoutDesc: 'تم تسجيل خروجك بنجاح',
   },
   ur: {
     searchPlaceholder: 'چینلز، کھیل یا فلمیں تلاش کریں...',
@@ -1247,16 +1422,18 @@ const UI_TEXT: Record<AppLanguage, {
     ott: 'او ٹی ٹی',
     remote: 'ریموٹ',
     settings: 'سیٹنگز',
-    settingsTitle: 'سیٹنگز، زبان اور چینل سیٹ اپ',
-    langCountryTitle: 'زبان اور ملک سیٹ اپ (LANGUAGE & COUNTRY)',
-    selectCountry: 'ملک منتخب کریں (Country)',
-    selectLanguage: 'زبان منتخب کریں (Language)',
+    settingsTitle: 'سیٹنگز اور زبان سیٹ اپ',
+    settingsBadge: 'TOFUN سیٹنگز',
+    langCountryTitle: 'زبان اور ملک سیٹ اپ',
+    selectCountry: 'ملک منتخب کریں',
+    selectLanguage: 'زبان منتخب کریں',
+    countryChangedTitle: 'ملک تبدیل ہو گیا',
     seeAll: 'سب دیکھیں ›',
     itemsUnit: 'آئٹمز',
     railPlayStore: 'پلے اسٹور',
     railApps: 'ایپس',
     railWidgets: 'او ٹی ٹی',
-    railBd: 'لائیو ٹی وی',
+    railBd: 'بنگلہ دیش ٹی وی',
     railIndia: 'انڈین ٹی وی',
     railSports: 'اسپورٹس',
     railMovies: 'فلمیں',
@@ -1268,13 +1445,14 @@ const UI_TEXT: Record<AppLanguage, {
     titleSports: 'لائیو اسپورٹس اور کرکٹ',
     titleMovies: 'فلمیں اور سنیما',
     titleNews: '24/7 بریکنگ نیوز',
-    deviceLayoutTitle: 'ڈیوائس اور ڈسپلے موڈ',
+    deviceLayoutTitle: 'ڈیوائس اور ڈسپلے لے آؤٹ',
     devAuto: '⚡ آٹو',
-    devMobile: '📱 موبائل',
-    devTablet: '📲 ٹیبلیٹ',
-    devLaptop: '💻 لیپ ٹاپ',
-    devPc: '🖥️ پی سی',
-    devTv: '📺 ٹی وی',
+    autoDetectedLabel: 'آٹو ڈیٹیکٹ:',
+    devMobileName: 'موبائل',
+    devTabletName: 'ٹیبلیٹ',
+    devLaptopName: 'لیپ ٹاپ',
+    devPcName: 'پی سی',
+    devTvName: 'ٹی وی',
     autoRotateTitle: '🔄 فون اور ٹیبلیٹ آٹو روٹیٹ',
     autoRotateSub: 'ڈیوائس گھمانے پر اسکرین خودکار روٹیٹ ہوگی',
     onLabel: 'آن ✓',
@@ -1290,13 +1468,13 @@ const UI_TEXT: Record<AppLanguage, {
     separateWindow: 'نئی ونڈو',
     openInChrome: 'براؤزر میں کھولیں',
     opening: 'کھل رہا ہے...',
-    ytPlaceholder: 'کوئی بھی YouTube لنک پیسٹ کریں یا تلاش کریں...',
+    ytPlaceholder: 'کوئی بھی یوٹیوب لنک پیسٹ کریں یا تلاش کریں...',
     playSearch: 'پلے / تلاش',
     openFull: 'مکمل کھولیں',
-    ottVerified: 'آفیشل او ٹی ٹی • Full HD / 4K DRM',
+    ottVerified: 'آفیشل او ٹی ٹی • ایچ ڈی / 4K',
     ottOpenUse: 'کھولیں اور دیکھیں',
     ottWatchLiveInApp: 'ایپ کے اندر لائیو دیکھیں',
-    ottCustomLinkPh: 'یا کوئی بھی اسٹریم (.m3u8 / .mp4) لنک پیسٹ کریں...',
+    ottCustomLinkPh: 'یا کوئی بھی اسٹریم لنک پیسٹ کریں...',
     playBtn: 'پلے کریں',
     popularOtt: 'مقبول او ٹی ٹی:',
     storeAll: '🌟 تمام ایپس',
@@ -1336,6 +1514,38 @@ const UI_TEXT: Record<AppLanguage, {
     btnCopyCode: 'کوڈ کاپی کریں',
     btnLoginWithCode: 'کوڈ سے لاگ ان',
     supportLabel: 'سپورٹ:',
+    accountBadgePill: 'TOFUN اکاؤنٹ',
+    addressLabel: 'پتہ:',
+    expiryLabel: 'معیاد:',
+    supportWhatsAppLabel: '💬 سپورٹ واٹس ایپ:',
+    paymentNumberLabel: '💳 ادائیگی نمبر:',
+    nagodBkashNote: '(نقد / بکاش)',
+    copyBtn: 'کاپی',
+    copiedTitle: '✓ کاپی ہو گیا',
+    emailLabelShort: '📧 ای میل:',
+    phoneSmsLabel: '📱 فون ایس ایم ایس:',
+    liveTvGridTitle: '📺 لائیو ٹی وی',
+    liveTvGridDesc: 'تمام چینلز گرڈ لے آؤٹ میں دکھائے جا رہے ہیں',
+    ottGridTitle: '🎬 او ٹی ٹی اور ایپس',
+    ottGridDesc: 'تمام او ٹی ٹی پلیٹ فارمز گرڈ لے آؤٹ میں دکھائے جا رہے ہیں',
+    homeScreenTitle: '🏠 ہوم اسکرین',
+    accountLoginTooltip: 'اکاؤنٹ لاگ ان / سائن اپ کریں',
+    authFillFields: 'براہ کرم نام، ای میل، فون نمبر اور پتہ درج کریں۔',
+    authInvalidEmail: 'براہ کرم درست ای میل ایڈریس درج کریں۔',
+    authInvalidPhone: 'براہ کرم درست موبائل نمبر درج کریں۔',
+    authDuplicateAccount: 'اس ای میل یا فون پر پہلے ہی اکاؤنٹ موجود ہے۔',
+    authServerError: 'سرور سے رابطہ نہیں ہو سکا۔ انٹرنیٹ چیک کریں۔',
+    authSignupError: 'اکاؤنٹ بنانے میں مسئلہ پیش آیا۔ دوبارہ کوشش کریں۔',
+    authEnterCredentials: 'براہ کرم ای میل/فون اور ایکٹیویشن کوڈ درج کریں۔',
+    authRemovedError: 'ایڈمن نے آپ کا اکاؤنٹ ہٹا دیا ہے (01614703406)۔',
+    authNotFoundError: 'کسٹمر پورٹل میں اکاؤنٹ نہیں ملا یا کوڈ غلط ہے۔',
+    authBlockedError: 'ایڈمن نے آپ کا اکاؤنٹ بلاک کر دیا ہے۔',
+    authExpiredErrorPrefix: 'آپ کی سبسکرپشن ختم ہو گئی ہے:',
+    authLoginSuccess: '✓ لاگ ان کامیاب',
+    authLoginVerified: 'ایکٹیویشن کوڈ کی تصدیق ہوگئی',
+    authLoginError: 'لاگ ان کرنے میں مسئلہ پیش آیا۔',
+    authLogoutTitle: 'لاگ آؤٹ مکمل',
+    authLogoutDesc: 'آپ کامیابی سے سائن آؤٹ ہو گئے ہیں',
   },
 };
 
@@ -1343,15 +1553,7 @@ export type DeviceMode = 'auto' | 'mobile' | 'tablet' | 'laptop' | 'desktop' | '
 export type ActiveDeviceType = 'mobile' | 'tablet' | 'laptop' | 'desktop' | 'tv';
 
 function useDeviceLayout() {
-  const [deviceOverride, setDeviceOverride] = useState<DeviceMode>(() => {
-    try {
-      const saved = localStorage.getItem('sazib_device_mode');
-      if (saved && ['auto', 'mobile', 'tablet', 'laptop', 'desktop', 'tv'].includes(saved)) {
-        return saved as DeviceMode;
-      }
-    } catch {}
-    return 'auto';
-  });
+  const [deviceOverride, setDeviceOverride] = useState<DeviceMode>('auto');
 
   const [autoRotate, setAutoRotate] = useState<boolean>(() => {
     try {
@@ -1736,6 +1938,9 @@ export default function App() {
     }
   });
   const t = UI_TEXT[appLanguage];
+  useEffect(() => {
+    try { document.documentElement.lang = appLanguage; } catch {}
+  }, [appLanguage]);
   const activeCountryObj = useMemo(() => APP_COUNTRIES.find(c => c.code === appCountry) || APP_COUNTRIES[0], [appCountry]);
   const [authTab, setAuthTab] = useState<'login' | 'signup'>('login');
   const [authName, setAuthName] = useState('');
@@ -1757,10 +1962,18 @@ export default function App() {
   } | null>(null);
 
   const device = useDeviceLayout();
-  const [playlistUrl, setPlaylistUrl] = useState('');
+  const detectedDeviceLabel =
+    device.detectedType === 'mobile'
+      ? t.devMobileName
+      : device.detectedType === 'tablet'
+        ? t.devTabletName
+        : device.detectedType === 'laptop'
+          ? t.devLaptopName
+          : device.detectedType === 'tv'
+            ? t.devTvName
+            : t.devPcName;
   const [xtream, setXtream] = useState<XtreamConfig>({ host: '', username: '', password: '' });
   const [message, setMessage] = useState('');
-  const [busy, setBusy] = useState(false);
   const [currentTime, setCurrentTime] = useState('');
   const [copied, setCopied] = useState(false);
 
@@ -1979,15 +2192,15 @@ export default function App() {
     const nid = '';
 
     if (!name || !email || !phone || !address) {
-      setAuthError('অনুগ্রহ করে নাম, ইমেইল, ফোন নাম্বার এবং অ্যাড্রেস পূরণ করুন।');
+      setAuthError(t.authFillFields);
       return;
     }
     if (!email.includes('@') || !email.includes('.')) {
-      setAuthError('অনুগ্রহ করে একটি সঠিক ইমেইল অ্যাড্রেস দিন।');
+      setAuthError(t.authInvalidEmail);
       return;
     }
     if (phone.replace(/\D/g, '').length < 10) {
-      setAuthError('অনুগ্রহ করে সঠিক ১১ ডিজিটের মোবাইল নাম্বার দিন।');
+      setAuthError(t.authInvalidPhone);
       return;
     }
 
@@ -1996,7 +2209,7 @@ export default function App() {
       const existingRaw = localStorage.getItem('sazib_tv_accounts_v2');
       const accounts: SazibAccount[] = existingRaw ? JSON.parse(existingRaw) : [];
       if (accounts.some(acc => acc.email === email || acc.phone === phone)) {
-        setAuthError('এই ইমেইল বা ফোন নাম্বার দিয়ে ইতিমধ্যেই অ্যাকাউন্ট আছে। অ্যাক্টিভেশন কোড দিয়ে লগইন করুন।');
+        setAuthError(t.authDuplicateAccount);
         setAuthSending(false);
         return;
       }
@@ -2040,7 +2253,7 @@ export default function App() {
       }
 
       if (!serverRegistered) {
-        setAuthError('সার্ভার ও অ্যাডমিন প্যানেলের সাথে সংযোগ হয়নি। ইন্টারনেট চালু রেখে আবার চেষ্টা করুন।');
+        setAuthError(t.authServerError);
         setAuthSending(false);
         return;
       }
@@ -2060,13 +2273,13 @@ export default function App() {
       setAuthPhone('');
       setAuthAddress('');
       setAuthNid('');
-      showOsd('✓ অ্যাক্টিভেশন কোড পাঠানো হয়েছে', `${email} ও ${phone}`);
+      showOsd(t.codeSentTitle, `${email} / ${phone}`);
     } catch {
-      setAuthError('অ্যাকাউন্ট তৈরি করতে সমস্যা হয়েছে। আবার চেষ্টা করুন।');
+      setAuthError(t.authSignupError);
     } finally {
       setAuthSending(false);
     }
-  }, [authName, authEmail, authPhone, authAddress, authNid, showOsd]);
+  }, [authName, authEmail, authPhone, authAddress, authNid, showOsd, t]);
 
   const handleAccountLogin = useCallback(async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
@@ -2074,7 +2287,7 @@ export default function App() {
     const identifier = authIdentifier.trim().toLowerCase();
     const code = authActivationCode.trim().toUpperCase();
     if (!identifier || !code) {
-      setAuthError('অনুগ্রহ করে আপনার ইমেইল/ফোন নাম্বার এবং অ্যাক্টিভেশন কোড দিন।');
+      setAuthError(t.authEnterCredentials);
       return;
     }
 
@@ -2092,7 +2305,7 @@ export default function App() {
 
       const deletedList: string[] = Array.isArray(metaRes?.deleted) ? metaRes.deleted.map((x: any) => String(x).toLowerCase()) : [];
       if (deletedList.includes(identifier)) {
-        setAuthError('অ্যাডমিন প্যানেল থেকে আপনার অ্যাকাউন্ট রিমুভ করা হয়েছে। অ্যাক্সেস পেতে অ্যাডমিনের সাথে যোগাযোগ করুন (01614703406)।');
+        setAuthError(t.authRemovedError);
         setAuthSending(false);
         return;
       }
@@ -2119,7 +2332,7 @@ export default function App() {
       );
 
       if (!portalMatch) {
-        setAuthError('কাস্টমার পোর্টালে আপনার তথ্য পাওয়া যায়নি বা অ্যাক্টিভেশন কোড সঠিক নয়। অ্যাক্সেস পেতে সাইন আপ করুন অথবা অ্যাডমিনের সাথে যোগাযোগ করুন।');
+        setAuthError(t.authNotFoundError);
         setAuthSending(false);
         return;
       }
@@ -2129,19 +2342,19 @@ export default function App() {
         (portalMatch.phone && deletedList.includes(String(portalMatch.phone).toLowerCase())) ||
         (portalMatch.email && deletedList.includes(String(portalMatch.email).toLowerCase()))
       ) {
-        setAuthError('অ্যাডমিন প্যানেল থেকে আপনার অ্যাকাউন্ট রিমুভ করা হয়েছে। অ্যাক্সেস পেতে অ্যাডমিনের সাথে যোগাযোগ করুন (01614703406)।');
+        setAuthError(t.authRemovedError);
         setAuthSending(false);
         return;
       }
 
       const today = new Date().toISOString().split('T')[0];
       if (portalMatch.status === 'blocked') {
-        setAuthError('আপনার অ্যাকাউন্টটি অ্যাডমিন কর্তৃক ব্লক করা হয়েছে।');
+        setAuthError(t.authBlockedError);
         setAuthSending(false);
         return;
       }
       if (portalMatch.expiresAt && portalMatch.expiresAt < today) {
-        setAuthError(`আপনার সাবস্ক্রিপশনের মেয়াদ (${portalMatch.expiresAt}) শেষ হয়ে গেছে। রিনিউ করতে অ্যাডমিনের সাথে যোগাযোগ করুন।`);
+        setAuthError(`${t.authExpiredErrorPrefix} ${portalMatch.expiresAt}`);
         setAuthSending(false);
         return;
       }
@@ -2165,13 +2378,13 @@ export default function App() {
       setAuthActivationCode('');
       setSignupResult(null);
       setShowAccountModal(false);
-      showOsd(`✓ লগইন সফল • ${sessionUser.name}`, `${sessionUser.plan} অ্যাক্টিভেশন কোড ভেরিফাইড`);
+      showOsd(`${t.authLoginSuccess} • ${sessionUser.name}`, `${sessionUser.plan} • ${t.authLoginVerified}`);
     } catch {
-      setAuthError('লগইন করতে সমস্যা হয়েছে। আবার চেষ্টা করুন।');
+      setAuthError(t.authLoginError);
     } finally {
       setAuthSending(false);
     }
-  }, [authIdentifier, authActivationCode, adminControl, showOsd]);
+  }, [authIdentifier, authActivationCode, adminControl, showOsd, t]);
 
   const handleAccountLogout = useCallback(() => {
     setCurrentUser(null);
@@ -2183,8 +2396,8 @@ export default function App() {
     setShowPlayStoreHub(false);
     setShowAdd(false);
     setShowMobileConnect(false);
-    showOsd('লগআউট সম্পন্ন', 'আপনি সফলভাবে সাইন আউট করেছেন');
-  }, [showOsd]);
+    showOsd(t.authLogoutTitle, t.authLogoutDesc);
+  }, [showOsd, t]);
 
   // Safe Live Session Guard: Never log out customers on Admin reload or cold start!
   // Only revoke session if Admin EXPLICITLY deleted, blocked, or subscription expired.
@@ -2218,7 +2431,7 @@ export default function App() {
           setActive(null);
           setActiveOtt(null);
           localStorage.removeItem('sazib_tv_current_user');
-          setAuthError('অ্যাডমিন প্যানেল থেকে আপনার অ্যাকাউন্ট রিমুভ করা হয়েছে। অ্যাক্সেস পেতে অ্যাডমিনের সাথে যোগাযোগ করুন (01614703406)।');
+          setAuthError(t.authRemovedError);
           return;
         }
 
@@ -2241,7 +2454,7 @@ export default function App() {
             setActive(null);
             setActiveOtt(null);
             localStorage.removeItem('sazib_tv_current_user');
-            setAuthError('আপনার অ্যাকাউন্টটি অ্যাডমিন কর্তৃক ব্লক করা হয়েছে।');
+            setAuthError(t.authBlockedError);
             return;
           }
           if (found.expiresAt && found.expiresAt < today) {
@@ -2249,7 +2462,7 @@ export default function App() {
             setActive(null);
             setActiveOtt(null);
             localStorage.removeItem('sazib_tv_current_user');
-            setAuthError(`আপনার সাবস্ক্রিপশনের মেয়াদ (${found.expiresAt}) শেষ হয়ে গেছে।`);
+            setAuthError(`${t.authExpiredErrorPrefix} ${found.expiresAt}`);
             return;
           }
           const updatedPlan = found.plan || currentUser.plan;
@@ -2265,7 +2478,7 @@ export default function App() {
           setActive(null);
           setActiveOtt(null);
           localStorage.removeItem('sazib_tv_current_user');
-          setAuthError('অ্যাডমিন প্যানেলে আপনার অ্যাকাউন্ট পাওয়া যায়নি। অ্যাক্সেস পেতে অ্যাডমিনের সাথে যোগাযোগ করুন (01614703406)।');
+          setAuthError(t.authNotFoundError);
         }
       } catch {
         // Never log out on network errors or reloads
@@ -3383,9 +3596,9 @@ export default function App() {
     setFocusedId('rail-apps');
     const rowEl = document.getElementById('row-apps');
     if (rowEl) rowEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    showOsd('🏠 হোম স্ক্রিন', 'TOFUN Home');
-    setMessage('🏠 TOFUN Home');
-  }, [showAccountModal, showGoogleModal, showPlayStoreHub, activeOtt, closeOtt, active, closePlayer, showQuickDrawer, showAdd, showMobileConnect, query, activeCategoryRail, showOsd]);
+    showOsd(t.homeScreenTitle, 'TOFUN');
+    setMessage(t.homeScreenTitle);
+  }, [showAccountModal, showGoogleModal, showPlayStoreHub, activeOtt, closeOtt, active, closePlayer, showQuickDrawer, showAdd, showMobileConnect, query, activeCategoryRail, showOsd, t]);
 
   // Auto-scroll when focusedId changes
   useEffect(() => {
@@ -3803,7 +4016,7 @@ export default function App() {
                   try { localStorage.setItem('sazib_tv_language', lang.code); } catch {}
                 }}
               >
-                {lang.flag} {lang.native}
+                {lang.flag} {lang.names[appLanguage]}
               </button>
             ))}
           </div>
@@ -4140,7 +4353,7 @@ export default function App() {
           <button
             id="top-account"
             className={`status-btn account-login-pill ${currentUser ? 'logged-in' : ''} ${focusedId === 'top-account' ? 'focused' : ''}`}
-            title={currentUser ? `${currentUser.name} (${currentUser.identifier})` : 'অ্যাকাউন্ট লগইন / সাইন আপ করুন'}
+            title={currentUser ? `${currentUser.name} (${currentUser.identifier})` : t.accountLoginTooltip}
             onClick={() => {
               setAuthError('');
               setShowAccountModal(true);
@@ -5545,7 +5758,7 @@ export default function App() {
                   {currentUser ? <ShieldCheck size={22} color="#4ade80" /> : <User size={22} color="#60a5fa" />}
                 </div>
                 <div>
-                  <span className="tv-badge-pill">TOFUN ACCOUNT</span>
+                  <span className="tv-badge-pill">{t.accountBadgePill}</span>
                   <h2 style={{ fontSize: '20px', margin: '2px 0 0' }}>
                     {currentUser ? t.myAccount : (authTab === 'login' ? t.accountLogin : t.createAccount)}
                   </h2>
@@ -5569,15 +5782,15 @@ export default function App() {
                       <div style={{ color: '#94a3b8', fontSize: '12px' }}>{currentUser.email}</div>
                     )}
                     <div className="account-member-badge">
-                      <ShieldCheck size={13} /> {currentUser.plan || 'TOFUN Active Member'} • {currentUser.activationCode || 'Verified'}
+                      <ShieldCheck size={13} /> {currentUser.plan || t.memberAccessBadge} • {currentUser.activationCode || 'Verified'}
                     </div>
                   </div>
                 </div>
 
                 {(currentUser.address || currentUser.expiresAt) && (
                   <div style={{ background: 'rgba(15,23,42,0.7)', border: '1px solid rgba(148,163,184,0.2)', borderRadius: '10px', padding: '10px 12px', marginTop: '12px', fontSize: '12px', color: '#cbd5e1', display: 'grid', gap: '4px' }}>
-                    {currentUser.address && <div><strong>অ্যাড্রেস:</strong> {currentUser.address}</div>}
-                    {currentUser.expiresAt && <div><strong>মেয়াদ:</strong> {currentUser.expiresAt}</div>}
+                    {currentUser.address && <div><strong>{t.addressLabel}</strong> {currentUser.address}</div>}
+                    {currentUser.expiresAt && <div><strong>{t.expiryLabel}</strong> {currentUser.expiresAt}</div>}
                   </div>
                 )}
 
@@ -5585,7 +5798,7 @@ export default function App() {
                 <div style={{ background: 'rgba(15, 23, 42, 0.85)', border: '1px solid rgba(56, 189, 248, 0.25)', borderRadius: '12px', padding: '12px 14px', marginTop: '12px', fontSize: '13px', color: '#e2e8f0', display: 'grid', gap: '8px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap' }}>
                     <div>
-                      <span style={{ color: '#4ade80', fontWeight: 700 }}>💬 Support WhatsApp:</span>{' '}
+                      <span style={{ color: '#4ade80', fontWeight: 700 }}>{t.supportWhatsAppLabel}</span>{' '}
                       <a href="https://wa.me/8801614703406" target="_blank" rel="noopener noreferrer" style={{ color: '#93c5fd', fontWeight: 700, textDecoration: 'none' }}>
                         01614703406
                       </a>
@@ -5596,17 +5809,17 @@ export default function App() {
                       style={{ padding: '4px 10px', fontSize: '11px', height: 'auto' }}
                       onClick={() => {
                         navigator.clipboard?.writeText('01614703406');
-                        showOsd('✓ কপি হয়েছে', '01614703406');
+                        showOsd(t.copiedTitle, '01614703406');
                       }}
                     >
-                      <Copy size={12} /> Copy
+                      <Copy size={12} /> {t.copyBtn}
                     </button>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap', borderTop: '1px solid rgba(148,163,184,0.15)', paddingTop: '8px' }}>
                     <div>
-                      <span style={{ color: '#fbbf24', fontWeight: 700 }}>💳 Payment Number:</span>{' '}
+                      <span style={{ color: '#fbbf24', fontWeight: 700 }}>{t.paymentNumberLabel}</span>{' '}
                       <strong style={{ color: '#fff' }}>01614703406</strong>{' '}
-                      <span style={{ color: '#f472b6', fontSize: '12px', fontWeight: 600 }}>(Nagod/Bkash)</span>
+                      <span style={{ color: '#f472b6', fontSize: '12px', fontWeight: 600 }}>{t.nagodBkashNote}</span>
                     </div>
                     <button
                       type="button"
@@ -5614,10 +5827,10 @@ export default function App() {
                       style={{ padding: '4px 10px', fontSize: '11px', height: 'auto' }}
                       onClick={() => {
                         navigator.clipboard?.writeText('01614703406');
-                        showOsd('✓ পেমেন্ট নাম্বার কপি হয়েছে', '01614703406 (Nagod/Bkash)');
+                        showOsd(t.copiedTitle, `01614703406 ${t.nagodBkashNote}`);
                       }}
                     >
-                      <Copy size={12} /> Copy
+                      <Copy size={12} /> {t.copyBtn}
                     </button>
                   </div>
                 </div>
@@ -5660,19 +5873,19 @@ export default function App() {
               <div style={{ background: 'rgba(15, 23, 42, 0.85)', border: '1px solid rgba(74, 222, 128, 0.35)', borderRadius: '14px', padding: '20px', textAlign: 'center' }}>
                 <div style={{ fontSize: '36px', marginBottom: '8px' }}>✅</div>
                 <h3 style={{ margin: '0 0 6px', color: '#4ade80', fontSize: '18px' }}>
-                  অ্যাক্টিভেশন কোড পাঠানো হয়েছে!
+                  {t.codeSentTitle}
                 </h3>
                 <p style={{ margin: '0 0 14px', color: '#cbd5e1', fontSize: '13px', lineHeight: 1.5 }}>
-                  অভিনন্দন <strong>{signupResult.name}</strong>! আপনার ইমেইল ও ফোন নাম্বারে অ্যাক্টিভেশন কোড পাঠানো হয়েছে:
+                  <strong>{signupResult.name}</strong> — {t.codeSentDesc}
                 </p>
 
                 <div style={{ background: 'rgba(30, 41, 59, 0.9)', borderRadius: '10px', padding: '10px 12px', fontSize: '12px', color: '#93c5fd', textAlign: 'left', marginBottom: '14px', display: 'grid', gap: '4px' }}>
-                  <div>📧 ইমেইল: <strong>{signupResult.email}</strong> {signupResult.emailDispatched ? '✓ Sent' : '✓ Queued'}</div>
-                  <div>📱 ফোন SMS: <strong>{signupResult.phone}</strong> {signupResult.smsDispatched ? '✓ Sent' : '✓ Queued'}</div>
+                  <div>{t.emailLabelShort} <strong>{signupResult.email}</strong> ✓</div>
+                  <div>{t.phoneSmsLabel} <strong>{signupResult.phone}</strong> ✓</div>
                 </div>
 
                 <div style={{ background: '#0b1120', border: '1px dashed #38bdf8', borderRadius: '12px', padding: '14px', marginBottom: '16px' }}>
-                  <div style={{ fontSize: '11px', color: '#94a3b8', letterSpacing: '1px', marginBottom: '4px' }}>YOUR ACTIVATION CODE</div>
+                  <div style={{ fontSize: '11px', color: '#94a3b8', letterSpacing: '1px', marginBottom: '4px' }}>{t.yourCodeLabel}</div>
                   <div style={{ fontSize: '26px', fontWeight: 800, color: '#38bdf8', letterSpacing: '3px' }}>
                     {signupResult.activationCode}
                   </div>
@@ -5685,10 +5898,10 @@ export default function App() {
                     style={{ flex: 1, justifyContent: 'center' }}
                     onClick={() => {
                       navigator.clipboard?.writeText(signupResult.activationCode);
-                      showOsd('✓ কপি হয়েছে', signupResult.activationCode);
+                      showOsd(t.copiedTitle, signupResult.activationCode);
                     }}
                   >
-                    <Copy size={15} /> কোড কপি করুন
+                    <Copy size={15} /> {t.btnCopyCode}
                   </button>
                   <button
                     type="button"
@@ -5701,7 +5914,7 @@ export default function App() {
                       setAuthTab('login');
                     }}
                   >
-                    <LogIn size={15} /> কোড দিয়ে লগইন
+                    <LogIn size={15} /> {t.btnLoginWithCode}
                   </button>
                 </div>
               </div>
@@ -6041,7 +6254,7 @@ export default function App() {
           <div className="tv-modal" onClick={e => e.stopPropagation()}>
             <div className="tv-modal-head">
               <div>
-                <span className="tv-badge-pill">TOFUN SETTINGS • {activeCountryObj.flag} {activeCountryObj.code}</span>
+                <span className="tv-badge-pill">{t.settingsBadge} • {activeCountryObj.flag} {activeCountryObj.code}</span>
                 <h2>{t.settingsTitle}</h2>
               </div>
               <button className="tv-round-btn" onClick={() => setShowAdd(false)}>
@@ -6052,7 +6265,7 @@ export default function App() {
             {/* Language & Country Setup Box */}
             <div className="tv-preset-box lang-country-box">
               <div className="tv-preset-title" style={{ color: '#4ade80' }}>
-                <Globe2 size={15} /> 🌐 {t.langCountryTitle}
+                <Globe2 size={15} /> {t.langCountryTitle}
               </div>
 
               <div className="lang-country-grid">
@@ -6066,12 +6279,12 @@ export default function App() {
                       setAppCountry(code);
                       try { localStorage.setItem('sazib_tv_country', code); } catch {}
                       const found = APP_COUNTRIES.find(c => c.code === code);
-                      showOsd(`${found?.flag || '🌍'} দেশ পরিবর্তিত হয়েছে`, found?.name || code);
+                      showOsd(`${found?.flag || '🌍'} ${t.countryChangedTitle}`, found?.names[appLanguage] || code);
                     }}
                   >
                     {APP_COUNTRIES.map(c => (
                       <option key={c.code} value={c.code}>
-                        {c.flag} {c.name}
+                        {c.flag} {c.names[appLanguage]}
                       </option>
                     ))}
                   </select>
@@ -6088,11 +6301,12 @@ export default function App() {
                         onClick={() => {
                           setAppLanguage(lang.code);
                           try { localStorage.setItem('sazib_tv_language', lang.code); } catch {}
-                          showOsd(`${lang.flag} ${lang.native}`, `${activeCountryObj.flag} ${activeCountryObj.name}`);
+                          const nextCountry = activeCountryObj.names[lang.code];
+                          showOsd(`${lang.flag} ${lang.names[lang.code]}`, `${activeCountryObj.flag} ${nextCountry}`);
                         }}
                       >
                         <span>{lang.flag}</span>
-                        <span>{lang.native}</span>
+                        <span>{lang.names[appLanguage]}</span>
                       </button>
                     ))}
                   </div>
@@ -6100,92 +6314,22 @@ export default function App() {
               </div>
             </div>
 
-            {/* Device & System Mode Selection Box */}
+            {/* Device & Display Layout Box (Auto-Detect Only) */}
             <div className="tv-preset-box" style={{ background: '#111b33', borderColor: '#38bdf8' }}>
               <div className="tv-preset-title" style={{ color: '#38bdf8' }}>
                 <Monitor size={15} /> {t.deviceLayoutTitle}
               </div>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '8px', marginTop: '10px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap', marginTop: '10px' }}>
                 <button
-                  className={`tv-btn secondary ${device.deviceOverride === 'auto' ? 'primary' : ''}`}
-                  onClick={() => { device.updateDeviceMode('auto'); showOsd(t.devAuto, device.detectedType.toUpperCase()); }}
-                  style={{ fontSize: '12px', justifyContent: 'center', height: '38px', padding: '0 8px' }}
+                  className="tv-btn primary"
+                  onClick={() => { device.updateDeviceMode('auto'); showOsd(t.devAuto, `${t.autoDetectedLabel} ${detectedDeviceLabel}`); }}
+                  style={{ fontSize: '13px', justifyContent: 'center', height: '40px', padding: '0 18px' }}
                 >
-                  <Sparkles size={14} /> {t.devAuto}
+                  <Sparkles size={15} /> {t.devAuto}
                 </button>
-                <button
-                  className={`tv-btn secondary ${device.activeDevice === 'mobile' ? 'primary' : ''}`}
-                  onClick={() => { device.updateDeviceMode('mobile'); showOsd(t.devMobile, t.deviceLayoutTitle); }}
-                  style={{ fontSize: '12px', justifyContent: 'center', height: '38px', padding: '0 8px' }}
-                >
-                  <Smartphone size={14} /> {t.devMobile}
-                </button>
-                <button
-                  className={`tv-btn secondary ${device.activeDevice === 'tablet' ? 'primary' : ''}`}
-                  onClick={() => { device.updateDeviceMode('tablet'); showOsd(t.devTablet, t.deviceLayoutTitle); }}
-                  style={{ fontSize: '12px', justifyContent: 'center', height: '38px', padding: '0 8px' }}
-                >
-                  <Tablet size={14} /> {t.devTablet}
-                </button>
-                <button
-                  className={`tv-btn secondary ${device.activeDevice === 'laptop' ? 'primary' : ''}`}
-                  onClick={() => { device.updateDeviceMode('laptop'); showOsd(t.devLaptop, t.deviceLayoutTitle); }}
-                  style={{ fontSize: '12px', justifyContent: 'center', height: '38px', padding: '0 8px' }}
-                >
-                  <Laptop size={14} /> {t.devLaptop}
-                </button>
-                <button
-                  className={`tv-btn secondary ${device.activeDevice === 'desktop' ? 'primary' : ''}`}
-                  onClick={() => { device.updateDeviceMode('desktop'); showOsd(t.devPc, t.deviceLayoutTitle); }}
-                  style={{ fontSize: '12px', justifyContent: 'center', height: '38px', padding: '0 8px' }}
-                >
-                  <Monitor size={14} /> {t.devPc}
-                </button>
-                <button
-                  className={`tv-btn secondary ${device.activeDevice === 'tv' ? 'primary' : ''}`}
-                  onClick={() => { device.updateDeviceMode('tv'); showOsd(t.devTv, t.deviceLayoutTitle); }}
-                  style={{ fontSize: '12px', justifyContent: 'center', height: '38px', padding: '0 8px' }}
-                >
-                  <Tv size={14} /> {t.devTv}
-                </button>
-              </div>
-            </div>
-
-            {/* Quick 1-Click Online Presets */}
-            <div className="tv-preset-box">
-              <div className="tv-preset-title">
-                <Sparkles size={15} /> 1-CLICK POPULAR TV PRESETS
-              </div>
-              <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
-                <button
-                  className="tv-btn secondary"
-                  disabled={busy}
-                  onClick={() => setChannels(DEFAULT_CHANNELS)}
-                >
-                  📺 Reload 170+ Curated BD & Indian TV
-                </button>
-                <button
-                  className="tv-btn secondary"
-                  onClick={() => setShowMobileConnect(true)}
-                >
-                  📱 Mobile Remote Setup
-                </button>
-              </div>
-            </div>
-
-            {/* M3U URL / File Upload */}
-            <div className="tv-form-section">
-              <h3><Link2 size={16} /> Import M3U / M3U8 Playlist URL</h3>
-              <p>Enter any public or private IPTV M3U URL from your provider.</p>
-              <div className="tv-input-row">
-                <input
-                  value={playlistUrl}
-                  onChange={e => setPlaylistUrl(e.target.value)}
-                  placeholder="https://example.com/playlist.m3u8"
-                />
-                <button className="tv-btn primary" disabled={busy} onClick={() => {}}>
-                  {busy ? 'Loading...' : 'Load Playlist'}
-                </button>
+                <span style={{ fontSize: '12.5px', color: '#93c5fd', fontWeight: 600 }}>
+                  {t.autoDetectedLabel} <strong style={{ color: '#ffffff' }}>{detectedDeviceLabel}</strong>
+                </span>
               </div>
             </div>
           </div>
@@ -6209,7 +6353,7 @@ export default function App() {
             } else {
               setActiveCategoryRail('rail-bd');
               window.scrollTo({ top: 0, behavior: 'smooth' });
-              showOsd('📺 সরাসরি লাইভ টিভি', 'সব চ্যানেল গ্রিড লেআউটে দেখানো হচ্ছে');
+              showOsd(t.liveTvGridTitle, t.liveTvGridDesc);
             }
           }}
         >
@@ -6222,7 +6366,7 @@ export default function App() {
             onClick={() => {
               setActiveCategoryRail('rail-widgets');
               window.scrollTo({ top: 0, behavior: 'smooth' });
-              showOsd('🎬 ওটিটি ও অ্যাপস', 'সব ওটিটি প্ল্যাটফর্ম গ্রিড লেআউটে দেখানো হচ্ছে');
+              showOsd(t.ottGridTitle, t.ottGridDesc);
             }}
           >
             <Grid size={20} />

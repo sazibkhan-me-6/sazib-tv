@@ -14,7 +14,7 @@ import defaultChannelsData from './defaultChannels.json';
 
 const DEFAULT_CHANNELS: Channel[] = defaultChannelsData as Channel[];
 
-// TOFUN Stylish Colorful Combination Mark Logo (Icon Mark Left + Colorful TOFUN Wordmark Right)
+// TOFUN Professional Red-Maroon Combination Mark Logo (Icon Mark Left + TOFUN Wordmark Right, No Underline)
 function TofunBrandLogo({ size = 'md' }: { size?: 'md' | 'lg' }) {
   const uid = React.useId().replace(/:/g, '');
   return (
@@ -27,47 +27,43 @@ function TofunBrandLogo({ size = 'md' }: { size?: 'md' | 'lg' }) {
       >
         <defs>
           <linearGradient id={`tofunBg-${uid}`} x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#ff2a85" />
-            <stop offset="28%" stopColor="#ff8a00" />
-            <stop offset="52%" stopColor="#facc15" />
-            <stop offset="76%" stopColor="#00f5d4" />
-            <stop offset="100%" stopColor="#7c3aed" />
+            <stop offset="0%" stopColor="#f87171" />
+            <stop offset="32%" stopColor="#dc2626" />
+            <stop offset="68%" stopColor="#991b1b" />
+            <stop offset="100%" stopColor="#450a0a" />
           </linearGradient>
           <linearGradient id={`tofunInner-${uid}`} x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#170f38" />
-            <stop offset="55%" stopColor="#0f172a" />
-            <stop offset="100%" stopColor="#1e1038" />
+            <stop offset="0%" stopColor="#22060b" />
+            <stop offset="55%" stopColor="#140407" />
+            <stop offset="100%" stopColor="#2d0910" />
           </linearGradient>
-          <radialGradient id={`tofunAura-${uid}`} cx="65%" cy="60%" r="55%">
-            <stop offset="0%" stopColor="#ff2a85" stopOpacity="0.32" />
-            <stop offset="55%" stopColor="#00f5d4" stopOpacity="0.16" />
-            <stop offset="100%" stopColor="#0f172a" stopOpacity="0" />
+          <radialGradient id={`tofunAura-${uid}`} cx="62%" cy="58%" r="55%">
+            <stop offset="0%" stopColor="#dc2626" stopOpacity="0.34" />
+            <stop offset="60%" stopColor="#7f1d1d" stopOpacity="0.18" />
+            <stop offset="100%" stopColor="#140407" stopOpacity="0" />
           </radialGradient>
-          <linearGradient id={`tofunT-${uid}`} x1="0%" y1="0%" x2="100%" y2="100%">
+          <linearGradient id={`tofunT-${uid}`} x1="0%" y1="0%" x2="0%" y2="100%">
             <stop offset="0%" stopColor="#ffffff" />
-            <stop offset="50%" stopColor="#67e8f9" />
-            <stop offset="100%" stopColor="#38bdf8" />
+            <stop offset="70%" stopColor="#fee2e2" />
+            <stop offset="100%" stopColor="#fca5a5" />
           </linearGradient>
           <linearGradient id={`tofunPlay-${uid}`} x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#fde047" />
-            <stop offset="45%" stopColor="#ff7b00" />
-            <stop offset="100%" stopColor="#ff1e7a" />
+            <stop offset="0%" stopColor="#f87171" />
+            <stop offset="45%" stopColor="#dc2626" />
+            <stop offset="100%" stopColor="#7f1d1d" />
           </linearGradient>
         </defs>
         <rect x="20" y="20" width="472" height="472" rx="116" fill={`url(#tofunBg-${uid})`} />
         <rect x="40" y="40" width="432" height="432" rx="98" fill={`url(#tofunInner-${uid})`} />
         <rect x="40" y="40" width="432" height="432" rx="98" fill={`url(#tofunAura-${uid})`} />
-        <path d="M 110 56 H 402 C 430 56 452 78 452 106 V 130 C 340 165 180 155 60 120 V 106 C 60 78 82 56 110 56 Z" fill="#ffffff" fillOpacity="0.09" />
-        <path d="M 332 134 A 50 50 0 0 1 382 184" fill="none" stroke="#00f5d4" strokeWidth="18" strokeLinecap="round" />
-        <path d="M 332 96 A 88 88 0 0 1 420 184" fill="none" stroke="#facc15" strokeWidth="16" strokeLinecap="round" />
-        <rect x="114" y="138" width="212" height="52" rx="18" fill={`url(#tofunT-${uid})`} />
-        <rect x="194" y="168" width="54" height="208" rx="18" fill={`url(#tofunT-${uid})`} />
+        <path d="M 110 56 H 402 C 430 56 452 78 452 106 V 130 C 340 164 180 154 60 120 V 106 C 60 78 82 56 110 56 Z" fill="#ffffff" fillOpacity="0.08" />
+        <path d="M 332 134 A 50 50 0 0 1 382 184" fill="none" stroke="#f87171" strokeWidth="18" strokeLinecap="round" />
+        <path d="M 332 96 A 88 88 0 0 1 420 184" fill="none" stroke="#b91c1c" strokeWidth="16" strokeLinecap="round" />
+        <rect x="114" y="138" width="212" height="52" rx="16" fill={`url(#tofunT-${uid})`} />
+        <rect x="194" y="168" width="54" height="208" rx="16" fill={`url(#tofunT-${uid})`} />
         <path d="M 278 226 L 390 294 C 401 301 401 316 390 323 L 278 390 C 267 397 254 389 254 376 L 254 240 C 254 227 267 219 278 226 Z" fill={`url(#tofunPlay-${uid})`} />
       </svg>
-      <div className="tofun-combo-text-col">
-        <span className="tofun-combo-wordmark">TOFUN</span>
-        <span className="tofun-combo-bar" />
-      </div>
+      <span className="tofun-combo-wordmark">TOFUN</span>
     </div>
   );
 }

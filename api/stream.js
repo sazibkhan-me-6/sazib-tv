@@ -51,7 +51,7 @@ export default async function handler(req, res) {
       const text = await upstream.text();
       const baseUrl = upstream.url || parsed.href;
       const proto = req.headers['x-forwarded-proto'] || 'https';
-      const host = req.headers.host || 'sazib-tv.vercel.app';
+      const host = req.headers.host || 'tofun-tv.vercel.app';
       const proxyPrefix = `${proto}://${host}/api/stream?url=`;
 
       const rewritten = text

@@ -1,7 +1,7 @@
 import fs from 'fs';
 
 const TMP_FILE = '/tmp/sazib_tv_ads.json';
-const ADMIN_CONTROL_URL = 'https://sazib-tv-admin.vercel.app/site-control.json';
+const ADMIN_CONTROL_URL = 'https://tofun-admin.vercel.app/site-control.json';
 
 const DEFAULT_AD = {
   enabled: false,

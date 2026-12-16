@@ -98,12 +98,12 @@ button {
   filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.6));
 }
 
-/* TOFUN Combination Mark Logo (Brand Mark Left + Wordmark Right) */
+/* TOFUN Stylish Colorful Combination Mark Logo (Brand Mark Left + Wordmark Right) */
 .tofun-combo-logo {
   display: inline-flex;
   flex-direction: row;
   align-items: center;
-  gap: 10px;
+  gap: 11px;
   user-select: none;
   flex-shrink: 0;
 }
@@ -111,28 +111,43 @@ button {
 .tofun-combo-mark {
   display: block;
   flex-shrink: 0;
-  filter: drop-shadow(0 4px 12px rgba(37, 99, 235, 0.45));
+  filter: drop-shadow(0 4px 14px rgba(255, 42, 133, 0.42)) drop-shadow(0 0 10px rgba(0, 245, 212, 0.3));
+}
+
+.tofun-combo-text-col {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
 }
 
 .tofun-combo-wordmark {
   font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
   font-weight: 900;
-  line-height: 1;
+  line-height: 0.95;
   letter-spacing: 0.08em;
-  background: linear-gradient(135deg, #ffffff 0%, #e0f2fe 55%, #38bdf8 100%);
+  background: linear-gradient(90deg, #ff2a85 0%, #ff8a00 28%, #fde047 52%, #00f5d4 76%, #60a5fa 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.55));
+  filter: drop-shadow(0 2px 10px rgba(255, 42, 133, 0.32));
+}
+
+.tofun-combo-bar {
+  display: block;
+  width: 100%;
+  height: 3.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff2a85 0%, #ff8a00 35%, #facc15 62%, #00f5d4 85%, #8b5cf6 100%);
+  box-shadow: 0 2px 10px rgba(0, 245, 212, 0.55);
 }
 
 .tofun-combo-logo.size-md .tofun-combo-mark {
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
 }
 
 .tofun-combo-logo.size-md .tofun-combo-wordmark {
-  font-size: 24px;
+  font-size: 25px;
 }
 
 .tofun-combo-logo.size-lg {
@@ -141,13 +156,17 @@ button {
 }
 
 .tofun-combo-logo.size-lg .tofun-combo-mark {
-  width: 48px;
-  height: 48px;
+  width: 52px;
+  height: 52px;
 }
 
 .tofun-combo-logo.size-lg .tofun-combo-wordmark {
-  font-size: 34px;
+  font-size: 36px;
   letter-spacing: 0.1em;
+}
+
+.tofun-combo-logo.size-lg .tofun-combo-bar {
+  height: 4.5px;
 }
 
 /* Google Assistant Dots & Search Input */

@@ -48,7 +48,7 @@ function saveCustomersList(list) {
 async function getGoogleSheetWebhook() {
   if (process.env.GOOGLE_SHEET_WEBHOOK_URL) return process.env.GOOGLE_SHEET_WEBHOOK_URL;
   try {
-    const r = await fetch(`https://sazib-tv-admin.vercel.app/site-control.json?t=${Date.now()}`, { cache: 'no-store' });
+    const r = await fetch(`https://tofun-admin.vercel.app/site-control.json?t=${Date.now()}`, { cache: 'no-store' });
     if (r.ok) {
       const d = await r.json();
       if (d && d.googleScriptUrl) return d.googleScriptUrl;
@@ -154,7 +154,7 @@ export default async function handler(req, res) {
         ? 'Android App'
         : rawPlatform === 'pc'
           ? 'PC Software'
-          : 'Web (sazib-tv.vercel.app)';
+          : 'Web (tofun-tv.vercel.app)';
 
       // Remove from deleted set if re-registering
       const deleted = loadDeleted();
@@ -199,7 +199,7 @@ export default async function handler(req, res) {
         try {
           const [gsExisting, adminExisting] = await Promise.all([
             fetch(`${gsWebhook}?t=${Date.now()}`, { cache: 'no-store' }).then(r => (r.ok ? r.json() : [])).catch(() => []),
-            fetch(`https://sazib-tv-admin.vercel.app/customers.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => (r.ok ? r.json() : [])).catch(() => [])
+            fetch(`https://tofun-admin.vercel.app/customers.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => (r.ok ? r.json() : [])).catch(() => [])
           ]);
           const mergedMap = new Map();
           const addMerged = (item) => {
@@ -234,10 +234,10 @@ export default async function handler(req, res) {
               'Content-Type': 'application/json'
             },
             body: JSON.stringify({
-              from: process.env.EMAIL_FROM || 'Sazib TV <onboarding@resend.dev>',
+              from: process.env.EMAIL_FROM || 'TOFUN <onboarding@resend.dev>',
               to: [email],
-              subject: `Your Sazib TV Activation Code: ${activationCode}`,
-              html: `<div style="font-family:sans-serif;max-width:520px;margin:auto;padding:24px;background:#0f172a;color:#f8fafc;border-radius:14px;"><h2 style="color:#e50914;">SAZIB TV - Activation Code</h2><p>Hello <strong>${name || 'Subscriber'}</strong>,</p><div style="background:#1e293b;padding:16px;border-radius:10px;text-align:center;font-size:26px;font-weight:800;letter-spacing:3px;color:#38bdf8;margin:16px 0;">${activationCode}</div><p>Phone: ${phone} | Address: ${address || 'N/A'}</p></div>`
+              subject: `Your TOFUN Activation Code: ${activationCode}`,
+              html: `<div style="font-family:sans-serif;max-width:520px;margin:auto;padding:24px;background:#0f172a;color:#f8fafc;border-radius:14px;"><h2 style="color:#ff2a85;">TOFUN - Activation Code</h2><p>Hello <strong>${name || 'Subscriber'}</strong>,</p><div style="background:#1e293b;padding:16px;border-radius:10px;text-align:center;font-size:26px;font-weight:800;letter-spacing:3px;color:#38bdf8;margin:16px 0;">${activationCode}</div><p>Phone: ${phone} | Address: ${address || 'N/A'}</p></div>`
             })
           });
           emailDispatched = emailRes.ok;
@@ -252,7 +252,7 @@ export default async function handler(req, res) {
           smsUrl.searchParams.set('api_key', process.env.SMS_API_KEY);
           if (process.env.SMS_SENDER_ID) smsUrl.searchParams.set('senderid', process.env.SMS_SENDER_ID);
           smsUrl.searchParams.set('number', phone);
-          smsUrl.searchParams.set('message', `Sazib TV: Your Activation Code is ${activationCode}. Login at sazib-tv.vercel.app`);
+          smsUrl.searchParams.set('message', `TOFUN: Your Activation Code is ${activationCode}. Login at tofun-tv.vercel.app`);
           const smsRes = await fetch(smsUrl.toString());
           smsDispatched = smsRes.ok;
         } catch {}

@@ -14,7 +14,7 @@ import defaultChannelsData from './defaultChannels.json';
 
 const DEFAULT_CHANNELS: Channel[] = defaultChannelsData as Channel[];
 
-// TOFUN Brand Combination Mark Logo (Icon Mark Left + TOFUN Wordmark Right)
+// TOFUN Stylish Colorful Combination Mark Logo (Icon Mark Left + Colorful TOFUN Wordmark Right)
 function TofunBrandLogo({ size = 'md' }: { size?: 'md' | 'lg' }) {
   const uid = React.useId().replace(/:/g, '');
   return (
@@ -27,33 +27,47 @@ function TofunBrandLogo({ size = 'md' }: { size?: 'md' | 'lg' }) {
       >
         <defs>
           <linearGradient id={`tofunBg-${uid}`} x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#06b6d4" />
-            <stop offset="38%" stopColor="#2563eb" />
-            <stop offset="72%" stopColor="#7c3aed" />
-            <stop offset="100%" stopColor="#f43f5e" />
+            <stop offset="0%" stopColor="#ff2a85" />
+            <stop offset="28%" stopColor="#ff8a00" />
+            <stop offset="52%" stopColor="#facc15" />
+            <stop offset="76%" stopColor="#00f5d4" />
+            <stop offset="100%" stopColor="#7c3aed" />
           </linearGradient>
           <linearGradient id={`tofunInner-${uid}`} x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#0b132b" stopOpacity="0.92" />
-            <stop offset="100%" stopColor="#111827" stopOpacity="0.96" />
+            <stop offset="0%" stopColor="#170f38" />
+            <stop offset="55%" stopColor="#0f172a" />
+            <stop offset="100%" stopColor="#1e1038" />
           </linearGradient>
+          <radialGradient id={`tofunAura-${uid}`} cx="65%" cy="60%" r="55%">
+            <stop offset="0%" stopColor="#ff2a85" stopOpacity="0.32" />
+            <stop offset="55%" stopColor="#00f5d4" stopOpacity="0.16" />
+            <stop offset="100%" stopColor="#0f172a" stopOpacity="0" />
+          </radialGradient>
           <linearGradient id={`tofunT-${uid}`} x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stopColor="#ffffff" />
-            <stop offset="100%" stopColor="#bae6fd" />
+            <stop offset="50%" stopColor="#67e8f9" />
+            <stop offset="100%" stopColor="#38bdf8" />
           </linearGradient>
           <linearGradient id={`tofunPlay-${uid}`} x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#22d3ee" />
-            <stop offset="100%" stopColor="#f43f5e" />
+            <stop offset="0%" stopColor="#fde047" />
+            <stop offset="45%" stopColor="#ff7b00" />
+            <stop offset="100%" stopColor="#ff1e7a" />
           </linearGradient>
         </defs>
-        <rect x="24" y="24" width="464" height="464" rx="108" fill={`url(#tofunBg-${uid})`} />
-        <rect x="42" y="42" width="428" height="428" rx="92" fill={`url(#tofunInner-${uid})`} />
-        <path d="M 332 130 A 52 52 0 0 1 384 182" fill="none" stroke="#22d3ee" strokeWidth="18" strokeLinecap="round" />
-        <path d="M 332 94 A 88 88 0 0 1 420 182" fill="none" stroke="#38bdf8" strokeOpacity="0.55" strokeWidth="16" strokeLinecap="round" />
-        <rect x="116" y="138" width="212" height="52" rx="16" fill={`url(#tofunT-${uid})`} />
-        <rect x="196" y="168" width="54" height="206" rx="18" fill={`url(#tofunT-${uid})`} />
-        <path d="M 278 228 L 386 294 C 396 300 396 314 386 320 L 278 386 C 268 392 256 385 256 373 L 256 241 C 256 229 268 222 278 228 Z" fill={`url(#tofunPlay-${uid})`} />
+        <rect x="20" y="20" width="472" height="472" rx="116" fill={`url(#tofunBg-${uid})`} />
+        <rect x="40" y="40" width="432" height="432" rx="98" fill={`url(#tofunInner-${uid})`} />
+        <rect x="40" y="40" width="432" height="432" rx="98" fill={`url(#tofunAura-${uid})`} />
+        <path d="M 110 56 H 402 C 430 56 452 78 452 106 V 130 C 340 165 180 155 60 120 V 106 C 60 78 82 56 110 56 Z" fill="#ffffff" fillOpacity="0.09" />
+        <path d="M 332 134 A 50 50 0 0 1 382 184" fill="none" stroke="#00f5d4" strokeWidth="18" strokeLinecap="round" />
+        <path d="M 332 96 A 88 88 0 0 1 420 184" fill="none" stroke="#facc15" strokeWidth="16" strokeLinecap="round" />
+        <rect x="114" y="138" width="212" height="52" rx="18" fill={`url(#tofunT-${uid})`} />
+        <rect x="194" y="168" width="54" height="208" rx="18" fill={`url(#tofunT-${uid})`} />
+        <path d="M 278 226 L 390 294 C 401 301 401 316 390 323 L 278 390 C 267 397 254 389 254 376 L 254 240 C 254 227 267 219 278 226 Z" fill={`url(#tofunPlay-${uid})`} />
       </svg>
-      <span className="tofun-combo-wordmark">TOFUN</span>
+      <div className="tofun-combo-text-col">
+        <span className="tofun-combo-wordmark">TOFUN</span>
+        <span className="tofun-combo-bar" />
+      </div>
     </div>
   );
 }
@@ -660,9 +674,9 @@ const getUltraHlsConfig = () => ({
 });
 
 const CHANNELS_VERSION = 'sazib-tv-v6';
-const SAZIB_LIVE_ORIGIN = 'https://sazib-tv.vercel.app';
-const ADMIN_CONTROL_URL = 'https://sazib-tv-admin.vercel.app/site-control.json';
-const ADMIN_CHANNELS_URL = 'https://sazib-tv-admin.vercel.app/channels.json';
+const SAZIB_LIVE_ORIGIN = 'https://tofun-tv.vercel.app';
+const ADMIN_CONTROL_URL = 'https://tofun-admin.vercel.app/site-control.json';
+const ADMIN_CHANNELS_URL = 'https://tofun-admin.vercel.app/channels.json';
 
 const isAndroidNativeApp =
   typeof window !== 'undefined' &&
@@ -1489,7 +1503,7 @@ export default function App() {
     return DEFAULT_CHANNELS;
   });
 
-  // Live Admin Control Panel Sync (https://sazib-tv-admin.vercel.app/)
+  // Live Admin Control Panel Sync (https://tofun-admin.vercel.app/)
   const [adminControl, setAdminControl] = useState<{
     maintenanceMode: boolean;
     maintenanceMessage: string;
@@ -2074,7 +2088,7 @@ export default function App() {
       const ts = Date.now();
       const [metaRes, adminRes, gsRes] = await Promise.all([
         fetch(`${SAZIB_API_BASE}/api/customers?meta=1&t=${ts}`, { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null),
-        fetch(`https://sazib-tv-admin.vercel.app/customers.json?t=${ts}`, { cache: 'no-store' }).then(r => (r.ok ? r.json() : [])).catch(() => []),
+        fetch(`https://tofun-admin.vercel.app/customers.json?t=${ts}`, { cache: 'no-store' }).then(r => (r.ok ? r.json() : [])).catch(() => []),
         (adminControl as any).googleScriptUrl
           ? fetch(`${(adminControl as any).googleScriptUrl}?t=${ts}`, { cache: 'no-store' }).then(r => (r.ok ? r.json() : [])).catch(() => [])
           : Promise.resolve([])
@@ -2186,7 +2200,7 @@ export default function App() {
         const ts = Date.now();
         const [metaRes, adminRes, gsRes] = await Promise.all([
           fetch(`${SAZIB_API_BASE}/api/customers?meta=1&t=${ts}`, { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null),
-          fetch(`https://sazib-tv-admin.vercel.app/customers.json?t=${ts}`, { cache: 'no-store' }).then(r => (r.ok ? r.json() : [])).catch(() => []),
+          fetch(`https://tofun-admin.vercel.app/customers.json?t=${ts}`, { cache: 'no-store' }).then(r => (r.ok ? r.json() : [])).catch(() => []),
           (adminControl as any).googleScriptUrl
             ? fetch(`${(adminControl as any).googleScriptUrl}?t=${ts}`, { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null)
             : Promise.resolve(null)
@@ -3996,7 +4010,7 @@ export default function App() {
 
   return (
     <div className={`sazib-tv-leanback device-${device.activeDevice}`}>
-      {/* LIVE ADMIN ANNOUNCEMENT BANNER (Controlled by https://sazib-tv-admin.vercel.app/) */}
+      {/* LIVE ADMIN ANNOUNCEMENT BANNER (Controlled by https://tofun-admin.vercel.app/) */}
       {adminControl.announcementEnabled && adminControl.announcementText && (
         <div style={{
           background: 'linear-gradient(90deg, #b91c1c, #e50914)',

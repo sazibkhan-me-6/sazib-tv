@@ -102,7 +102,7 @@ export default async function handler(req, res) {
       deviceLimit: 2,
       activeDevices: 1,
       createdAt: new Date().toISOString().split('T')[0],
-      notes: 'Signed up via sazib-tv.vercel.app'
+      notes: 'Signed up via tofun-tv.vercel.app'
     };
 
     // 1. Save immediately for live Admin Panel polling (/api/customers)
@@ -122,19 +122,19 @@ export default async function handler(req, res) {
             'Content-Type': 'application/json'
           },
           body: JSON.stringify({
-            from: process.env.EMAIL_FROM || 'Sazib TV <onboarding@resend.dev>',
+            from: process.env.EMAIL_FROM || 'TOFUN <onboarding@resend.dev>',
             to: [email],
-            subject: `Your Sazib TV Activation Code: ${activationCode}`,
+            subject: `Your TOFUN Activation Code: ${activationCode}`,
             html: `
               <div style="font-family:sans-serif;max-width:520px;margin:auto;padding:24px;background:#0f172a;color:#f8fafc;border-radius:14px;">
-                <h2 style="color:#e50914;margin-top:0;">SAZIB TV - Account Activation</h2>
+                <h2 style="color:#ff2a85;margin-top:0;">TOFUN - Account Activation</h2>
                 <p>Hello <strong>${name || 'Subscriber'}</strong>,</p>
-                <p>Your Sazib TV account has been registered successfully. Use the activation code below to log in:</p>
+                <p>Your TOFUN account has been registered successfully. Use the activation code below to log in:</p>
                 <div style="background:#1e293b;border:1px solid #334155;padding:16px;border-radius:10px;text-align:center;font-size:26px;font-weight:800;letter-spacing:3px;color:#38bdf8;margin:18px 0;">
                   ${activationCode}
                 </div>
                 <p style="font-size:13px;color:#94a3b8;">Phone: ${phone}<br/>Address: ${address || 'N/A'}<br/>NID: ${nid || 'N/A'}</p>
-                <p style="font-size:12px;color:#64748b;">Login at https://sazib-tv.vercel.app/</p>
+                <p style="font-size:12px;color:#64748b;">Login at https://tofun-tv.vercel.app/</p>
               </div>
             `
           })
@@ -147,7 +147,7 @@ export default async function handler(req, res) {
     let smsDispatched = false;
     if (process.env.SMS_API_URL && process.env.SMS_API_KEY) {
       try {
-        const smsMessage = `Sazib TV: Welcome ${name || ''}! Your Activation Code is ${activationCode}. Login at sazib-tv.vercel.app`;
+        const smsMessage = `TOFUN: Welcome ${name || ''}! Your Activation Code is ${activationCode}. Login at tofun-tv.vercel.app`;
         const smsUrl = new URL(process.env.SMS_API_URL);
         smsUrl.searchParams.set('api_key', process.env.SMS_API_KEY);
         if (process.env.SMS_SENDER_ID) smsUrl.searchParams.set('senderid', process.env.SMS_SENDER_ID);
